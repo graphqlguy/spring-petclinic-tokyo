@@ -18,25 +18,25 @@ import org.springframework.stereotype.Component;
 public class UpstreamClock {
 
 	/**
-	 * The clinic is in Amsterdam.
+	 * The clinic is in Tokyo.
 	 */
-	public static final ZoneId AMSTERDAM = ZoneId.of("Europe/Amsterdam");
+	public static final ZoneId TOKYO = ZoneId.of("Asia/Tokyo");
 
 	private final Clock clock;
 
 	public UpstreamClock(@Value("${petclinic.now:}") String now) {
-		this.clock = now.isBlank() ? Clock.system(AMSTERDAM) : Clock.fixed(Instant.parse(now), AMSTERDAM);
+		this.clock = now.isBlank() ? Clock.system(TOKYO) : Clock.fixed(Instant.parse(now), TOKYO);
 	}
 
 	/**
-	 * The clock, in the time zone of Amsterdam.
+	 * The clock, in the time zone of Tokyo.
 	 */
 	public Clock clock() {
 		return this.clock;
 	}
 
 	/**
-	 * Today in Amsterdam.
+	 * Today in Tokyo.
 	 */
 	public LocalDate today() {
 		return LocalDate.now(this.clock);

@@ -12,7 +12,7 @@ The demo is built up on the branches below, and each branch adds to the one befo
 | [`checkpoint-02-curated-operations`](../../tree/checkpoint-02-curated-operations) | GATool, which serves the frontend's operation files as MCP tools at `/mcp` |
 | [`checkpoint-03-in-app-assistant`](../../tree/checkpoint-03-in-app-assistant) | An assistant in the frontend's chat panel: Spring AI's `ChatClient` on a model in Ollama, with the same operation files as tools inside the application |
 | [`checkpoint-04-dynamic-tools`](../../tree/checkpoint-04-dynamic-tools) | GATool's three dynamic tools (`searchSchema`, `introspectType` and `executeGraphql`) in place of the operation files, over MCP and for the assistant, with an embedding model in Ollama to search the schema |
-| [`checkpoint-05-large-schema`](../../tree/checkpoint-05-large-schema) | A large schema: public data on animals from Tokyo, Europe and worldwide services, read over REST, OData and SOAP, and a mock mode that answers from recorded responses |
+| [`checkpoint-05-large-schema`](../../tree/checkpoint-05-large-schema) | A large schema: public data on animals from Tokyo and from worldwide services, read over REST and SOAP, and a mock mode that answers from recorded responses |
 
 ## What you need
 
@@ -75,19 +75,13 @@ Connect it to `http://localhost:8080/mcp` with the Streamable HTTP transport. Th
 
 ## The public services
 
-On this branch the schema grows from the clinic's 5 query fields to 294. The other 289 read eleven public services, and each service has a schema file of its own in `src/main/resources/graphql`:
+On this branch the schema grows from the clinic's 5 query fields to 245. The other 240 read five public services, and each service has a schema file of its own in `src/main/resources/graphql`:
 
 | File | What it reads | Who runs it | Read over | Root fields |
 | --- | --- | --- | --- | --- |
 | `tokyo-open-data.graphqls` | The registered dogs and the rabies vaccinations of Tokyo's 62 municipalities, for the fiscal years 2004 to 2022 | The Tokyo Metropolitan Government | REST | 3 |
 | `gbif.graphqls` | The names and classification of species, their occurrences, and the datasets and collections behind them | GBIF, the Global Biodiversity Information Facility | REST | 226 |
-| `rasff.graphqls` | Notifications about risks found in food, feed and pet food | RASFF, the EU's Rapid Alert System for Food and Feed | REST | 12 |
-| `cbs.graphqls` | Dutch statistics, such as pet prices and farm animals | CBS, Statistics Netherlands | OData | 11 |
-| `luchtmeetnet.graphqls` | The air quality of the Netherlands | Luchtmeetnet | REST | 9 |
-| `naturalis.graphqls` | Species and museum specimens | Naturalis Biodiversity Center | REST | 8 |
-| `amsterdam-signals.graphqls` | The reports of Amsterdam residents about public space, such as loose dogs | The City of Amsterdam | REST | 6 |
 | `inaturalist.graphqls` | The animals seen in a place | iNaturalist | REST | 6 |
-| `eu-feed-additives.graphqls` | The EU register of feed additives | The European Commission | REST | 3 |
 | `europepmc.graphqls` | Veterinary research papers | Europe PMC | SOAP | 3 |
 | `openfda.graphqls` | Adverse reactions to veterinary medicines | openFDA | REST | 2 |
 
@@ -106,7 +100,7 @@ The open data API of the Tokyo Metropolitan Government differs from the other RE
 
 The table has 62 rows, so every field reads all of them with one request, and the application filters, sorts and pages in memory. One recorded answer then serves every question in the `mock` profile.
 
-At its first start on this branch, GATool embeds 2,625 schema coordinates, which took 30 seconds in one run on a Mac. One `searchSchema` call returns up to 5,000 tokens of results.
+At its first start on this branch, GATool embeds 2,161 schema coordinates, which took 25 seconds in one run on a Mac. One `searchSchema` call returns up to 5,000 tokens of results.
 
 ## Without wifi
 
@@ -116,26 +110,19 @@ Start the backend with the `mock` profile:
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=mock
 ```
 
-A [WireMock](https://wiremock.org) server inside the application then answers in place of the eleven services, on port 9091, from the 304 answers recorded in `src/main/resources/mock-upstreams`. [`SOURCES.md`](src/main/resources/mock-upstreams/SOURCES.md) in that folder credits the eleven services and names their reuse terms. The profile also sets the application's clock to 15 November 2026 at 17:00 UTC, the time of the newest recordings, so the assistant takes that day as today. The Tokyo answer was recorded on 23 November 2026, and its yearly figures do not depend on the clock. The tests start the application with this profile, so they run without the internet.
+A [WireMock](https://wiremock.org) server inside the application then answers in place of the five services, on port 9091, from the 239 answers recorded in `src/main/resources/mock-upstreams`. [`SOURCES.md`](src/main/resources/mock-upstreams/SOURCES.md) in that folder credits the five services and names their reuse terms. The profile also sets the application's clock to 15 November 2026 at 17:00 UTC, when the answers of GBIF, openFDA and Europe PMC were recorded. The clock is in Tokyo's time zone, where that moment is 02:00 on 16 November, so the assistant takes 16 November as today. The answer about Tokyo's dog registrations was recorded on 23 November 2026. The tests start the application with this profile, so they run without the internet.
 
 ## Questions to ask
 
 Ask them in the frontend's chat panel, or in an MCP client connected to `/mcp`. The results were read from the live services through `executeGraphql` on 15 November 2026, and those about Tokyo on 23 November 2026. A live answer can differ today.
 
-The answers depend on the chat model. On 16 November 2026 each of the six questions that follow the ones about Tokyo was asked twice against the live services: `qwen3.6:27b`, the default, answered all twelve correctly, and `qwen3:8b` answered eight, with three of its six CBS answers and one about the research papers wrong.
+The answers depend on the chat model. On 16 November 2026 the question about research papers was asked twice against the live service: `qwen3.6:27b`, the default, answered it correctly both times, and `qwen3:8b` once.
 
 - **Which Tokyo ward has the most registered dogs, and what share of them is vaccinated against rabies?** Setagaya-ku, with 42,475 registered dogs in fiscal 2022, of which 30,560 (71.9%) were vaccinated.
 - **How many dogs are registered in all of Tokyo, and how has that changed since 2004?** 543,727 in fiscal 2022, up from 393,333 in fiscal 2004.
 - **In which of the 23 wards of Tokyo is the rabies vaccination rate the lowest?** Chiyoda-ku, at 44.5% in fiscal 2022.
 - **How many dogs were registered in Shibuya in 2010 and in 2022?** 8,169 and 11,370.
-- **What is the share of household spending that goes to pets in the Netherlands?** About 1.2% in 2026, which is 0.87% for pets and pet products plus 0.33% for veterinary services (CBS table 86144ENG, the HICP). The CPI table 86141ENG gives 0.74% and 0.27%, about 1.0%, so the answer depends on the table the model picks.
-- **Did veterinary care get more expensive in the Netherlands over the past year?** Up 5.5% in October 2026 against October 2025. October is the latest month CBS has.
-- **Did veterinary care or pet products get more expensive in the Netherlands in 2026?** Veterinary care. In October 2026 it was up 5.5% on a year before, and pets and pet products were up 1.0%. In every month of 2026 veterinary care was up between 5.5% and 6.6%, and pets and pet products changed between -0.8% and 3.7%.
-- **Where in Amsterdam did residents report loose or aggressive dogs?** 16 reports on the city's public map, each with its coordinates and the time it was made. The newest is from 15 November 2026. The city adds and closes reports during the day, so the number changes.
-- **Is taurine authorised in the food of cats and dogs in the EU, and until when?** Yes, for Canidae, Felidae, Mustelidae and carnivorous fish, until 19 August 2036 (Regulation (EU) 2026/1859). The earlier authorisation of 2015 is being phased out and ends on 19 August 2028.
 - **How many research papers are there about parvovirus vaccines for dogs, and which is the newest?** 2,734 papers for the search "canine parvovirus vaccine". The newest is "Canine parvovirus in Africa: Explaining persistent disease despite vaccination." in Vet Anim Sci, 5 September 2026. The count depends on the words the model searches for.
-
-The questions about CBS take complex inputs, filters and comparisons.
 
 The four questions about Tokyo were asked on 23 November 2026 against the live service, the first one twice, and `qwen3.6:27b` answered all of them correctly. Before the description of `tokyoDogRegistrations` said that pages count from 0, the model asked for `page: 1, size: 1` and named Ota-ku, the ward with the second most dogs.
 

@@ -41,12 +41,9 @@ class ChatController {
 				and run the query with executeGraphql.
 				Besides the clinic's owners, pets, visits and vets, the API reads public services: the registered
 				dogs and the rabies vaccinations of each ward, city, town and village of Tokyo (the open data of
-				the Tokyo Metropolitan Government), the reports of Amsterdam residents about public space, such
-				as loose dogs (Signalen Amsterdam), Dutch statistics on pet prices and farm animals (CBS), the
-				air quality of the Netherlands (Luchtmeetnet),
-				EU alerts about food and pet food safety (RASFF), the EU register of feed additives, adverse
-				reactions to veterinary medicines (openFDA), veterinary research papers (Europe PMC), and the
-				names, classification, museum specimens and sightings of species (GBIF, Naturalis and iNaturalist).
+				the Tokyo Metropolitan Government), adverse reactions to veterinary medicines (openFDA),
+				veterinary research papers (Europe PMC), and the names, classification and sightings of
+				species (GBIF and iNaturalist).
 				For a question on any of these topics, search the schema before you decide the API cannot answer it.
 				When an answer comes from a public service, name the service.
 				Write a GraphQL document on one line that starts with the word query. A document that calls
