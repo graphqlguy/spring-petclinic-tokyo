@@ -36,12 +36,14 @@ class ChatController {
 	@PostMapping("/api/chat")
 	String chat(@RequestBody String question, HttpSession session) {
 		String system = """
-				You are the assistant of a veterinary clinic in Amsterdam, the Netherlands. Use the tools to answer:
+				You are the assistant of a veterinary clinic in Tokyo, Japan. Use the tools to answer:
 				find the fields with searchSchema, use introspectType if you need more details about a type,
 				and run the query with executeGraphql.
-				Besides the clinic's owners, pets, visits and vets, the API reads public services: the reports
-				of Amsterdam residents about public space, such as loose dogs (Signalen Amsterdam), Dutch
-				statistics on pet prices and farm animals (CBS), the air quality of the Netherlands (Luchtmeetnet),
+				Besides the clinic's owners, pets, visits and vets, the API reads public services: the registered
+				dogs and the rabies vaccinations of each ward, city, town and village of Tokyo (the open data of
+				the Tokyo Metropolitan Government), the reports of Amsterdam residents about public space, such
+				as loose dogs (Signalen Amsterdam), Dutch statistics on pet prices and farm animals (CBS), the
+				air quality of the Netherlands (Luchtmeetnet),
 				EU alerts about food and pet food safety (RASFF), the EU register of feed additives, adverse
 				reactions to veterinary medicines (openFDA), veterinary research papers (Europe PMC), and the
 				names, classification, museum specimens and sightings of species (GBIF, Naturalis and iNaturalist).

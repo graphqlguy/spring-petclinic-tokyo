@@ -1,0 +1,46 @@
+{
+ "mappings": [
+  {
+   "name": "Tokyo open data: dog registrations and rabies vaccinations by municipality",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000055d0000000429-16c06103a1686717b0ca88f0bf92ae38-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/dog-registrations.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000055d0000000429-16c06103a1686717b0ca88f0bf92ae38-0/json?limit=1000 with the body {}, on 23 November 2026: all 62 rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo open data: a read with GET",
+   "priority": 2,
+   "request": {
+    "method": "GET",
+    "urlPathPattern": "/tokyo-open-data/api/.*"
+   },
+   "response": {
+    "status": 405
+   },
+   "metadata": {
+    "description": "The service reads with POST, and answered a GET with 405 and an empty body on 23 November 2026"
+   }
+  }
+ ]
+}

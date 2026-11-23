@@ -1,9 +1,10 @@
 # The public services behind the large schema
 
-The `mock` profile answers with the responses in this folder, recorded from the live services. The newest recordings are from 15 November 2026 at 17:00 UTC. Each service below is credited as its publisher asks, or as the source where we did not find a licence. Apart from the contact details named at the end, the recordings are reproduced as the services sent them.
+The `mock` profile answers with the responses in this folder, recorded from the live services. The recordings are from 15 November 2026 at 17:00 UTC, except the one of Tokyo, which is from 23 November 2026. Each service below is credited as its publisher asks, or as the source where we did not find a licence. Apart from the contact details named at the end, the recordings are reproduced as the services sent them.
 
 | Service | Publisher | Address | Terms |
 |---|---|---|---|
+| Open data API of the Tokyo Metropolitan Government, the dog registrations and rabies vaccinations by municipality | Tokyo Metropolitan Government, Bureau of Public Health | https://service.api.metro.tokyo.lg.jp | CC BY 4.0, as the dataset's record in the catalogue at https://catalog.data.metro.tokyo.lg.jp names it. Credit the Tokyo Metropolitan Government as the source. |
 | GBIF, the names and occurrences of species | GBIF, the Global Biodiversity Information Facility, and the institutions that publish through it | https://api.gbif.org | Each dataset and each occurrence names its own licence. The recordings hold records under CC0 1.0, CC BY 4.0 and CC BY-NC 4.0. GBIF asks its users to cite the data whichever licence a record carries, so credit the publisher that a record names. |
 | RASFF Window, the EU's Rapid Alert System for Food and Feed | European Commission, Directorate-General for Health and Food Safety | https://webgate.ec.europa.eu/rasff-window | The Commission licenses its content under CC BY 4.0, by its Decision of 12 December 2011 on the reuse of Commission documents: give credit and indicate changes. |
 | EU register of feed additives | European Commission, Directorate-General for Health and Food Safety | https://api.datalake.sante.service.ec.europa.eu/feed-additives | The same reuse policy of the Commission: CC BY 4.0, give credit and indicate changes. |
@@ -17,4 +18,4 @@ The `mock` profile answers with the responses in this folder, recorded from the 
 
 The recordings leave out contact details. Every email address reads `contact@example.org` and every telephone number reads `+00 000 00 00 00`. The names of dataset contacts, authors and observers are kept, because the licences ask for credit. The live services return the contact details.
 
-The terms were read on 16 November 2026 from the pages of CBS, openFDA and the European Commission, and from the licence fields of the recordings for GBIF, Naturalis and iNaturalist. A publisher can change its terms, so read its own page before you reuse the data.
+The terms were read on 16 November 2026 from the pages of CBS, openFDA and the European Commission, and from the licence fields of the recordings for GBIF, Naturalis and iNaturalist. The licence of the Tokyo dataset was read on 23 November 2026 from its catalogue record. A publisher can change its terms, so read its own page before you reuse the data.
