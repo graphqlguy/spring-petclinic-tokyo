@@ -1,6 +1,6 @@
 # The public services behind the large schema
 
-The `mock` profile answers with the responses in this folder, recorded from the live services. The recordings are from 15 November 2026 at 17:00 UTC, except the one of Tokyo, which is from 23 November 2026. Each service below is credited as its publisher asks, or as the source where we did not find a licence. Apart from the contact details named at the end, the recordings are reproduced as the services sent them.
+The `mock` profile answers with the responses in this folder, recorded from the live services. The recordings are from 15 November 2026 at 17:00 UTC, except those about Tokyo: its dog registrations, and its place and its mammals in iNaturalist, are from 23 November 2026. Each service below is credited as its publisher asks, or as the source where we did not find a licence. Apart from the contact details named at the end, the recordings are reproduced as the services sent them.
 
 | Service | Publisher | Address | Terms |
 |---|---|---|---|

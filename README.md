@@ -33,7 +33,7 @@ ollama pull hf.co/xthor/Qwen3-Embedding-0.6B-GraphQL:Q8_0
 ollama cp hf.co/xthor/Qwen3-Embedding-0.6B-GraphQL:Q8_0 qwen3-graphql-embedder
 ```
 
-`spring.ai.ollama.chat.model` in `src/main/resources/application.properties` names the chat model, so another model that calls tools works as well. `qwen3.6:27b` takes about 16 GB of memory while it runs. With less memory, pull `qwen3:8b` (5.2 GB) with `ollama pull qwen3:8b` and switch the two model lines in that file. In our runs on `checkpoint-05-large-schema`, `qwen3.6:27b` answered 12 of 12 demo questions correctly and `qwen3:8b` answered 8.
+`spring.ai.ollama.chat.model` in `src/main/resources/application.properties` names the chat model, so another model that calls tools works as well. `qwen3.6:27b` takes about 16 GB of memory while it runs. With less memory, pull `qwen3:8b` (5.2 GB) with `ollama pull qwen3:8b` and switch the two model lines in that file. In our runs on `checkpoint-05-large-schema`, `qwen3.6:27b` answered the five questions about Tokyo correctly in ten of ten runs. `qwen3:8b` got two of five runs right and left two without an answer after 10 minutes, at which point we stopped it.
 
 ## Running the backend
 
@@ -110,21 +110,27 @@ Start the backend with the `mock` profile:
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=mock
 ```
 
-A [WireMock](https://wiremock.org) server inside the application then answers in place of the five services, on port 9091, from the 239 answers recorded in `src/main/resources/mock-upstreams`. [`SOURCES.md`](src/main/resources/mock-upstreams/SOURCES.md) in that folder credits the five services and names their reuse terms. The profile also sets the application's clock to 15 November 2026 at 17:00 UTC, when the answers of GBIF, openFDA and Europe PMC were recorded. The clock is in Tokyo's time zone, where that moment is 02:00 on 16 November, so the assistant takes 16 November as today. The answer about Tokyo's dog registrations was recorded on 23 November 2026. The tests start the application with this profile, so they run without the internet.
+A [WireMock](https://wiremock.org) server inside the application then answers in place of the five services, on port 9091, from the 239 answers recorded in `src/main/resources/mock-upstreams`. [`SOURCES.md`](src/main/resources/mock-upstreams/SOURCES.md) in that folder credits the five services and names their reuse terms. The profile also sets the application's clock to 15 November 2026 at 17:00 UTC, when the answers of GBIF, openFDA and Europe PMC were recorded. The clock is in Tokyo's time zone, where that moment is 02:00 on 16 November, so the assistant takes 16 November as today. The answers about Tokyo were recorded on 23 November 2026: its dog registrations, and its place and its mammals in iNaturalist. The tests start the application with this profile, so they run without the internet.
 
 ## Questions to ask
 
-Ask them in the frontend's chat panel, or in an MCP client connected to `/mcp`. The results were read from the live services through `executeGraphql` on 15 November 2026, and those about Tokyo on 23 November 2026. A live answer can differ today.
+Ask them in the frontend's chat panel, or in an MCP client connected to `/mcp`. The results about Tokyo were read from the live services through `executeGraphql` on 23 November 2026, and the one about research papers on 15 November 2026. A live answer can differ today.
 
-The answers depend on the chat model. On 16 November 2026 the question about research papers was asked twice against the live service: `qwen3.6:27b`, the default, answered it correctly both times, and `qwen3:8b` once.
+The answers depend on the chat model. On 23 November 2026 each question was asked twice against the live services:
+
+- **`qwen3.6:27b`, the default,** answered the five questions about Tokyo correctly in all ten runs. For the research papers it named the paper below in one run, with a count of 1,802. In the other run several of its queries failed, and it reported 100 papers and another newest paper.
+- **`qwen3:8b`** was stopped after five runs. Two were right, one gave 78.5% as the vaccination share of Setagaya-ku, and two were still without an answer after 10 minutes.
+
+The questions, each with the answer the service gave:
 
 - **Which Tokyo ward has the most registered dogs, and what share of them is vaccinated against rabies?** Setagaya-ku, with 42,475 registered dogs in fiscal 2022, of which 30,560 (71.9%) were vaccinated.
 - **How many dogs are registered in all of Tokyo, and how has that changed since 2004?** 543,727 in fiscal 2022, up from 393,333 in fiscal 2004.
 - **In which of the 23 wards of Tokyo is the rabies vaccination rate the lowest?** Chiyoda-ku, at 44.5% in fiscal 2022.
 - **How many dogs were registered in Shibuya in 2010 and in 2022?** 8,169 and 11,370.
+- **Which mammals were seen most often in Tokyo in 2026?** The Japanese raccoon dog with 399 observations, then the common raccoon with 182 and the red fox with 170 (iNaturalist, which counts 51 species of mammal there for 2026). The model named them by their scientific names: *Nyctereutes viverrinus*, *Procyon lotor* and *Vulpes vulpes*.
 - **How many research papers are there about parvovirus vaccines for dogs, and which is the newest?** 2,734 papers for the search "canine parvovirus vaccine". The newest is "Canine parvovirus in Africa: Explaining persistent disease despite vaccination." in Vet Anim Sci, 5 September 2026. The count depends on the words the model searches for.
 
-The four questions about Tokyo were asked on 23 November 2026 against the live service, the first one twice, and `qwen3.6:27b` answered all of them correctly. Before the description of `tokyoDogRegistrations` said that pages count from 0, the model asked for `page: 1, size: 1` and named Ota-ku, the ward with the second most dogs.
+Before the description of `tokyoDogRegistrations` said that pages count from 0, `qwen3.6:27b` asked for `page: 1, size: 1` and named Ota-ku, the ward with the second most dogs.
 
 ## Changing the port
 

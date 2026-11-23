@@ -374,14 +374,14 @@ class MockUpstreamIntegrationTests extends MockUpstreamTests {
 	}
 
 	@Test
-	void mammalsSeenInAmsterdamFromInaturalist() {
+	void mammalsSeenInTokyoFromInaturalist() {
 		this.mockUpstreams.resetRequests();
 
 		this.graphQl
 			.document(
 					"""
 							{
-							  inaturalistObservationSpeciesCounts(place_id: "17309", iconic_taxa: "Mammalia", year: "2026", per_page: 5) {
+							  inaturalistObservationSpeciesCounts(place_id: "10935", iconic_taxa: "Mammalia", year: "2026", per_page: 5) {
 							    total_results page per_page
 							    results {
 							      count
@@ -396,20 +396,25 @@ class MockUpstreamIntegrationTests extends MockUpstreamTests {
 			.execute()
 			.path("inaturalistObservationSpeciesCounts.total_results")
 			.entity(Integer.class)
-			.isEqualTo(59)
+			.isEqualTo(51)
 			.path("inaturalistObservationSpeciesCounts.results[*].taxon.preferred_common_name")
 			.entityList(String.class)
-			.containsExactly("Brown Rat", "European Rabbit", "Brown Hare", "Muskrat", "European Mole")
+			.containsExactly("Japanese Raccoon Dog", "Common Raccoon", "Red Fox", "Masked Palm Civet", "Domestic Cat")
 			.path("inaturalistObservationSpeciesCounts.results[0].count")
 			.entity(Integer.class)
-			.isEqualTo(22)
-			.path("inaturalistObservationSpeciesCounts.results[0].taxon.establishment_means.place.display_name")
+			.isEqualTo(399)
+			// the raccoon dog is native, and iNaturalist names the place for a species that
+			// people brought to Tokyo, such as the common raccoon
+			.path("inaturalistObservationSpeciesCounts.results[1].taxon.preferred_establishment_means")
 			.entity(String.class)
-			.isEqualTo("Amsterdam, NH, NL");
+			.isEqualTo("introduced")
+			.path("inaturalistObservationSpeciesCounts.results[1].taxon.establishment_means.place.display_name")
+			.entity(String.class)
+			.isEqualTo("Tokyo, JP");
 
 		// the arguments go to iNaturalist as query parameters of the same name
 		this.mockUpstreams.verify(getRequestedFor(urlPathEqualTo("/inaturalist/v1/observations/species_counts"))
-			.withQueryParam("place_id", equalTo("17309"))
+			.withQueryParam("place_id", equalTo("10935"))
 			.withQueryParam("iconic_taxa", equalTo("Mammalia"))
 			.withQueryParam("year", equalTo("2026"))
 			.withQueryParam("per_page", equalTo("5"))
@@ -418,32 +423,32 @@ class MockUpstreamIntegrationTests extends MockUpstreamTests {
 	}
 
 	@Test
-	void amsterdamAsAPlaceFromInaturalist() {
+	void tokyoAsAPlaceFromInaturalist() {
 		this.mockUpstreams.resetRequests();
 
 		this.graphQl.document("""
 				{
-				  inaturalistPlaceAutocomplete(q: "Amsterdam, NH", per_page: 3) {
+				  inaturalistPlaceAutocomplete(q: "Tokyo", per_page: 3) {
 				    total_results
 				    results { id name display_name admin_level location ancestor_place_ids }
 				  }
-				  inaturalistPlaceDetails(id: "17309") { results { id slug display_name } }
+				  inaturalistPlaceDetails(id: "10935") { results { id slug display_name } }
 				}""")
 			.execute()
 			.path("inaturalistPlaceAutocomplete.results[0].id")
 			.entity(Integer.class)
-			.isEqualTo(17309)
+			.isEqualTo(10935)
 			.path("inaturalistPlaceAutocomplete.results[0].display_name")
 			.entity(String.class)
-			.isEqualTo("Amsterdam, NH, NL")
+			.isEqualTo("Tokyo, JP")
 			.path("inaturalistPlaceDetails.results[0].slug")
 			.entity(String.class)
-			.isEqualTo("amsterdam-noord-holland-nl");
+			.isEqualTo("tokyo");
 
 		this.mockUpstreams.verify(getRequestedFor(urlPathEqualTo("/inaturalist/v1/places/autocomplete"))
-			.withQueryParam("q", equalTo("Amsterdam, NH"))
+			.withQueryParam("q", equalTo("Tokyo"))
 			.withQueryParam("per_page", equalTo("3")));
-		this.mockUpstreams.verify(getRequestedFor(urlPathEqualTo("/inaturalist/v1/places/17309")));
+		this.mockUpstreams.verify(getRequestedFor(urlPathEqualTo("/inaturalist/v1/places/10935")));
 	}
 
 	@Test

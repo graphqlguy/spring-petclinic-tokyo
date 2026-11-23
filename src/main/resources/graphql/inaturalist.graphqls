@@ -9,10 +9,10 @@ extend type Query {
 
 	"""
 	Places whose name starts with a text, such as a city, a park or a country: GET /v1/places/autocomplete.
-	The id of a place filters inaturalistObservationSpeciesCounts. Amsterdam is 17309.
+	The id of a place filters inaturalistObservationSpeciesCounts. Tokyo is 10935.
 	"""
 	inaturalistPlaceAutocomplete(
-		"The start of the name, or an ID for an exact match. Example: Amsterdam, NH"
+		"The start of the name, or an ID for an exact match. Example: Tokyo"
 		q: String!
 		"The field to sort by, for example area."
 		order_by: String
@@ -22,7 +22,7 @@ extend type Query {
 
 	"The places with an ID: GET /v1/places/{id}. The results are empty when iNaturalist does not have the place."
 	inaturalistPlaceDetails(
-		"The ID or the slug of a place, or several IDs separated by commas. Example: 17309"
+		"The ID or the slug of a place, or several IDs separated by commas. Example: 10935"
 		id: String!
 	): InaturalistPlaces
 
@@ -42,7 +42,7 @@ extend type Query {
 		per_page: Int
 		"The page to return, starting at 1."
 		page: Int
-		"The language of the common names, for example en or nl."
+		"The language of the common names, for example en or ja."
 		locale: String
 		"The ID of a place, to prefer the common names used there."
 		preferred_place_id: Int
@@ -75,7 +75,7 @@ extend type Query {
 		rank_level: Int
 		"The number of taxa to return, at most 30."
 		per_page: Int
-		"The language of the common names, for example en or nl."
+		"The language of the common names, for example en or ja."
 		locale: String
 		"The ID of a place, to prefer the common names used there."
 		preferred_place_id: Int
@@ -84,11 +84,11 @@ extend type Query {
 	"""
 	The species that were observed, each with its number of observations, most observed first:
 	GET /v1/observations/species_counts.
-	For example, the mammals seen in Amsterdam in 2026: place_id 17309, iconic_taxa Mammalia, year 2026.
+	For example, the mammals seen in Tokyo in 2026: place_id 10935, iconic_taxa Mammalia, year 2026.
 	The API has 103 parameters for this operation, and the arguments below are the ones about place, taxon and time.
 	"""
 	inaturalistObservationSpeciesCounts(
-		"The ID of the place the observation was made in, or several separated by commas. Amsterdam is 17309."
+		"The ID of the place the observation was made in, or several separated by commas. Tokyo is 10935."
 		place_id: String
 		"The ID of a taxon, to count observations of it and its descendants only. Several go separated by commas."
 		taxon_id: String
@@ -116,7 +116,7 @@ extend type Query {
 		native: Boolean
 		"Whether the species was introduced to the place of the observation."
 		introduced: Boolean
-		"The language of the common names, for example en or nl."
+		"The language of the common names, for example en or ja."
 		locale: String
 		"The ID of a place, to prefer the common names used there."
 		preferred_place_id: Int
@@ -145,11 +145,11 @@ type InaturalistPlace {
 	id: Int
 	"The universally unique identifier of the place."
 	uuid: String
-	"The name of the place in a web address, for example amsterdam-noord-holland-nl."
+	"The name of the place in a web address, for example tokyo."
 	slug: String
-	"The name of the place, for example Amsterdam."
+	"The name of the place, for example Tokyo."
 	name: String
-	"The name with the region and the country, for example Amsterdam, NH, NL."
+	"The name with the region and the country, for example Tokyo, JP."
 	display_name: String
 	"The administrative level: -10 for a continent, 0 for a country, 10 for a state, 20 for a county, 30 for a town, 100 for a park. Null for a place the community added."
 	admin_level: Int
