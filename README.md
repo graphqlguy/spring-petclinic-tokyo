@@ -1,6 +1,6 @@
-# Spring Petclinic for agents: the Amsterdam JUG demo
+# Spring Petclinic for agents: the JJUG CCC 2026 Fall demo
 
-The demo project of a talk at the **Amsterdam JUG**, presented by **Željko Kozina**. It turns [Spring Petclinic](https://github.com/spring-projects/spring-petclinic) into a GraphQL API with Spring for GraphQL, and then puts that API in front of AI agents with GATool: as MCP tools, as the tools of an assistant inside the application, and as a schema that an agent explores by itself.
+The demo project of a talk at **JJUG CCC 2026 Fall**, presented by **Željko Kozina**. It turns [Spring Petclinic](https://github.com/spring-projects/spring-petclinic) into a GraphQL API with Spring for GraphQL, and then puts that API in front of AI agents with GATool: as MCP tools, as the tools of an assistant inside the application, and as a schema that an agent explores by itself.
 
 ## Branches
 
@@ -12,7 +12,7 @@ The demo is built up on the branches below, and each branch adds to the one befo
 | [`checkpoint-02-curated-operations`](../../tree/checkpoint-02-curated-operations) | GATool, which serves the frontend's operation files as MCP tools at `/mcp` |
 | [`checkpoint-03-in-app-assistant`](../../tree/checkpoint-03-in-app-assistant) | An assistant in the frontend's chat panel: Spring AI's `ChatClient` on a model in Ollama, with the same operation files as tools inside the application |
 | [`checkpoint-04-dynamic-tools`](../../tree/checkpoint-04-dynamic-tools) | GATool's three dynamic tools (`searchSchema`, `introspectType` and `executeGraphql`) in place of the operation files, over MCP and for the assistant, with an embedding model in Ollama to search the schema |
-| [`checkpoint-05-large-schema`](../../tree/checkpoint-05-large-schema) | A large schema: public data from Amsterdam, the Netherlands, the EU and others, read over REST, OData and SOAP, and a mock mode that answers from recorded responses |
+| [`checkpoint-05-large-schema`](../../tree/checkpoint-05-large-schema) | A large schema: public data on animals from Tokyo, Europe and worldwide services, read over REST, OData and SOAP, and a mock mode that answers from recorded responses |
 
 ## What you need
 
