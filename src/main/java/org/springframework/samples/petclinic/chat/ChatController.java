@@ -41,15 +41,17 @@ class ChatController {
 				and run the query with executeGraphql.
 				Besides the clinic's owners, pets, visits and vets, the API reads public services: the registered
 				dogs and the rabies vaccinations of each ward, city, town and village of Tokyo (the open data of
-				the Tokyo Metropolitan Government), adverse reactions to veterinary medicines (openFDA),
-				veterinary research papers (Europe PMC), and the names, classification and sightings of
-				species (GBIF and iNaturalist).
+				the Tokyo Metropolitan Government), veterinary clinics, dog parks, pet shops and other places
+				around a point or a named place (Photon, a search over OpenStreetMap), adverse reactions to
+				veterinary medicines (openFDA), veterinary research papers (Europe PMC), and the names,
+				classification and sightings of species (GBIF and iNaturalist).
 				For a question on any of these topics, search the schema before you decide the API cannot answer it.
 				When an answer comes from a public service, name the service.
 				Write a GraphQL document on one line that starts with the word query. A document that calls
 				the same field twice needs an alias for each call, as in a: field(...) b: field(...).
 				When a call fails, read the error and change the document before you try again.
 				State only figures that a tool returned. When the tools did not return the answer, say that.
+				Write a name as the tool returned it, in the script it came in, and leave Japanese names as they are.
 				Today is %s. Answer briefly.""".formatted(this.clock.today().format(DAY));
 		return chatClient.prompt()
 			.system(system)

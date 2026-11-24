@@ -1,0 +1,259 @@
+{
+ "mappings": [
+  {
+   "name": "Photon: a search by text, local names",
+   "priority": 2,
+   "request": {
+    "method": "GET",
+    "urlPath": "/photon/api",
+    "queryParameters": {
+     "lang": {
+      "equalTo": "default"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "photon/search-shibuya-station-default.json"
+   },
+   "metadata": {
+    "description": "Recorded from https://photon.komoot.io/api?q=Shibuya%20Station&countrycode=JP&limit=10&lang=default on 24 November 2026, and served for any text, country, tag and point"
+   }
+  },
+  {
+   "name": "Photon: amenity:veterinary around a point, local names",
+   "priority": 2,
+   "request": {
+    "method": "GET",
+    "urlPath": "/photon/reverse",
+    "queryParameters": {
+     "osm_tag": {
+      "equalTo": "amenity:veterinary"
+     },
+     "lang": {
+      "equalTo": "default"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "photon/reverse-veterinary-default.json"
+   },
+   "metadata": {
+    "description": "Recorded from https://photon.komoot.io/reverse?lat=35.6584716&lon=139.700401&radius=3&osm_tag=amenity:veterinary&limit=50&lang=default on 24 November 2026: the 16 veterinary clinics within 3 km of Shibuya Station. Served for any point, radius and limit, and the application keeps the places inside the radius that was asked for"
+   }
+  },
+  {
+   "name": "Photon: leisure:dog_park around a point, local names",
+   "priority": 2,
+   "request": {
+    "method": "GET",
+    "urlPath": "/photon/reverse",
+    "queryParameters": {
+     "osm_tag": {
+      "equalTo": "leisure:dog_park"
+     },
+     "lang": {
+      "equalTo": "default"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "photon/reverse-dog-park-default.json"
+   },
+   "metadata": {
+    "description": "Recorded from https://photon.komoot.io/reverse?lat=35.6584716&lon=139.700401&radius=5&osm_tag=leisure:dog_park&limit=50&lang=default on 24 November 2026: the 4 dog parks within 5 km of Shibuya Station. Served for any point, radius and limit, and the application keeps the places inside the radius that was asked for"
+   }
+  },
+  {
+   "name": "Photon: shop:pet around a point, local names",
+   "priority": 2,
+   "request": {
+    "method": "GET",
+    "urlPath": "/photon/reverse",
+    "queryParameters": {
+     "osm_tag": {
+      "equalTo": "shop:pet"
+     },
+     "lang": {
+      "equalTo": "default"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "photon/reverse-pet-shop-default.json"
+   },
+   "metadata": {
+    "description": "Recorded from https://photon.komoot.io/reverse?lat=35.6584716&lon=139.700401&radius=2&osm_tag=shop:pet&limit=50&lang=default on 24 November 2026: the 7 pet shops within 2 km of Shibuya Station. Served for any point, radius and limit, and the application keeps the places inside the radius that was asked for"
+   }
+  },
+  {
+   "name": "Photon: whatever is nearest to a point, local names",
+   "priority": 2,
+   "request": {
+    "method": "GET",
+    "urlPath": "/photon/reverse",
+    "queryParameters": {
+     "osm_tag": {
+      "absent": true
+     },
+     "lang": {
+      "equalTo": "default"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "photon/reverse-nearest-default.json"
+   },
+   "metadata": {
+    "description": "Recorded from https://photon.komoot.io/reverse?lat=35.6584716&lon=139.700401&radius=1&limit=10&lang=default on 24 November 2026: the 4 places within 20 m of the point, which Photon returned for a limit of 10. Served for any point without a tag"
+   }
+  },
+  {
+   "name": "Photon: a search by text, English names",
+   "priority": 3,
+   "request": {
+    "method": "GET",
+    "urlPath": "/photon/api"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "photon/search-shibuya-station-en.json"
+   },
+   "metadata": {
+    "description": "Recorded from https://photon.komoot.io/api?q=Shibuya%20Station&countrycode=JP&limit=10&lang=en on 24 November 2026, and served for any text, country, tag and point"
+   }
+  },
+  {
+   "name": "Photon: amenity:veterinary around a point, English names",
+   "priority": 3,
+   "request": {
+    "method": "GET",
+    "urlPath": "/photon/reverse",
+    "queryParameters": {
+     "osm_tag": {
+      "equalTo": "amenity:veterinary"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "photon/reverse-veterinary-en.json"
+   },
+   "metadata": {
+    "description": "Recorded from https://photon.komoot.io/reverse?lat=35.6584716&lon=139.700401&radius=3&osm_tag=amenity:veterinary&limit=50&lang=en on 24 November 2026: the 16 veterinary clinics within 3 km of Shibuya Station. Served for any point, radius and limit, and the application keeps the places inside the radius that was asked for"
+   }
+  },
+  {
+   "name": "Photon: leisure:dog_park around a point, English names",
+   "priority": 3,
+   "request": {
+    "method": "GET",
+    "urlPath": "/photon/reverse",
+    "queryParameters": {
+     "osm_tag": {
+      "equalTo": "leisure:dog_park"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "photon/reverse-dog-park-en.json"
+   },
+   "metadata": {
+    "description": "Recorded from https://photon.komoot.io/reverse?lat=35.6584716&lon=139.700401&radius=5&osm_tag=leisure:dog_park&limit=50&lang=en on 24 November 2026: the 4 dog parks within 5 km of Shibuya Station. Served for any point, radius and limit, and the application keeps the places inside the radius that was asked for"
+   }
+  },
+  {
+   "name": "Photon: shop:pet around a point, English names",
+   "priority": 3,
+   "request": {
+    "method": "GET",
+    "urlPath": "/photon/reverse",
+    "queryParameters": {
+     "osm_tag": {
+      "equalTo": "shop:pet"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "photon/reverse-pet-shop-en.json"
+   },
+   "metadata": {
+    "description": "Recorded from https://photon.komoot.io/reverse?lat=35.6584716&lon=139.700401&radius=2&osm_tag=shop:pet&limit=50&lang=en on 24 November 2026: the 7 pet shops within 2 km of Shibuya Station. Served for any point, radius and limit, and the application keeps the places inside the radius that was asked for"
+   }
+  },
+  {
+   "name": "Photon: whatever is nearest to a point, English names",
+   "priority": 3,
+   "request": {
+    "method": "GET",
+    "urlPath": "/photon/reverse",
+    "queryParameters": {
+     "osm_tag": {
+      "absent": true
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "photon/reverse-nearest-en.json"
+   },
+   "metadata": {
+    "description": "Recorded from https://photon.komoot.io/reverse?lat=35.6584716&lon=139.700401&radius=1&limit=10&lang=en on 24 November 2026: the 4 places within 20 m of the point, which Photon returned for a limit of 10. Served for any point without a tag"
+   }
+  },
+  {
+   "name": "Photon: a tag without a recording",
+   "priority": 6,
+   "request": {
+    "method": "GET",
+    "urlPath": "/photon/reverse"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "photon/reverse-empty.json"
+   },
+   "metadata": {
+    "description": "The empty list Photon answers for a tag that does not match any place. The mock holds recordings for amenity:veterinary, leisure:dog_park and shop:pet, and answers any other tag with this list"
+   }
+  }
+ ]
+}

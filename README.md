@@ -75,11 +75,12 @@ Connect it to `http://localhost:8080/mcp` with the Streamable HTTP transport. Th
 
 ## The public services
 
-On this branch the schema grows from the clinic's 5 query fields to 245. The other 240 read five public services, and each service has a schema file of its own in `src/main/resources/graphql`:
+On this branch the schema grows from the clinic's 5 query fields to 247. The other 242 read six public services, and each service has a schema file of its own in `src/main/resources/graphql`:
 
 | File | What it reads | Who runs it | Read over | Root fields |
 | --- | --- | --- | --- | --- |
 | `tokyo-open-data.graphqls` | The registered dogs and the rabies vaccinations of Tokyo's 62 municipalities, for the fiscal years 2004 to 2022 | The Tokyo Metropolitan Government | REST | 3 |
+| `photon.graphqls` | Veterinary clinics, dog parks, pet shops and other places of OpenStreetMap, around a point or a named place | komoot, with the data of OpenStreetMap | REST | 2 |
 | `gbif.graphqls` | The names and classification of species, their occurrences, and the datasets and collections behind them | GBIF, the Global Biodiversity Information Facility | REST | 226 |
 | `inaturalist.graphqls` | The animals seen in a place | iNaturalist | REST | 6 |
 | `europepmc.graphqls` | Veterinary research papers | Europe PMC | SOAP | 3 |
@@ -100,7 +101,31 @@ The open data API of the Tokyo Metropolitan Government differs from the other RE
 
 The table has 62 rows, so every field reads all of them with one request, and the application filters, sorts and pages in memory. One recorded answer then serves every question in the `mock` profile.
 
-At its first start on this branch, GATool embeds 2,161 schema coordinates, which took 25 seconds in one run on a Mac. One `searchSchema` call returns up to 5,000 tokens of results.
+### How Photon is queried
+
+[Photon](https://photon.komoot.io) is a search engine over the data of OpenStreetMap, and komoot runs a public instance without a key. `PhotonApi` and the header of `photon.graphqls` describe how it differs from the other REST services, and this is the short version:
+
+- **Two endpoints answer two questions.** `GET /api?q=...` searches by text, and `GET /reverse?lat=...&lon=...&radius=...` returns the places around a point, nearest first, with the radius in kilometres. `lat` and `lon` on `/api` move nearby matches up the list and keep the rest of the world in it: on 24 November 2026 a search for "veterinary Shibuya" returned a clinic in Iraq first.
+- **A tag of OpenStreetMap selects the kind of place.** `osm_tag=amenity:veterinary` keeps the veterinary clinics, and `leisure:dog_park` the dog parks. A tag that OpenStreetMap does not use answers `200` with an empty list.
+- **An answer has 50 places at most, and it does not hold a total.** `limit` is 15 on `/api` and 1 on `/reverse` when it is left out, and a higher value than 50 is lowered without a notice. A list of 50 places can be the start of a longer one.
+- **The names come in four languages.** `lang` takes `en`, `de`, `fr` or `default`, which gives the names as they are written locally. `ja` answers `400`, and `default` is the way to Japanese names in Japan, so the schema calls it `local`. With `en`, a place that OpenStreetMap holds without an English name keeps its Japanese name, and one answer mixes both.
+- **The answer is GeoJSON, with the longitude first.** Coordinates are `[longitude, latitude]`. The schema has `latitude` and `longitude` as two fields, and it refuses a latitude above 90 with a message that says the two values may be swapped.
+- **An answer does not hold a distance.** The application computes `distanceMeters` from the two points.
+
+`photonSearch` reads `/api`, and `photonNearby` reads `/reverse`. Each place also has a `nearby` field, so one GraphQL query finds a place by name and asks what lies around it, which takes two requests over REST:
+
+```graphql
+{
+  photonSearch(query: "Shibuya Station", countryCode: "JP", limit: 1) {
+    name
+    nearby(tag: "amenity:veterinary", radiusKm: 1) { name street distanceMeters }
+  }
+}
+```
+
+Each place whose `nearby` a query selects is one more request to Photon, which asks for fair use, so one query can select `nearby` on 5 places. OpenStreetMap is drawn by volunteers and holds a part of the clinics of Tokyo: on 24 November 2026 it had 16 veterinary clinics within 3 km of Shibuya Station, and the list for 2 km around Tokyo Station was empty.
+
+At its first start on this branch, GATool embeds 2,181 schema coordinates, which took 25 seconds in one run on a Mac. One `searchSchema` call returns up to 5,000 tokens of results.
 
 ## Without wifi
 
@@ -110,15 +135,16 @@ Start the backend with the `mock` profile:
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=mock
 ```
 
-A [WireMock](https://wiremock.org) server inside the application then answers in place of the five services, on port 9091, from the 239 answers recorded in `src/main/resources/mock-upstreams`. [`SOURCES.md`](src/main/resources/mock-upstreams/SOURCES.md) in that folder credits the five services and names their reuse terms. The profile also sets the application's clock to 15 November 2026 at 17:00 UTC, when the answers of GBIF, openFDA and Europe PMC were recorded. The clock is in Tokyo's time zone, where that moment is 02:00 on 16 November, so the assistant takes 16 November as today. The answers about Tokyo were recorded on 23 November 2026: its dog registrations, and its place and its mammals in iNaturalist. The tests start the application with this profile, so they run without the internet.
+A [WireMock](https://wiremock.org) server inside the application then answers in place of the six services, on port 9091, from the 250 answers recorded in `src/main/resources/mock-upstreams`. [`SOURCES.md`](src/main/resources/mock-upstreams/SOURCES.md) in that folder credits the six services and names their reuse terms. The profile also sets the application's clock to 15 November 2026 at 17:00 UTC, when the answers of GBIF, openFDA and Europe PMC were recorded. The clock is in Tokyo's time zone, where that moment is 02:00 on 16 November, so the assistant takes 16 November as today. The answers about Tokyo were recorded on 23 November 2026: its dog registrations, and its place and its mammals in iNaturalist. The answers of Photon were recorded on 24 November 2026 around Shibuya Station. With the profile, a search by text finds Shibuya Station whatever the text is, and the places around a point are the veterinary clinics, the dog parks and the pet shops around that station. The tests start the application with this profile, so they run without the internet.
 
 ## Questions to ask
 
-Ask them in the frontend's chat panel, or in an MCP client connected to `/mcp`. The results about Tokyo were read from the live services through `executeGraphql` on 23 November 2026, and the one about research papers on 15 November 2026. A live answer can differ today.
+Ask them in the frontend's chat panel, or in an MCP client connected to `/mcp`. The results about Tokyo were read from the live services through `executeGraphql` on 23 November 2026, the places of Photon on 24 November 2026, and the one about research papers on 15 November 2026. A live answer can differ today.
 
 The answers depend on the chat model. On 23 November 2026 each question was asked twice against the live services:
 
 - **`qwen3.6:27b`, the default,** answered the five questions about Tokyo correctly in all ten runs. For the research papers it named the paper below in one run, with a count of 1,802. In the other run several of its queries failed, and it reported 100 papers and another newest paper.
+- **`qwen3.6:27b` and Photon,** on 24 November 2026: the three questions about places were asked 16 times in all, and every answer named the places below. The log shows one search by text and one request around the found place for each answer. In 10 of the 16 the second request asked for one place more than a round number, which is how the `nearby` field of a place asks, so there the model made both requests with one `executeGraphql` call. In the other 6 the limit was 50, which fits `nearby` and `photonNearby` alike. The model chooses the radius for "near", and with 2 km it listed seven pet shops where 1 km gives three. For a clinic that OpenStreetMap holds under a Japanese name, three of four answers added a reading of their own in Latin letters, such as "Taikoyama" for 代官山, which reads Daikanyama. The assistant's prompt then got a sentence that asks for names as the tool returned them, and six more answers kept the clinic's name as it is.
 - **`qwen3:8b`** was stopped after five runs. Two were right, one gave 78.5% as the vaccination share of Setagaya-ku, and two were still without an answer after 10 minutes.
 
 The questions, each with the answer the service gave:
@@ -127,6 +153,9 @@ The questions, each with the answer the service gave:
 - **How many dogs are registered in all of Tokyo, and how has that changed since 2004?** 543,727 in fiscal 2022, up from 393,333 in fiscal 2004.
 - **In which of the 23 wards of Tokyo is the rabies vaccination rate the lowest?** Chiyoda-ku, at 44.5% in fiscal 2022.
 - **How many dogs were registered in Shibuya in 2010 and in 2022?** 8,169 and 11,370.
+- **Which veterinary clinics are within 1 km of Shibuya Station?** Friends Animal Hospital at 436 m and 代官山動物病院 at 998 m (Photon, with the data of OpenStreetMap).
+- **Where is the nearest dog park to Yoyogi Park, and how far is it?** Yoyogi Park Dogrun, 193 m from the point OpenStreetMap gives the park.
+- **Which pet shops are near Shibuya Station?** Within 1 km: ベビードール at 260 m, アオヤマケンネル at 736 m and Fukuro Cafe Hoot Hoot at 747 m.
 - **Which mammals were seen most often in Tokyo in 2026?** The Japanese raccoon dog with 399 observations, then the common raccoon with 182 and the red fox with 170 (iNaturalist, which counts 51 species of mammal there for 2026). The model named them by their scientific names: *Nyctereutes viverrinus*, *Procyon lotor* and *Vulpes vulpes*.
 - **How many research papers are there about parvovirus vaccines for dogs, and which is the newest?** 2,734 papers for the search "canine parvovirus vaccine". The newest is "Canine parvovirus in Africa: Explaining persistent disease despite vaccination." in Vet Anim Sci, 5 September 2026. The count depends on the words the model searches for.
 

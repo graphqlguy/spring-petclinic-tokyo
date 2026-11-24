@@ -208,6 +208,187 @@ class MockUpstreamIntegrationTests extends MockUpstreamTests {
 	}
 
 	@Test
+	void veterinaryClinicsAroundAPointFromPhoton() {
+		this.mockUpstreams.resetRequests();
+
+		this.graphQl.document("""
+				{
+				  photonNearby(latitude: 35.6584716, longitude: 139.700401, tag: "amenity:veterinary", radiusKm: 1.2) {
+				    name tag layer street locality district city countryCode latitude longitude distanceMeters osmUrl
+				  }
+				}""")
+			.execute()
+			// the recording holds the 16 clinics within 3 km, and 3 of them are within
+			// 1.2
+			// km. A clinic without an English name in OpenStreetMap keeps its Japanese
+			// one.
+			.path("photonNearby[*].name")
+			.entityList(String.class)
+			.containsExactly("Friends Animal Hospital", "代官山動物病院", "ペッツファースト動物病院　代官山高度医療センター")
+			.path("photonNearby[*].distanceMeters")
+			.entityList(Integer.class)
+			.containsExactly(436, 998, 1158)
+			.path("photonNearby[0].tag")
+			.entity(String.class)
+			.isEqualTo("amenity:veterinary")
+			.path("photonNearby[0].layer")
+			.entity(String.class)
+			.isEqualTo("house")
+			.path("photonNearby[0].street")
+			.entity(String.class)
+			.isEqualTo("Meiji-dori Avenue")
+			.path("photonNearby[0].district")
+			.entity(String.class)
+			.isEqualTo("Shibuya")
+			.path("photonNearby[0].countryCode")
+			.entity(String.class)
+			.isEqualTo("JP")
+			// GeoJSON holds the longitude first
+			.path("photonNearby[0].latitude")
+			.entity(Double.class)
+			.isEqualTo(35.6568957)
+			.path("photonNearby[0].longitude")
+			.entity(Double.class)
+			.isEqualTo(139.7048178)
+			.path("photonNearby[0].osmUrl")
+			.entity(String.class)
+			.isEqualTo("https://www.openstreetmap.org/node/1378123982");
+
+		// the places around a point come from /reverse, with the radius in kilometres
+		this.mockUpstreams.verify(1,
+				getRequestedFor(urlPathEqualTo("/photon/reverse")).withQueryParam("lat", equalTo("35.6584716"))
+					.withQueryParam("lon", equalTo("139.700401"))
+					.withQueryParam("radius", equalTo("1.2"))
+					.withQueryParam("osm_tag", equalTo("amenity:veterinary"))
+					.withQueryParam("lang", equalTo("en"))
+					.withQueryParam("limit", equalTo("10")));
+	}
+
+	@Test
+	void dogParksAroundAPlaceFoundByNameFromPhoton() {
+		this.mockUpstreams.resetRequests();
+
+		this.graphQl.document("""
+				{
+				  photonSearch(query: "Shibuya Station", countryCode: "Japan", limit: 1) {
+				    name tag latitude longitude distanceMeters
+				    nearby(tag: "leisure:dog_park", radiusKm: 2, language: "local") { name district distanceMeters }
+				  }
+				}""")
+			.execute()
+			.path("photonSearch[*].name")
+			.entityList(String.class)
+			.containsExactly("Shibuya Station")
+			.path("photonSearch[0].tag")
+			.entity(String.class)
+			.isEqualTo("highway:bus_stop")
+			// the search did not name a point to measure from
+			.path("photonSearch[0].distanceMeters")
+			.valueIsNull()
+			.path("photonSearch[0].nearby[*].name")
+			.entityList(String.class)
+			.containsExactly("Dog Garden", "Green dog", "代々木公園ドッグラン")
+			.path("photonSearch[0].nearby[*].district")
+			.entityList(String.class)
+			.containsExactly("渋谷区", "渋谷区", "渋谷区")
+			.path("photonSearch[0].nearby[*].distanceMeters")
+			.entityList(Integer.class)
+			.containsExactly(998, 1002, 1704);
+
+		// one request finds the place, and the country goes out as its two letters
+		this.mockUpstreams.verify(1,
+				getRequestedFor(urlPathEqualTo("/photon/api")).withQueryParam("q", equalTo("Shibuya Station"))
+					.withQueryParam("countrycode", equalTo("JP"))
+					.withQueryParam("lang", equalTo("en"))
+					.withQueryParam("limit", equalTo("1")));
+		// a second one asks around the point of that place. local is default for Photon,
+		// and the limit has room for the place itself.
+		this.mockUpstreams.verify(1,
+				getRequestedFor(urlPathEqualTo("/photon/reverse")).withQueryParam("lat", equalTo("35.6584716"))
+					.withQueryParam("lon", equalTo("139.700401"))
+					.withQueryParam("radius", equalTo("2.0"))
+					.withQueryParam("osm_tag", equalTo("leisure:dog_park"))
+					.withQueryParam("lang", equalTo("default"))
+					.withQueryParam("limit", equalTo("11")));
+	}
+
+	@Test
+	void photonLeavesAPlaceOutOfItsOwnSurroundings() {
+		this.graphQl.document(
+				"""
+						{ photonSearch(query: "Shibuya Station", limit: 1) { name nearby(radiusKm: 0.5) { name distanceMeters } } }""")
+			.execute()
+			// the recording of the nearest places starts with the station itself, at 0 m
+			.path("photonSearch[0].nearby[*].name")
+			.entityList(String.class)
+			.containsExactly("しぶにしデッキ", "Jingu-dori Street", "Shibuya Deck")
+			.path("photonSearch[0].nearby[*].distanceMeters")
+			.entityList(Integer.class)
+			.containsExactly(9, 9, 19);
+	}
+
+	@Test
+	void photonAsksAroundFivePlacesOfOneQuery() {
+		this.mockUpstreams.resetRequests();
+
+		this.graphQl.document("""
+				{ photonSearch(query: "Shibuya Station", limit: 6) { name nearby(tag: "shop:pet") { name } } }""")
+			.execute()
+			.errors()
+			.satisfy((errors) -> assertThat(errors).singleElement().satisfies((error) -> {
+				assertThat(error.getErrorType()).isEqualTo(ErrorType.BAD_REQUEST);
+				assertThat(error.getMessage()).contains("One query can select nearby on 5 places");
+				assertThat(error.getPath()).isEqualTo("photonSearch[5].nearby");
+			}))
+			// the first five places keep their answers
+			.path("photonSearch[0].nearby[0].name")
+			.entity(String.class)
+			.isEqualTo("ベビードール")
+			.path("photonSearch[5].nearby")
+			.valueIsNull();
+
+		this.mockUpstreams.verify(5, getRequestedFor(urlPathEqualTo("/photon/reverse")));
+	}
+
+	@Test
+	void photonSaysThatALatitudeAbove90MayBeALongitude() {
+		this.mockUpstreams.resetRequests();
+
+		this.graphQl.document("{ photonNearby(latitude: 139.7004, longitude: 35.6585) { name } }")
+			.execute()
+			.errors()
+			.satisfy((errors) -> assertThat(errors).singleElement().satisfies((error) -> {
+				assertThat(error.getErrorType()).isEqualTo(ErrorType.BAD_REQUEST);
+				assertThat(error.getMessage()).contains("139.7004 is outside that range").contains("swapped");
+			}));
+
+		// the point is refused before a request goes out
+		this.mockUpstreams.verify(0, getRequestedFor(urlPathMatching("/photon/.*")));
+	}
+
+	@Test
+	void photonNamesTheLanguagesItHas() {
+		this.graphQl.document("{ photonSearch(query: \"Shibuya Station\", language: \"ja\") { name } }")
+			.execute()
+			.errors()
+			.satisfy((errors) -> assertThat(errors).singleElement().satisfies((error) -> {
+				assertThat(error.getErrorType()).isEqualTo(ErrorType.BAD_REQUEST);
+				assertThat(error.getMessage()).contains("local gives the names as they are written in the country");
+			}));
+	}
+
+	@Test
+	void photonAnswersATagWithoutPlacesWithAnEmptyList() {
+		this.graphQl.document(
+				"""
+						{ photonNearby(latitude: 35.6584716, longitude: 139.700401, tag: "amenity:unicorn_stable") { name } }""")
+			.execute()
+			.path("photonNearby")
+			.entityList(Object.class)
+			.hasSize(0);
+	}
+
+	@Test
 	void dogOccurrencesInBelgiumFromGbif() {
 		this.mockUpstreams.resetRequests();
 
@@ -403,7 +584,8 @@ class MockUpstreamIntegrationTests extends MockUpstreamTests {
 			.path("inaturalistObservationSpeciesCounts.results[0].count")
 			.entity(Integer.class)
 			.isEqualTo(399)
-			// the raccoon dog is native, and iNaturalist names the place for a species that
+			// the raccoon dog is native, and iNaturalist names the place for a species
+			// that
 			// people brought to Tokyo, such as the common raccoon
 			.path("inaturalistObservationSpeciesCounts.results[1].taxon.preferred_establishment_means")
 			.entity(String.class)
