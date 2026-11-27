@@ -1,7 +1,12 @@
 """Writes the GraphQL schema, the table of operations and the mock mappings for the ward tables of the
 Tokyo Statistical Yearbook, from the answers of the tables themselves.
 
-    python3 generate.py <folder with one <apiId>.json for each table> <project root> [--check]
+    python3 generate.py <folder with the answers of the tables> <project root> [--check]
+
+The folder holds one JSON file for each table, as POST /api/{apiId}/json?limit=1000 with the body {}
+returned it. The recordings of the mock profile are such a folder:
+
+    python3 tools/tokyo-yearbook/generate.py src/main/resources/mock-upstreams/__files/tokyo-yearbook .
 
 A column becomes a field named after the English part of its header: "公衆浴場 Public baths／総数 Total"
 becomes publicBathsTotal, and the header itself is the description of the field. A column is Int when
@@ -86,14 +91,15 @@ for path in glob.glob(os.path.join(SOURCE, "*.json")):
     title = unicodedata.normalize("NFKC", answer["metadata"]["dataTitle"])
     match = re.match(r"\s*(\d+-\d+)\s+(.*)", title)
     if match and "地域コード" in answer["hits"][0]:
-        by_number.setdefault(match.group(1), []).append((answer, match.group(2).strip()))
+        by_number.setdefault(match.group(1), []).append((answer, match.group(2).strip(), path))
 
-operations, sdl = [], []
+operations, sdl, recordings = [], [], {}
 for table_number, field, english_title in TABLES:
     candidates = [c for c in by_number.get(table_number, []) if sum(1 for r in c[0]["hits"] if ward(r)) == 23]
     if len(candidates) != 1:
         problems.append(f"{table_number}: {len(candidates)} tables with 23 ward rows"); continue
-    answer, japanese_title = candidates[0]
+    answer, japanese_title, recorded = candidates[0]
+    recordings[field] = recorded
     hits, api = answer["hits"], answer["metadata"]["apiId"]
     headers = [h for h in hits[0] if h not in STANDARD]
     named = []
@@ -234,7 +240,9 @@ files = os.path.join(ROOT, "src/main/resources/mock-upstreams/__files/tokyo-year
 os.makedirs(files, exist_ok=True)
 mappings = []
 for o in operations:
-    shutil.copy(os.path.join(SOURCE, o["apiId"] + ".json"), os.path.join(files, o["field"] + ".json"))
+    target = os.path.join(files, o["field"] + ".json")
+    if os.path.abspath(recordings[o["field"]]) != os.path.abspath(target):
+        shutil.copy(recordings[o["field"]], target)
     mappings.append({"name": f"Tokyo Statistical Yearbook 2024, table {o['table']}: {o['title']}", "priority": 2,
         "request": {"method": "POST", "urlPath": f"/tokyo-open-data/api/{o['apiId']}/json", "headers": {"Content-Type": {"contains": "application/json"}}, "bodyPatterns": [{"equalToJson": "{}"}]},
         "response": {"status": 200, "headers": {"Content-Type": "application/json"}, "bodyFileName": f"tokyo-yearbook/{o['field']}.json"},
