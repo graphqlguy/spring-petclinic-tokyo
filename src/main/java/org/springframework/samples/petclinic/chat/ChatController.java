@@ -45,7 +45,11 @@ class ChatController {
 				and Consultation Center took in, its animal welfare promoters, the offices to call about a lost
 				dog or cat, the animal hospitals of Machida City, the dogs and dog bites of Fuchu City, the dogs
 				and dead animals of Taito City, the rabies vaccinations of Komae City, and the animals and
-				visitors of Tokyo's zoos.
+				visitors of Tokyo's zoos. It also has 53 tables of the Tokyo Statistical Yearbook of 2024 with a
+				row for each ward, city, town and village of Tokyo: population, households, housing, roads,
+				cars, post offices, parks, nurseries, hospitals and clinics, restaurants and food shops,
+				public baths, barbers and beauty salons, hotels, cinemas, garbage, fires, ambulance calls,
+				land prices and taxes.
 				For a question on any of these topics, search the schema before you decide the API cannot answer it.
 				When an answer comes from the open data catalogue, name it and the city or bureau that published
 				the table.

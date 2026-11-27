@@ -85,6 +85,21 @@ record TokyoMunicipality(String name, String japaneseName, Kind kind) {
 	}
 
 	/**
+	 * The municipality with this Japanese name, or null when the name is of something
+	 * else, such as 区部, the sum of the wards. The village 青ケ島村 is found under its other
+	 * spelling 青ヶ島村 too.
+	 */
+	static TokyoMunicipality known(String japaneseName) {
+		String name = (japaneseName != null) ? japaneseName.replace('ヶ', 'ケ') : null;
+		for (TokyoMunicipality municipality : ALL) {
+			if (municipality.japaneseName.equals(name)) {
+				return municipality;
+			}
+		}
+		return null;
+	}
+
+	/**
 	 * Finds the municipality a client named. The Japanese name matches, and so does the
 	 * name in Latin letters in upper or lower case, with or without the suffix of its
 	 * kind: Setagaya-ku, Setagaya, Setagaya Ward and Setagaya City all name 世田谷区. The

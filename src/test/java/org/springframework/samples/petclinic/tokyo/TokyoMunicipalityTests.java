@@ -21,6 +21,17 @@ class TokyoMunicipalityTests {
 	}
 
 	@Test
+	void knowsAMunicipalityByItsJapaneseNameAndLeavesTheSumsOut() {
+		assertThat(TokyoMunicipality.known("渋谷区").name()).isEqualTo("Shibuya-ku");
+		// the yearbook writes the village with a small ヶ
+		assertThat(TokyoMunicipality.known("青ヶ島村").name()).isEqualTo("Aogashima-mura");
+		// 区部 is the sum of the wards, and 東京都 all of Tokyo
+		assertThat(TokyoMunicipality.known("区部")).isNull();
+		assertThat(TokyoMunicipality.known("東京都")).isNull();
+		assertThat(TokyoMunicipality.known(null)).isNull();
+	}
+
+	@Test
 	void asksWhichOfTwoMunicipalitiesWithOneNameIsMeant() {
 		assertThatExceptionOfType(InvalidArgumentException.class).isThrownBy(() -> TokyoMunicipality.named("Toshima"))
 			.withMessageContaining("Toshima-ku and Toshima-mura");

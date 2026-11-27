@@ -1,0 +1,4919 @@
+{
+ "tables": [
+  {
+   "field": "tokyoLandAreaByDistrict",
+   "apiId": "t000003d2000001147-8eb57506d9836e44a1badbb930a1ee57-0",
+   "table": "1-1",
+   "title": "Land area by district",
+   "japaneseTitle": "地域別土地面積",
+   "mark": true,
+   "columns": [
+    {
+     "name": "year",
+     "header": "Year",
+     "type": "Int"
+    },
+    {
+     "name": "areaKm2",
+     "header": "面積 Area (km2)",
+     "type": "Float"
+    },
+    {
+     "name": "permillage",
+     "header": "千分比 Permillage (‰)",
+     "type": "Float"
+    }
+   ]
+  },
+  {
+   "field": "tokyoLandUseByDistrict",
+   "apiId": "t000003d2000001147-007ca56a2c8c9e1f14b6b88a9c755aff-0",
+   "table": "1-2",
+   "title": "Land use area by district",
+   "japaneseTitle": "地域別土地利用面積",
+   "mark": true,
+   "columns": [
+    {
+     "name": "total",
+     "header": "総数 Total",
+     "type": "Float"
+    },
+    {
+     "name": "residential",
+     "header": "宅地 Residential",
+     "type": "Float"
+    },
+    {
+     "name": "otherUse",
+     "header": "その他 Other use",
+     "type": "Float"
+    },
+    {
+     "name": "otherUseOfWhichAreOpenAir",
+     "header": "その他 Other use／うち屋外利用地 of which are open air",
+     "type": "Float"
+    },
+    {
+     "name": "parksEtc",
+     "header": "公園等 Parks etc.",
+     "type": "Float"
+    },
+    {
+     "name": "unusedLandEtc",
+     "header": "未利用地等 Unused land etc.",
+     "type": "Float"
+    },
+    {
+     "name": "roadsAndOthers",
+     "header": "道路等 Roads and others",
+     "type": "Float"
+    },
+    {
+     "name": "roadsAndOthersOfWhichAreRoads",
+     "header": "道路等 Roads and others／うち道路 of which are roads",
+     "type": "Float"
+    },
+    {
+     "name": "farmUse",
+     "header": "農用地 Farm use ",
+     "type": "Float"
+    },
+    {
+     "name": "waterSpaceRiversAndCanals",
+     "header": "水面河川水路 Water space， rivers and canals ",
+     "type": "Float"
+    },
+    {
+     "name": "woodsAndForests",
+     "header": "森林 Woods and forests",
+     "type": "Float"
+    },
+    {
+     "name": "fields",
+     "header": "原野 Fields",
+     "type": "Float"
+    }
+   ]
+  },
+  {
+   "field": "tokyoLandByCategoryAndDistrict",
+   "apiId": "t000003d2000001147-fa5e70681d0128a0961116c31c0a2d78-0",
+   "table": "1-3",
+   "title": "Land area by district and land category",
+   "japaneseTitle": "地域、地目別土地面積",
+   "mark": false,
+   "columns": [
+    {
+     "name": "year",
+     "header": "Year",
+     "type": "Int"
+    },
+    {
+     "name": "total",
+     "header": "総数 Total ",
+     "type": "Float"
+    },
+    {
+     "name": "landForBuildingsTotal",
+     "header": "宅地 Land for buildings／計  Total ",
+     "type": "Float"
+    },
+    {
+     "name": "landForBuildingsCommercialDistrict",
+     "header": "宅地 Land for buildings／商業地区 Commercial district ",
+     "type": "Float"
+    },
+    {
+     "name": "landForBuildingsIndustrialDistrict",
+     "header": "宅地 Land for buildings／工業地区 Industrial district ",
+     "type": "Float"
+    },
+    {
+     "name": "landForBuildingsResidentialDistrict",
+     "header": "宅地 Land for buildings／住宅地区 Residential district ",
+     "type": "Float"
+    },
+    {
+     "name": "landForBuildingsOthers",
+     "header": "宅地 Land for buildings／その他  Others 1)",
+     "type": "Float"
+    },
+    {
+     "name": "paddyFields",
+     "header": "田 Paddy fields  ",
+     "type": "Float"
+    },
+    {
+     "name": "ordinaryFields",
+     "header": "畑 Ordinary fields  ",
+     "type": "Float"
+    },
+    {
+     "name": "forests",
+     "header": "山林 Forests  ",
+     "type": "Float"
+    },
+    {
+     "name": "wasteLand",
+     "header": "原野 Waste land  ",
+     "type": "Float"
+    },
+    {
+     "name": "pondsAndSwamps",
+     "header": "池沼 Ponds and swamps  ",
+     "type": "Float"
+    },
+    {
+     "name": "miscellaneousLand",
+     "header": "雑種地 Miscellaneous land 2)",
+     "type": "Float"
+    },
+    {
+     "name": "landUnderTheLegalTaxExemptionLimit",
+     "header": "免税点未満 Land under the legal tax exemption limit 3)",
+     "type": "Float"
+    }
+   ]
+  },
+  {
+   "field": "tokyoLandUseByPlanningZoneAndDistrict",
+   "apiId": "t000003d2000001147-547d37a61dea94009b3981a4e276c40f-0",
+   "table": "1-4",
+   "title": "Land use area by city planning zone",
+   "japaneseTitle": "都市計画区域別土地利用面積",
+   "mark": false,
+   "columns": [
+    {
+     "name": "endOfFiscalYear",
+     "header": "End of fiscal year",
+     "type": "Int"
+    },
+    {
+     "name": "cityPlanningAreas",
+     "header": "都市計画区域 City planning areas",
+     "type": "Float"
+    },
+    {
+     "name": "urbanizationPromotionAreas",
+     "header": "市街化区域 Urbanization promotion areas",
+     "type": "Float"
+    },
+    {
+     "name": "urbanizationControlAreas",
+     "header": "市街化調整区域 Urbanization control areas",
+     "type": "Float"
+    },
+    {
+     "name": "useZoningTotal",
+     "header": "用途地域 Use zoning／総数 Total",
+     "type": "Float"
+    },
+    {
+     "name": "useZoningCategory1LowRiseExclusiveResidentialDistricts",
+     "header": "用途地域 Use zoning／第1種低層住居専用地域 Category 1 low-rise exclusive residential districts",
+     "type": "Float"
+    },
+    {
+     "name": "useZoningCategory2LowRiseExclusiveResidentialDistricts",
+     "header": "用途地域 Use zoning／第2種低層住居専用地域 Category 2 low-rise exclusive residential districts",
+     "type": "Float"
+    },
+    {
+     "name": "useZoningCategory1MidHighRiseExclusiveResidentialDistricts",
+     "header": "用途地域 Use zoning／第1種中高層住居専用地域 Category 1 mid-high rise exclusive residential districts",
+     "type": "Float"
+    },
+    {
+     "name": "useZoningCategory2MidHighRiseExclusiveResidentialDistricts",
+     "header": "用途地域 Use zoning／第2種中高層住居専用地域 Category 2 mid-high rise exclusive residential districts",
+     "type": "Float"
+    },
+    {
+     "name": "useZoningCategory1ResidentialDistricts",
+     "header": "用途地域 Use zoning／第1種住居地域 Category 1 residential districts",
+     "type": "Float"
+    },
+    {
+     "name": "useZoningCategory2ResidentialDistricts",
+     "header": "用途地域 Use zoning／第2種住居地域 Category 2 residential districts",
+     "type": "Float"
+    },
+    {
+     "name": "useZoningQuasiresidentialDistricts",
+     "header": "用途地域 Use zoning／準住居地域 Quasiresidential districts",
+     "type": "Float"
+    },
+    {
+     "name": "useZoningNeighborhoodCommercialDistricts",
+     "header": "用途地域 Use zoning／近隣商業地域 Neighborhood commercial districts",
+     "type": "Float"
+    },
+    {
+     "name": "useZoningCommercialDistricts",
+     "header": "用途地域 Use zoning／商業地域 Commercial districts",
+     "type": "Float"
+    },
+    {
+     "name": "useZoningQuasiindustrialDistricts",
+     "header": "用途地域 Use zoning／準工業地域 Quasiindustrial districts",
+     "type": "Float"
+    },
+    {
+     "name": "useZoningIndustrialDistricts",
+     "header": "用途地域 Use zoning／工業地域 Industrial districts",
+     "type": "Float"
+    },
+    {
+     "name": "useZoningExclusiveIndustrialDistricts",
+     "header": "用途地域 Use zoning／工業専用地域 Exclusive industrial districts",
+     "type": "Float"
+    }
+   ]
+  },
+  {
+   "field": "tokyoLandOwnershipByDistrict",
+   "apiId": "t000003d2000001147-9724903e4c556eabc214973b8bec44ec-0",
+   "table": "1-5",
+   "title": "Land ownership by ward and city and by owner, all land categories",
+   "japaneseTitle": "区市別、所有者別土地所有状況(全地目)",
+   "mark": true,
+   "columns": [
+    {
+     "name": "totalNumberOfOwners",
+     "header": "総数 Total／所有者数 Number of owners",
+     "type": "Int"
+    },
+    {
+     "name": "totalArea",
+     "header": "総数 Total／面積 Area 2)",
+     "type": "Int"
+    },
+    {
+     "name": "individualNumberOfOwners",
+     "header": "個人 Individual／所有者数 Number of owners",
+     "type": "Int"
+    },
+    {
+     "name": "individualArea",
+     "header": "個人 Individual／面積 Area 2)",
+     "type": "Int"
+    },
+    {
+     "name": "companiesNumberOfOwners",
+     "header": "法人 Companies／所有者数 Number of owners",
+     "type": "Int"
+    },
+    {
+     "name": "companiesArea",
+     "header": "法人 Companies／面積 Area 2)",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoPopulationByDistrict",
+   "apiId": "t000003d2000001148-76a8519f735aff7db13668a6734eb885-0",
+   "table": "2-3",
+   "title": "Population by district",
+   "japaneseTitle": "地域別人口",
+   "mark": true,
+   "columns": [
+    {
+     "name": "oct1_1920Census",
+     "header": "大正9年10月1日（国勢調査）Oct.1， 1920(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_1925Census",
+     "header": "大正14年10月1日（国勢調査）Oct.1， 1925(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_1930Census",
+     "header": "昭和5年10月1日（国勢調査）Oct.1， 1930(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_1935Census",
+     "header": "昭和10年10月1日（国勢調査）Oct.1， 1935(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_1940Census",
+     "header": "昭和15年10月1日（国勢調査）Oct.1， 1940(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "feb22_1944Survey",
+     "header": "昭和19年2月22日（人口調査）　Feb.22， 1944(Survey) 1)",
+     "type": "Int"
+    },
+    {
+     "name": "nov1_1945Survey",
+     "header": "昭和20年11月1日（人口調査）Nov.1， 1945(Survey)",
+     "type": "Int"
+    },
+    {
+     "name": "apr26_1946Survey",
+     "header": "昭和21年4月26日（人口調査）Apr.26， 1946(Survey)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_1947Census",
+     "header": "昭和22年10月1日（国勢調査）Oct.1， 1947(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "aug1_1948Survey",
+     "header": "昭和23年8月1日（常住人口調査）Aug.1， 1948(Survey)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_1950Census",
+     "header": "昭和25年10月1日（国勢調査）Oct.1， 1950(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_1955Census",
+     "header": "昭和30年10月1日（国勢調査）Oct.1， 1955(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_1960Census",
+     "header": "昭和35年10月1日（国勢調査）Oct.1， 1960(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_1965Census",
+     "header": "昭和40年10月1日（国勢調査）Oct.1， 1965(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_1970Census",
+     "header": "昭和45年10月1日（国勢調査）Oct.1， 1970(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_1975Census",
+     "header": "昭和50年10月1日（国勢調査）Oct.1， 1975(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_1980Census",
+     "header": "昭和55年10月1日（国勢調査）Oct.1， 1980(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_1985Census",
+     "header": "昭和60年10月1日（国勢調査）Oct.1， 1985(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_1990Census",
+     "header": "平成2年10月1日（国勢調査）Oct.1， 1990(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_1995Census",
+     "header": "平成7年10月1日（国勢調査）Oct.1， 1995(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_2000Census",
+     "header": "平成12年10月1日（国勢調査）Oct.1， 2000(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_2005Census",
+     "header": "平成17年10月1日（国勢調査）Oct.1， 2005(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_2010Census",
+     "header": "平成22年10月1日（国勢調査）Oct.1， 2010(Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_2015Census",
+     "header": "平成27年10月1日(国勢調査) Oct.1， 2015 (Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_2019EstimateAdjusted",
+     "header": "令和元年10月1日(推計(補正)) Oct. 1， 2019 (Estimate(adjusted))",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_2020Census",
+     "header": "令和2年10月1日（国勢調査） Oct. 1， 2020 (Census)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_2021Estimate",
+     "header": "令和3年10月1日(推計) Oct. 1， 2021 (Estimate)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_2022Estimate",
+     "header": "令和4年10月1日(推計) Oct. 1， 2022 (Estimate)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_2023Estimate",
+     "header": "令和5年10月1日(推計) Oct. 1， 2023 (Estimate)",
+     "type": "Int"
+    },
+    {
+     "name": "oct1_2024Estimate",
+     "header": "令和6年10月1日(推計) Oct. 1， 2024 (Estimate)",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoPopulationMovementByDistrict",
+   "apiId": "t000003d2000001148-5e1036ec8a10bcbbeaaead1b98223814-0",
+   "table": "2-6",
+   "title": "Population movement by district",
+   "japaneseTitle": "地域別移動人口",
+   "mark": false,
+   "columns": [
+    {
+     "name": "interPrefectureMigrationNetSocialIncreaseDecrease",
+     "header": "他県との移動 Inter-prefecture migration／社会増減 Net social increase／decrease",
+     "type": "Int"
+    },
+    {
+     "name": "interPrefectureMigrationInMigration",
+     "header": "他県との移動 Inter-prefecture migration／転入 In-migration",
+     "type": "Int"
+    },
+    {
+     "name": "interPrefectureMigrationOutMigration",
+     "header": "他県との移動 Inter-prefecture migration／転出 Out-migration",
+     "type": "Int"
+    },
+    {
+     "name": "netMigrationWithinTokyo",
+     "header": "都内間の移動増減数 Net migration within Tokyo",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoVitalStatisticsByDistrict",
+   "apiId": "t000003d2000001148-9bdc7a706d1c477b2d0eb4e07cb4e14c-0",
+   "table": "2-7",
+   "title": "Vital statistics by district and sex",
+   "japaneseTitle": "人口動態 (3)地域、男女別",
+   "mark": false,
+   "columns": [
+    {
+     "name": "liveBirthsTotal",
+     "header": "出生 Live births／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "liveBirthsMale",
+     "header": "出生 Live births／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "liveBirthsFemale",
+     "header": "出生 Live births／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "deathsTotal",
+     "header": "死亡 Deaths／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "deathsMale",
+     "header": "死亡 Deaths／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "deathsFemale",
+     "header": "死亡 Deaths／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "naturalChangeTotal",
+     "header": "自然増減 Natural change／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "naturalChangeMale",
+     "header": "自然増減 Natural change／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "naturalChangeFemale",
+     "header": "自然増減 Natural change／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "relistedInfantDeathsTotal",
+     "header": "(再掲)乳児死亡 (relisted) Infant deaths／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "relistedInfantDeathsMale",
+     "header": "(再掲)乳児死亡 (relisted) Infant deaths／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "relistedInfantDeathsFemale",
+     "header": "(再掲)乳児死亡 (relisted) Infant deaths／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "relistedInfantDeathsOfWhichDeathsOfTheNewbornBabiesUnder4WeeksTotal",
+     "header": "(再掲)乳児死亡 (relisted) Infant deaths／(うち)新生児(生後4週未満)死亡 (of which) Deaths of the newborn babies (under 4 weeks)／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "relistedInfantDeathsOfWhichDeathsOfTheNewbornBabiesUnder4WeeksMale",
+     "header": "(再掲)乳児死亡 (relisted) Infant deaths／(うち)新生児(生後4週未満)死亡 (of which) Deaths of the newborn babies (under 4 weeks)／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "relistedInfantDeathsOfWhichDeathsOfTheNewbornBabiesUnder4WeeksFemale",
+     "header": "(再掲)乳児死亡 (relisted) Infant deaths／(うち)新生児(生後4週未満)死亡 (of which) Deaths of the newborn babies (under 4 weeks)／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "foetalDeathsTotal",
+     "header": "死産 Foetal deaths／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "foetalDeathsSpontaneous",
+     "header": "死産 Foetal deaths／自然 Spontaneous",
+     "type": "Int"
+    },
+    {
+     "name": "foetalDeathsArtificial",
+     "header": "死産 Foetal deaths／人工 Artificial",
+     "type": "Int"
+    },
+    {
+     "name": "totalFertilityRate",
+     "header": "合計特殊出生率 Total fertility rate",
+     "type": "Float"
+    },
+    {
+     "name": "marriages",
+     "header": "婚姻 Marriages",
+     "type": "Int"
+    },
+    {
+     "name": "divorces",
+     "header": "離婚 Divorces",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoHouseholdsByDistrict",
+   "apiId": "t000003d2000001148-c64479216d3920936a715b921e1c5610-0",
+   "table": "2-10",
+   "title": "Private households by district, number of household members and family type",
+   "japaneseTitle": "一般世帯の地域、世帯人員、世帯の家族類型別世帯数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "privateHouseholdsTotal",
+     "header": "一般世帯 Private households／総数  Total 1) ",
+     "type": "Int"
+    },
+    {
+     "name": "privateHouseholdsHouseholdsByNumberOfHouseholdMembersPerson",
+     "header": "一般世帯 Private households／世帯人員別世帯数 Households by number of household members／1人 Person",
+     "type": "Int"
+    },
+    {
+     "name": "privateHouseholdsHouseholdsByNumberOfHouseholdMembers2Persons",
+     "header": "一般世帯 Private households／世帯人員別世帯数 Households by number of household members／2人 Persons",
+     "type": "Int"
+    },
+    {
+     "name": "privateHouseholdsHouseholdsByNumberOfHouseholdMembers3Persons",
+     "header": "一般世帯 Private households／世帯人員別世帯数 Households by number of household members／3人 Persons",
+     "type": "Int"
+    },
+    {
+     "name": "privateHouseholdsHouseholdsByNumberOfHouseholdMembers4Persons",
+     "header": "一般世帯 Private households／世帯人員別世帯数 Households by number of household members／4人 Persons",
+     "type": "Int"
+    },
+    {
+     "name": "privateHouseholdsHouseholdsByNumberOfHouseholdMembersAndOver",
+     "header": "一般世帯 Private households／世帯人員別世帯数 Households by number of household members／5人以上 and over",
+     "type": "Int"
+    },
+    {
+     "name": "privateHouseholdsMembersPerHousehold",
+     "header": "一般世帯 Private households／1世帯当たり人員 Members per household",
+     "type": "Float"
+    },
+    {
+     "name": "privateHouseholdsTotal1",
+     "header": "一般世帯 Private households／総数  Total 1) 1",
+     "type": "Int"
+    },
+    {
+     "name": "privateHouseholdsRelativeHouseholdsTotal",
+     "header": "一般世帯 Private households／親族のみの世帯 Relative households／総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "privateHouseholdsRelativeHouseholdsNuclearFamilyTotal",
+     "header": "一般世帯 Private households／親族のみの世帯 Relative households／1　核家族世帯 Nuclear family／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "privateHouseholdsRelativeHouseholdsNuclearFamilyMarriedCoupleOnly",
+     "header": "一般世帯 Private households／親族のみの世帯 Relative households／1　核家族世帯 Nuclear family／夫婦のみの世帯 Married couple only",
+     "type": "Int"
+    },
+    {
+     "name": "privateHouseholdsRelativeHouseholdsNuclearFamilyMarriedCoupleAndChildRen",
+     "header": "一般世帯 Private households／親族のみの世帯 Relative households／1　核家族世帯 Nuclear family／夫婦と子供から成る世帯 Married couple and child(ren)",
+     "type": "Int"
+    },
+    {
+     "name": "privateHouseholdsRelativeHouseholdsNuclearFamilySingleFatherFamily",
+     "header": "一般世帯 Private households／親族のみの世帯 Relative households／1　核家族世帯 Nuclear family／男親と子供から成る世帯 Single-father family",
+     "type": "Int"
+    },
+    {
+     "name": "privateHouseholdsRelativeHouseholdsNuclearFamilySingleMotherFamily",
+     "header": "一般世帯 Private households／親族のみの世帯 Relative households／1　核家族世帯 Nuclear family／女親と子供から成る世帯 Single-mother family ",
+     "type": "Int"
+    },
+    {
+     "name": "privateHouseholdsRelativeHouseholdsOtherRelativeHouseholds",
+     "header": "一般世帯 Private households／親族のみの世帯 Relative households／2　その他の親族世帯 Other relative households",
+     "type": "Int"
+    },
+    {
+     "name": "privateHouseholdsNonRelativeHouseholds",
+     "header": "一般世帯 Private households／非親族を含む世帯 Non-relative households",
+     "type": "Int"
+    },
+    {
+     "name": "privateHouseholdsOnePersonHouseholds",
+     "header": "一般世帯 Private households／単独世帯 One-person  households",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoDaytimePopulationTrendByDistrict",
+   "apiId": "t000003d2000001148-b4ff506aa1e89163f5af581c858a1ecd-0",
+   "table": "2-11",
+   "title": "Daytime population and resident population by district over time",
+   "japaneseTitle": "地域別昼間・常住人口の推移",
+   "mark": false,
+   "columns": [
+    {
+     "name": "daytimePopulationYear1990",
+     "header": "昼間人口 Daytime population／平成2年 1990",
+     "type": "Int"
+    },
+    {
+     "name": "daytimePopulationYear1995",
+     "header": "昼間人口 Daytime population／平成7年 1995",
+     "type": "Int"
+    },
+    {
+     "name": "daytimePopulationYear2000",
+     "header": "昼間人口 Daytime population／平成12年 2000",
+     "type": "Int"
+    },
+    {
+     "name": "daytimePopulationYear2005",
+     "header": "昼間人口 Daytime population／平成17年 2005 2) ",
+     "type": "Int"
+    },
+    {
+     "name": "daytimePopulationYear2010",
+     "header": "昼間人口 Daytime population／平成22年 2010 2) ",
+     "type": "Int"
+    },
+    {
+     "name": "daytimePopulationYear2015",
+     "header": "昼間人口 Daytime population／平成27年 2015",
+     "type": "Int"
+    },
+    {
+     "name": "daytimePopulationYear2020",
+     "header": "昼間人口 Daytime population／令和2年 2020",
+     "type": "Int"
+    },
+    {
+     "name": "daytimePopulationYear2020Male",
+     "header": "昼間人口 Daytime population／令和2年 2020／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "daytimePopulationYear2020Female",
+     "header": "昼間人口 Daytime population／令和2年 2020／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "deJurePopulationYear1990",
+     "header": "常住人口 De jure population ／平成2年 1990 1) ",
+     "type": "Int"
+    },
+    {
+     "name": "deJurePopulationYear1995",
+     "header": "常住人口 De jure population ／平成7年 1995 1) ",
+     "type": "Int"
+    },
+    {
+     "name": "deJurePopulationYear2000",
+     "header": "常住人口 De jure population ／平成12年 2000 1) ",
+     "type": "Int"
+    },
+    {
+     "name": "deJurePopulationYear2005",
+     "header": "常住人口 De jure population ／平成17年 2005  1)2) ",
+     "type": "Int"
+    },
+    {
+     "name": "deJurePopulationYear2010",
+     "header": "常住人口 De jure population ／平成22年 2010  1)2) ",
+     "type": "Int"
+    },
+    {
+     "name": "deJurePopulationYear2015",
+     "header": "常住人口 De jure population ／平成27年 2015 1) ",
+     "type": "Int"
+    },
+    {
+     "name": "deJurePopulationYear2020",
+     "header": "常住人口 De jure population ／令和2年 2020 1) ",
+     "type": "Int"
+    },
+    {
+     "name": "deJurePopulationYear2020Male",
+     "header": "常住人口 De jure population／令和2年 2020／男 Male 1) ",
+     "type": "Int"
+    },
+    {
+     "name": "deJurePopulationYear2020Female",
+     "header": "常住人口 De jure population／令和2年 2020／女 Female 1) ",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoDaytimePopulationByDistrict",
+   "apiId": "t000003d2000001148-d9d8d287a4f4f4e56b15074b778fe19e-0",
+   "table": "2-12",
+   "title": "Daytime population, inflow population and outflow population by district",
+   "japaneseTitle": "地域別昼間人口及び流入・流出人口",
+   "mark": false,
+   "columns": [
+    {
+     "name": "daytimePopulation",
+     "header": "昼間人口 Daytime population",
+     "type": "Int"
+    },
+    {
+     "name": "deJurePopulation",
+     "header": "常住人口 De jure population",
+     "type": "Int"
+    },
+    {
+     "name": "bCNetInflowOfPopulationTotal",
+     "header": "(A)流入超過人口(=B-C) Net inflow of population／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "bCNetInflowOfPopulation15Commuters15yearsOldAndOver",
+     "header": "(A)流入超過人口(=B-C) Net inflow of population／通勤者(15歳以上) Commuters (15years old and over)",
+     "type": "Int"
+    },
+    {
+     "name": "bCNetInflowOfPopulationPupilsAndStudents",
+     "header": "(A)流入超過人口(=B-C) Net inflow of population／通学者 Pupils and students",
+     "type": "Int"
+    },
+    {
+     "name": "populationInflowTotal",
+     "header": "(B)流入人口 Population inflow／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "populationInflow15Commuters15yearsOldAndOver",
+     "header": "(B)流入人口 Population inflow／通勤者(15歳以上)Commuters (15years old and over)",
+     "type": "Int"
+    },
+    {
+     "name": "populationInflowPupilsAndStudents",
+     "header": "(B)流入人口 Population inflow／通学者 Pupils and students",
+     "type": "Int"
+    },
+    {
+     "name": "populationOutflowTotal",
+     "header": "(C)流出人口 Population outflow／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "populationOutflow15Commuters15yearsOldAndOver",
+     "header": "(C)流出人口 Population outflow／通勤者(15歳以上) Commuters (15years old and over)",
+     "type": "Int"
+    },
+    {
+     "name": "populationOutflowPupilsAndStudents",
+     "header": "(C)流出人口 Population outflow／通学者 Pupils and students",
+     "type": "Int"
+    },
+    {
+     "name": "areaKm2",
+     "header": "面積 Area (km2)  1)",
+     "type": "Float"
+    },
+    {
+     "name": "n1km2DaytimePopulationDensityPerSqKm",
+     "header": "昼間人口密度(1km2につき) Daytime population density per sq. km",
+     "type": "Float"
+    },
+    {
+     "name": "ratioOfDaytimePopulationToNighttimePopulation",
+     "header": "昼夜間人口比率 Ratio of daytime population to nighttime population  2)",
+     "type": "Float"
+    }
+   ]
+  },
+  {
+   "field": "tokyoBuildingsByDistrict",
+   "apiId": "t000003d2000001149-3c7456f51b1ad2e27730c48947ba1093-0",
+   "table": "3-2",
+   "title": "Buildings and floor area by district, kind and structure",
+   "japaneseTitle": "地域、種類、構造別家屋の棟数及び床面積",
+   "mark": false,
+   "columns": [
+    {
+     "name": "year",
+     "header": "Year",
+     "type": "Int"
+    },
+    {
+     "name": "woodenBuildingsTotalNumber",
+     "header": "木造家屋 Wooden buildings／総数 Total／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "woodenBuildingsTotalFloorSpaceM2",
+     "header": "木造家屋 Wooden buildings／総数 Total／床面積 Floor space (m2)　",
+     "type": "Int"
+    },
+    {
+     "name": "woodenBuildingsExclusiveDwellingsNumber",
+     "header": "木造家屋 Wooden buildings／専用住宅 Exclusive dwellings／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "woodenBuildingsExclusiveDwellingsFloorSpaceM2",
+     "header": "木造家屋 Wooden buildings／専用住宅 Exclusive dwellings／床面積 Floor space  (m2)",
+     "type": "Int"
+    },
+    {
+     "name": "woodenBuildingsMultiUseDwellingsNumber",
+     "header": "木造家屋 Wooden buildings／併用住宅 Multi-use dwellings／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "woodenBuildingsMultiUseDwellingsFloorSpaceM2",
+     "header": "木造家屋 Wooden buildings／併用住宅 Multi-use dwellings／床面積 Floor space (m2)",
+     "type": "Int"
+    },
+    {
+     "name": "woodenBuildingsApartmentHousesNumber",
+     "header": "木造家屋 Wooden buildings／アパート Apartment houses／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "woodenBuildingsApartmentHousesFloorSpaceM2",
+     "header": "木造家屋 Wooden buildings／アパート Apartment houses／床面積 Floor space (m2)",
+     "type": "Int"
+    },
+    {
+     "name": "woodenBuildingsOthersNumber",
+     "header": "木造家屋 Wooden buildings／その他 Others／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "woodenBuildingsOthersFloorSpaceM2",
+     "header": "木造家屋 Wooden buildings／その他 Others／床面積 Floor space (m2)",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByTypeTotalNumber",
+     "header": "種類別非木造家屋 Non-wooden buildings by type／総数 Total／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByTypeTotalFloorSpaceM2",
+     "header": "種類別非木造家屋 Non-wooden buildings by type／総数 Total／床面積 Floor space (m2)",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByTypeOfficesStoresNumber",
+     "header": "種類別非木造家屋 Non-wooden buildings by type／事務所、店舗 Offices， stores／棟数 Number  1)",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByTypeOfficesStoresFloorSpaceM2",
+     "header": "種類別非木造家屋 Non-wooden buildings by type／事務所、店舗 Offices， stores／床面積 Floor space (m2)  1)",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByTypeResidentialBuildingsNumber",
+     "header": "種類別非木造家屋 Non-wooden buildings by type／住宅用建物 Residential buildings／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByTypeResidentialBuildingsFloorSpaceM2",
+     "header": "種類別非木造家屋 Non-wooden buildings by type／住宅用建物 Residential buildings／床面積 Floor space (m2)",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByTypeHospitalsHotelsNumber",
+     "header": "種類別非木造家屋 Non-wooden buildings by type／病院、ホテルHospitals， hotels／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByTypeHospitalsHotelsFloorSpaceM2",
+     "header": "種類別非木造家屋 Non-wooden buildings by type／病院、ホテルHospitals， hotels／床面積 Floor space (m2)",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByTypeFactoriesStorehousesNumber",
+     "header": "種類別非木造家屋 Non-wooden buildings by type／工場、倉庫 Factories，storehouses／棟数 Number  2)",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByTypeFactoriesStorehousesFloorSpaceM2",
+     "header": "種類別非木造家屋 Non-wooden buildings by type／工場、倉庫 Factories， storehouses／床面積 Floor space (m2) 2)",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByTypeOthersNumber",
+     "header": "種類別非木造家屋 Non-wooden buildings by type／その他 Others／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByTypeOthersFloorSpaceM2",
+     "header": "種類別非木造家屋 Non-wooden buildings by type／その他 Others／床面積 Floor space (m2)",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByStructureSteelReinforcedConcreteNumber",
+     "header": "構造別非木造家屋 Non-wooden buildings by structure／鉄骨鉄筋コンクリート造 Steel reinforced concrete／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByStructureSteelReinforcedConcreteFloorSpaceM2",
+     "header": "構造別非木造家屋 Non-wooden buildings by structure／鉄骨鉄筋コンクリート造 Steel reinforced concrete／床面積 Floor space (m2)",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByStructureReinforcedConcreteNumber",
+     "header": "構造別非木造家屋 Non-wooden buildings by structure／鉄筋コンクリート造 Reinforced concrete／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByStructureReinforcedConcreteFloorSpaceM2",
+     "header": "構造別非木造家屋 Non-wooden buildings by structure／鉄筋コンクリート造 Reinforced concrete／床面積 Floor space (m2)",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByStructureSteelFramedNumber",
+     "header": "構造別非木造家屋 Non-wooden buildings by structure／鉄骨造 Steel-framed／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByStructureSteelFramedFloorSpaceM2",
+     "header": "構造別非木造家屋 Non-wooden buildings by structure／鉄骨造 Steel-framed／床面積 Floor space (m2) ",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByStructureLightGaugeSteelNumber",
+     "header": "構造別非木造家屋 Non-wooden buildings by structure／軽量鉄骨造 Light gauge steel／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByStructureLightGaugeSteelFloorSpaceM2",
+     "header": "構造別非木造家屋 Non-wooden buildings by structure／軽量鉄骨造 Light gauge steel／床面積 Floor space (m2)",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByStructureBrickConcreteBlockEtcNumber",
+     "header": "構造別非木造家屋 Non-wooden buildings by structure／れんが造、コンクリートブロック造等 Brick， concrete-block，etc.／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByStructureBrickConcreteBlockEtcFloorSpaceM2",
+     "header": "構造別非木造家屋 Non-wooden buildings by structure／れんが造、コンクリートブロック造等 Brick， concrete-block， etc.／床面積 Floor space (m2)",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByStructureOthersNumber",
+     "header": "構造別非木造家屋 Non-wooden buildings by structure／その他 Others／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "nonWoodenBuildingsByStructureOthersFloorSpaceM2",
+     "header": "構造別非木造家屋 Non-wooden buildings by structure／その他 Others／床面積 Floor space (m2)",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoDwellingsByDistrict",
+   "apiId": "t000003d2000001149-93d87a02489ee37764bbfe7dcda19e33-0",
+   "table": "3-3",
+   "title": "Dwellings by district, kind of dwelling, tenure, type of building and structure",
+   "japaneseTitle": "地域、住宅の種類、所有関係、建て方、構造別住宅数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "year",
+     "header": "Year",
+     "type": "Int"
+    },
+    {
+     "name": "total",
+     "header": "総数 Total 1)",
+     "type": "Int"
+    },
+    {
+     "name": "typeOfDwellingUsedExclusivelyForLiving",
+     "header": "住宅の種類 Type of dwelling／専用住宅 Used exclusively for living",
+     "type": "Int"
+    },
+    {
+     "name": "typeOfDwellingUsedAlsoForCommerceOrOtherPurposes",
+     "header": "住宅の種類 Type of dwelling／店舗、その他の併用住宅 Used also for commerce or other purposes",
+     "type": "Int"
+    },
+    {
+     "name": "tenureOfDwellingOwnedHouses",
+     "header": "所有関係 Tenure of dwelling／持ち家 Owned houses",
+     "type": "Int"
+    },
+    {
+     "name": "tenureOfDwellingRentedHousesTotal",
+     "header": "所有関係 Tenure of dwelling／借家 Rented houses／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "tenureOfDwellingRentedHousesOwnedByLocalGovernment",
+     "header": "所有関係 Tenure of dwelling／借家 Rented houses／公営の借家 Owned by local government",
+     "type": "Int"
+    },
+    {
+     "name": "tenureOfDwellingRentedHousesOwnedByUrbanRenaissanceAgencyOrPublicCorporation",
+     "header": "所有関係 Tenure of dwelling／借家 Rented houses／都市再生機構(UR）・公社の借家 Owned by Urban Renaissance Agency or public corporation",
+     "type": "Int"
+    },
+    {
+     "name": "tenureOfDwellingRentedHousesOwnedPrivately",
+     "header": "所有関係 Tenure of dwelling／借家 Rented houses／民営借家 Owned privately",
+     "type": "Int"
+    },
+    {
+     "name": "tenureOfDwellingRentedHousesIssuedHouses",
+     "header": "所有関係 Tenure of dwelling／借家 Rented houses／給与住宅 Issued houses",
+     "type": "Int"
+    },
+    {
+     "name": "typeOfBuildingDetachedHouses",
+     "header": "建て方 Type of building／一戸建 Detached houses",
+     "type": "Int"
+    },
+    {
+     "name": "typeOfBuildingTenementHouses",
+     "header": "建て方 Type of building／長屋建 Tenement houses",
+     "type": "Int"
+    },
+    {
+     "name": "typeOfBuildingApartmentsTotal",
+     "header": "建て方 Type of building／共同住宅 Apartments／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "typeOfBuildingApartments1_2Stories",
+     "header": "建て方 Type of building／共同住宅 Apartments／1～2階 1-2 Stories",
+     "type": "Int"
+    },
+    {
+     "name": "typeOfBuildingApartments3_5Stories",
+     "header": "建て方 Type of building／共同住宅 Apartments／3～5階 3-5 Stories",
+     "type": "Int"
+    },
+    {
+     "name": "typeOfBuildingApartments6_10Stories",
+     "header": "建て方 Type of building／共同住宅 Apartments／6～10階 6-10 Stories",
+     "type": "Int"
+    },
+    {
+     "name": "typeOfBuildingApartments11StoriesAndHigher",
+     "header": "建て方 Type of building／共同住宅 Apartments／11階以上 11 Stories and higher",
+     "type": "Int"
+    },
+    {
+     "name": "typeOfBuildingOthers",
+     "header": "建て方 Type of building／その他 Others",
+     "type": "Int"
+    },
+    {
+     "name": "constructionMaterialWooden",
+     "header": "構造 Construction material／木造 Wooden ",
+     "type": "Int"
+    },
+    {
+     "name": "constructionMaterialNonWoodenTotal",
+     "header": "構造 Construction material／非木造 Non-wooden／計Total",
+     "type": "Int"
+    },
+    {
+     "name": "constructionMaterialNonWoodenReinforcedConcreteSteelReinforcedConcrete",
+     "header": "構造 Construction material／非木造 Non-wooden／鉄筋・鉄骨コンクリート造 Reinforced concrete，steel reinforced concrete",
+     "type": "Int"
+    },
+    {
+     "name": "constructionMaterialNonWoodenSteelFramed",
+     "header": "構造 Construction material／非木造 Non-wooden／鉄骨造 Steel framed",
+     "type": "Int"
+    },
+    {
+     "name": "constructionMaterialNonWoodenOthers",
+     "header": "構造 Construction material／非木造 Non-wooden／その他 Others",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoDwellingsByTenureAndDistrict",
+   "apiId": "t000003d2000001149-46b5d92e8b085d1ddc5d9e4d4ddecaa0-0",
+   "table": "3-4",
+   "title": "Dwellings, households, household members and rooms for each dwelling, by district and tenure",
+   "japaneseTitle": "地域、住宅の所有関係別住宅数、世帯数、世帯人員、1住宅当たり居住室数、1住宅当たり居住室の畳数、1住宅当たり延べ面積、1人当たり居住室の畳数及び1室当たり人員",
+   "mark": false,
+   "columns": [
+    {
+     "name": "year",
+     "header": "Year",
+     "type": "Int"
+    },
+    {
+     "name": "totalDwellings",
+     "header": "総数 Total／住宅数 Dwellings 1)",
+     "type": "Int"
+    },
+    {
+     "name": "totalHouseholds",
+     "header": "総数 Total／世帯数 Households 1)",
+     "type": "Int"
+    },
+    {
+     "name": "totalHouseholdMembers",
+     "header": "総数 Total／世帯人員 Household members 1)",
+     "type": "Int"
+    },
+    {
+     "name": "totalDwellingRoomsPerDwelling",
+     "header": "総数 Total／1住宅当たり居住室数 Dwelling rooms per dwelling 1)",
+     "type": "Float"
+    },
+    {
+     "name": "totalTatamiUnitsOfDwellingRoomsPerDwelling",
+     "header": "総数 Total／1住宅当たり居住室の畳数 Tatami units of dwelling rooms per dwelling 1)",
+     "type": "Float"
+    },
+    {
+     "name": "totalAreaOfFloorSpacePerDwellingM2",
+     "header": "総数 Total／1住宅当たり延べ面積 Area of floor space per dwelling(m2) 1)",
+     "type": "Float"
+    },
+    {
+     "name": "totalTatamiUnitsOfDwellingRoomsPerPerson",
+     "header": "総数 Total／1人当たり居住室の畳数 Tatami units of dwelling rooms per person 1)",
+     "type": "Float"
+    },
+    {
+     "name": "totalPersonsPerRoom",
+     "header": "総数 Total／1室当たり人員 Persons per room 1)",
+     "type": "Float"
+    },
+    {
+     "name": "ownedHousesDwellings",
+     "header": "持ち家 Owned houses／住宅数 Dwellings",
+     "type": "Int"
+    },
+    {
+     "name": "ownedHousesHouseholds",
+     "header": "持ち家 Owned houses／世帯数 Households",
+     "type": "Int"
+    },
+    {
+     "name": "ownedHousesHouseholdMembers",
+     "header": "持ち家 Owned houses／世帯人員 Household members",
+     "type": "Int"
+    },
+    {
+     "name": "ownedHousesDwellingRoomsPerDwelling",
+     "header": "持ち家 Owned houses／1住宅当たり居住室数 Dwelling rooms per dwelling",
+     "type": "Float"
+    },
+    {
+     "name": "ownedHousesTatamiUnitsOfDwellingRoomsPerDwelling",
+     "header": "持ち家 Owned houses／1住宅当たり居住室の畳数 Tatami units of dwelling rooms per dwelling",
+     "type": "Float"
+    },
+    {
+     "name": "ownedHousesAreaOfFloorSpacePerDwellingM2",
+     "header": "持ち家 Owned houses／1住宅当たり延べ面積 Area of floor space per dwelling(m2)",
+     "type": "Float"
+    },
+    {
+     "name": "ownedHousesTatamiUnitsOfDwellingRoomsPerPerson",
+     "header": "持ち家 Owned houses／1人当たり居住室の畳数 Tatami units of dwelling rooms per person",
+     "type": "Float"
+    },
+    {
+     "name": "ownedHousesPersonsPerRoom",
+     "header": "持ち家 Owned houses／1室当たり人員 Persons per room",
+     "type": "Float"
+    },
+    {
+     "name": "rentedHousesDwellings",
+     "header": "借家 Rented houses／住宅数 Dwellings",
+     "type": "Int"
+    },
+    {
+     "name": "rentedHousesHouseholds",
+     "header": "借家 Rented houses／世帯数 Households",
+     "type": "Int"
+    },
+    {
+     "name": "rentedHousesHouseholdMembers",
+     "header": "借家 Rented houses／世帯人員 Household members",
+     "type": "Int"
+    },
+    {
+     "name": "rentedHousesDwellingRoomsPerDwelling",
+     "header": "借家 Rented houses／1住宅当たり居住室数 Dwelling rooms per dwelling",
+     "type": "Float"
+    },
+    {
+     "name": "rentedHousesTatamiUnitsOfDwellingRoomsPerDwelling",
+     "header": "借家 Rented houses／1住宅当たり居住室の畳数 Tatami units of dwelling rooms per dwelling",
+     "type": "Float"
+    },
+    {
+     "name": "rentedHousesAreaOfFloorSpacePerDwellingM2",
+     "header": "借家 Rented houses／1住宅当たり延べ面積 Area of floor space per dwelling(m2)",
+     "type": "Float"
+    },
+    {
+     "name": "rentedHousesTatamiUnitsOfDwellingRoomsPerPerson",
+     "header": "借家 Rented houses／1人当たり居住室の畳数 Tatami units of dwelling rooms per person",
+     "type": "Float"
+    },
+    {
+     "name": "rentedHousesPersonsPerRoom",
+     "header": "借家 Rented houses／1室当たり人員 Persons per room",
+     "type": "Float"
+    }
+   ]
+  },
+  {
+   "field": "tokyoPublicRentalHousingByDistrict",
+   "apiId": "t000003d2000001149-e96541eb6eee56c719fc9b55b7ccd602-0",
+   "table": "3-5",
+   "title": "Rental housing units managed by Tokyo, municipalities, housing corporations and the Urban Renaissance Agency",
+   "japaneseTitle": "都営・区市町村・公社・都市機構等賃貸住宅管理戸数",
+   "mark": true,
+   "columns": [
+    {
+     "name": "endOfFiscalYear",
+     "header": "End of fiscal year",
+     "type": "Int"
+    },
+    {
+     "name": "total",
+     "header": "総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "metropolitanHousing",
+     "header": "都営住宅 Metropolitan housing",
+     "type": "Int"
+    },
+    {
+     "name": "welfareHousingEtc",
+     "header": "福祉住宅等 Welfare housing etc. 2)",
+     "type": "Int"
+    },
+    {
+     "name": "tokyoMetropolitanTominHousingBuiltByTmg",
+     "header": "都民住宅 Tokyo Metropolitan Tomin housing／都施行 Built by TMG",
+     "type": "Int"
+    },
+    {
+     "name": "tokyoMetropolitanTominHousingOthers",
+     "header": "都民住宅 Tokyo Metropolitan Tomin housing／その他 Others",
+     "type": "Int"
+    },
+    {
+     "name": "municipalHousingPublic",
+     "header": "区市町村住宅 Municipal housing ／公営 Public 4)",
+     "type": "Int"
+    },
+    {
+     "name": "municipalHousingOthers",
+     "header": "区市町村住宅 Municipal housing ／その他 Others 4)",
+     "type": "Int"
+    },
+    {
+     "name": "goodQualityRentalHousingForTheElderlyBuiltByTmg",
+     "header": "高齢者向け優良賃貸住宅 Good quality rental housing for the elderly／都施行 Built by TMG",
+     "type": "Int"
+    },
+    {
+     "name": "goodQualityRentalHousingForTheElderlyBuiltByMunicipalities",
+     "header": "高齢者向け優良賃貸住宅 Good quality rental housing for the elderly／区市施行 Built by municipalities",
+     "type": "Int"
+    },
+    {
+     "name": "tokyoMetropolitanPublicHousingCorporationHousing",
+     "header": "公社一般賃貸住宅 Tokyo Metropolitan Public housing Corporation housing",
+     "type": "Int"
+    },
+    {
+     "name": "urbanRenaissanceAgencyHousing",
+     "header": "都市機構賃貸住宅 Urban Renaissance Agency housing 1) ",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoBuildingStartsByDistrict",
+   "apiId": "t000003d2000001149-41eb2b0c69049ffe6b7f39cedf4c4600-0",
+   "table": "3-7",
+   "title": "Building construction starts by district and structure",
+   "japaneseTitle": "地域別構造別着工建築物",
+   "mark": false,
+   "columns": [
+    {
+     "name": "totalNumber",
+     "header": "総数 Total／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "totalTotalFloorSpace",
+     "header": "総数 Total／床面積の合計 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "totalEstimatedConstructionCost",
+     "header": "総数 Total／工事費予定額 Estimated construction cost",
+     "type": "Int"
+    },
+    {
+     "name": "woodenNumber",
+     "header": "木造 Wooden／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "woodenTotalFloorSpace",
+     "header": "木造 Wooden／床面積の合計 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "woodenEstimatedConstructionCost",
+     "header": "木造 Wooden／工事費予定額 Estimated construction cost",
+     "type": "Int"
+    },
+    {
+     "name": "steelReinforcedConcreteNumber",
+     "header": "鉄骨鉄筋コンクリート造 Steel reinforced concrete／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "steelReinforcedConcreteTotalFloorSpace",
+     "header": "鉄骨鉄筋コンクリート造 Steel reinforced concrete／床面積の合計 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "steelReinforcedConcreteEstimatedConstructionCost",
+     "header": "鉄骨鉄筋コンクリート造 Steel reinforced concrete／工事費予定額 Estimated construction cost",
+     "type": "Int"
+    },
+    {
+     "name": "reinforcedConcreteNumber",
+     "header": "鉄筋コンクリート造 Reinforced concrete／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "reinforcedConcreteTotalFloorSpace",
+     "header": "鉄筋コンクリート造 Reinforced concrete／床面積の合計 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "reinforcedConcreteEstimatedConstructionCost",
+     "header": "鉄筋コンクリート造 Reinforced concrete／工事費予定額 Estimated construction cost",
+     "type": "Int"
+    },
+    {
+     "name": "steelFramedNumber",
+     "header": "鉄骨造 Steel-framed／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "steelFramedTotalFloorSpace",
+     "header": "鉄骨造 Steel-framed／床面積の合計 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "steelFramedEstimatedConstructionCost",
+     "header": "鉄骨造 Steel-framed／工事費予定額 Estimated construction cost",
+     "type": "Int"
+    },
+    {
+     "name": "concreteBlockNumber",
+     "header": "コンクリートブロック造 Concrete-block／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "concreteBlockTotalFloorSpace",
+     "header": "コンクリートブロック造 Concrete-block／床面積の合計 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "concreteBlockEstimatedConstructionCost",
+     "header": "コンクリートブロック造 Concrete-block／工事費予定額 Estimated construction cost",
+     "type": "Int"
+    },
+    {
+     "name": "othersNumber",
+     "header": "その他 Others／棟数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "othersTotalFloorSpace",
+     "header": "その他 Others／床面積の合計 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "othersEstimatedConstructionCost",
+     "header": "その他 Others／工事費予定額 Estimated construction cost",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoHousingStartsByDistrict",
+   "apiId": "t000003d2000001149-af1d7f16c29c74b731a4a19a65a79db8-0",
+   "table": "3-11",
+   "title": "Housing starts by district",
+   "japaneseTitle": "地域別着工住宅数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "totalFloorSpace",
+     "header": "総床面積 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "newlyConstructedTotalNumber",
+     "header": "新設 Newly constructed／総数 Total／戸数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "newlyConstructedTotalTotalFloorSpace",
+     "header": "新設 Newly constructed／総数 Total／総床面積 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "newlyConstructedOwnerSDwellingNumber",
+     "header": "新設 Newly constructed／持家 Owner's dwelling ／戸数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "newlyConstructedOwnerSDwellingTotalFloorSpace",
+     "header": "新設 Newly constructed／持家 Owner's dwelling ／総床面積 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "newlyConstructedForRentNumber",
+     "header": "新設 Newly constructed／貸家 For rent／戸数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "newlyConstructedForRentTotalFloorSpace",
+     "header": "新設 Newly constructed／貸家 For rent／総床面積 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "newlyConstructedIssuedDwellingNumber",
+     "header": "新設 Newly constructed／給与住宅 Issued dwelling／戸数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "newlyConstructedIssuedDwellingTotalFloorSpace",
+     "header": "新設 Newly constructed／給与住宅 Issued dwelling／総床面積 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "newlyConstructedForSaleNumber",
+     "header": "新設 Newly constructed／分譲住宅 For sale／戸数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "newlyConstructedForSaleTotalFloorSpace",
+     "header": "新設 Newly constructed／分譲住宅 For sale／総床面積 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "othersTotalNumber",
+     "header": "その他 Others／総数 Total／件数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "othersTotalTotalFloorSpace",
+     "header": "その他 Others／総数 Total／総床面積 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "othersOwnerSDwellingNumber",
+     "header": "その他 Others／持家 Owner's dwelling ／件数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "othersOwnerSDwellingTotalFloorSpace",
+     "header": "その他 Others／持家 Owner's dwelling ／総床面積 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "othersForRentNumber",
+     "header": "その他 Others／貸家 For rent／件数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "othersForRentTotalFloorSpace",
+     "header": "その他 Others／貸家 For rent／総床面積 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "othersIssuedDwellingNumber",
+     "header": "その他 Others／給与住宅 Issued dwelling／件数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "othersIssuedDwellingTotalFloorSpace",
+     "header": "その他 Others／給与住宅 Issued dwelling／総床面積 Total floor space",
+     "type": "Int"
+    },
+    {
+     "name": "othersForSaleNumber",
+     "header": "その他 Others／分譲住宅 For sale／件数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "othersForSaleTotalFloorSpace",
+     "header": "その他 Others／分譲住宅 For sale／総床面積 Total floor space",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoDwellingsByFloorAreaAndDistrict",
+   "apiId": "t000003d2000001149-0929f410939e11da8cc3bdf93a6afda7-0",
+   "table": "3-12",
+   "title": "Dwellings by district and floor area, and principal households by tenure",
+   "japaneseTitle": "地域別、延べ面積別住宅数、住宅の所有関係別主世帯数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "areaOfFloorSpace29m2AndUnder",
+     "header": "延べ面積 Area of floor space／29m2以下 29m2 and under 1)",
+     "type": "Int"
+    },
+    {
+     "name": "areaOfFloorSpace30_49m2",
+     "header": "延べ面積 Area of floor space／30～49m2  1)",
+     "type": "Int"
+    },
+    {
+     "name": "areaOfFloorSpace50_69m2",
+     "header": "延べ面積 Area of floor space／50～69m2  1)",
+     "type": "Int"
+    },
+    {
+     "name": "areaOfFloorSpace70_99m2",
+     "header": "延べ面積 Area of floor space／70～99m2  1)",
+     "type": "Int"
+    },
+    {
+     "name": "areaOfFloorSpace100_149m2",
+     "header": "延べ面積 Area of floor space／100～149m2   1)",
+     "type": "Int"
+    },
+    {
+     "name": "areaOfFloorSpaceAndOver",
+     "header": "延べ面積 Area of floor space／150m2以上  and over  1)",
+     "type": "Int"
+    },
+    {
+     "name": "principalHouseholdsByTenureOfDwellingOwnerSDwelling",
+     "header": "所有関係別主世帯数 Principal households by tenure of dwelling／持ち家 Owner's dwelling",
+     "type": "Int"
+    },
+    {
+     "name": "principalHouseholdsByTenureOfDwellingRentedDwelling",
+     "header": "所有関係別主世帯数 Principal households by tenure of dwelling／借家 Rented dwelling",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoRoadsByDistrict",
+   "apiId": "t000003d2000001150-071c298ffb5be9cbb9040677ccf146f0-0",
+   "table": "4-1",
+   "title": "Length and area of roads by district and kind of road",
+   "japaneseTitle": "地域、種類別道路の延長及び面積",
+   "mark": false,
+   "columns": [
+    {
+     "name": "totalLength",
+     "header": "総数 Total／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "totalArea",
+     "header": "総数 Total／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "tmgManagedRoadsLength",
+     "header": "東京都管理道路 TMG managed roads／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "tmgManagedRoadsArea",
+     "header": "東京都管理道路 TMG managed roads／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "tmgManagedRoadsGeneralNationalHighwaysOutsideDesignatedSectionsLength",
+     "header": "東京都管理道路 TMG managed roads／一般国道(指定区間外) General national highways (outside designated sections)／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "tmgManagedRoadsGeneralNationalHighwaysOutsideDesignatedSectionsArea",
+     "header": "東京都管理道路 TMG managed roads／一般国道(指定区間外) General national highways (outside designated sections)／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "tmgManagedRoadsMajorMetropolitanRoadsLength",
+     "header": "東京都管理道路 TMG managed roads／主要地方道 Major metropolitan roads／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "tmgManagedRoadsMajorMetropolitanRoadsArea",
+     "header": "東京都管理道路 TMG managed roads／主要地方道 Major metropolitan roads／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "tmgManagedRoadsGeneralMetropolitanRoadsLength",
+     "header": "東京都管理道路 TMG managed roads／一般都道 General metropolitan roads／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "tmgManagedRoadsGeneralMetropolitanRoadsArea",
+     "header": "東京都管理道路 TMG managed roads／一般都道 General metropolitan roads／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "tmgManagedRoadsMetropolitanRoadsSubjectToSpecialProvisionsLength",
+     "header": "東京都管理道路 TMG managed roads／特例都道 Metropolitan roads subject to special provisions／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "tmgManagedRoadsMetropolitanRoadsSubjectToSpecialProvisionsArea",
+     "header": "東京都管理道路 TMG managed roads／特例都道 Metropolitan roads subject to special provisions／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "generalNationalHighwaysDesignatedSectionLength",
+     "header": "一般国道(指定区間) General national highways( Designated section )／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "generalNationalHighwaysDesignatedSectionArea",
+     "header": "一般国道(指定区間) General national highways( Designated section )／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "eastNipponExpresswayCompanyLimitedCentralNipponExpresswayCompanyLimitedLength",
+     "header": "東・中日本高速道路(株) East Nippon Expressway Company Limited・Central Nippon Expressway Company Limited／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "eastNipponExpresswayCompanyLimitedCentralNipponExpresswayCompanyLimitedArea",
+     "header": "東・中日本高速道路(株) East Nippon Expressway Company Limited・Central Nippon Expressway Company Limited／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "metropolitanExpresswayCompanyLimitedLength",
+     "header": "首都高速道路(株) Metropolitan Expressway Company Limited／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "metropolitanExpresswayCompanyLimitedArea",
+     "header": "首都高速道路(株) Metropolitan Expressway Company Limited／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "municipalRoadsLength",
+     "header": "区市町村道 Municipal roads／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "municipalRoadsArea",
+     "header": "区市町村道 Municipal roads／面積 Area",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoRoadPavementByDistrict",
+   "apiId": "t000003d2000001150-de02b304b746a5c58459659271af0779-0",
+   "table": "4-2",
+   "title": "Road pavement by district",
+   "japaneseTitle": "地域別道路の舗装状況",
+   "mark": false,
+   "columns": [
+    {
+     "name": "year",
+     "header": "Year",
+     "type": "Int"
+    },
+    {
+     "name": "totalLength",
+     "header": "総数 Total／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "totalArea",
+     "header": "総数 Total／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "concreteLength",
+     "header": "コンクリート Concrete／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "concreteArea",
+     "header": "コンクリート Concrete／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "topGradeAsphaltLength",
+     "header": "高級アスファルト Top-grade asphalt／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "topGradeAsphaltArea",
+     "header": "高級アスファルト Top-grade asphalt／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "blocksLength",
+     "header": "ブロック Blocks／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "blocksArea",
+     "header": "ブロック Blocks／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "concreteSlabsLength",
+     "header": "コンクリート平板 Concrete slabs／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "concreteSlabsArea",
+     "header": "コンクリート平板 Concrete slabs／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "baseGradeAsphaltLength",
+     "header": "簡易 Base-grade asphalt／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "baseGradeAsphaltArea",
+     "header": "簡易 Base-grade asphalt／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "gravelRoadsLength",
+     "header": "砂利 Gravel roads／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "gravelRoadsArea",
+     "header": "砂利 Gravel roads／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "othersLength",
+     "header": "その他 Others／延長 Length 2)",
+     "type": "Int"
+    },
+    {
+     "name": "othersArea",
+     "header": "その他 Others／面積 Area 2)",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoRoadsByWidthAndDistrict",
+   "apiId": "t000003d2000001150-615b23a58826ebabdd9165a5c91fee39-0",
+   "table": "4-3",
+   "title": "Length and area of roads by district and width",
+   "japaneseTitle": "地域、幅員別道路の延長及び面積",
+   "mark": false,
+   "columns": [
+    {
+     "name": "year",
+     "header": "Year",
+     "type": "Int"
+    },
+    {
+     "name": "totalLength",
+     "header": "総数 Total／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "totalArea",
+     "header": "総数 Total／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "standardImprovedTotalLength",
+     "header": "規格改良済 Standard-improved／計 Total／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "standardImprovedTotalArea",
+     "header": "規格改良済 Standard-improved／計 Total／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "standardImproved19_5mAndOverLength",
+     "header": "規格改良済 Standard-improved／19.5ｍ以上 19.5ｍ and over／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "standardImproved19_5mAndOverArea",
+     "header": "規格改良済 Standard-improved／19.5ｍ以上 19.5ｍ and over／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "standardImproved13_0mAndOverLength",
+     "header": "規格改良済 Standard-improved／13.0ｍ以上 13.0ｍ and over／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "standardImproved13_0mAndOverArea",
+     "header": "規格改良済 Standard-improved／13.0ｍ以上 13.0ｍ and over／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "standardImproved5_5mAndOverLength",
+     "header": "規格改良済 Standard-improved／5.5ｍ以上 5.5ｍ and over／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "standardImproved5_5mAndOverArea",
+     "header": "規格改良済 Standard-improved／5.5ｍ以上 5.5ｍ and over／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "standardImprovedLessThan5_5mLength",
+     "header": "規格改良済 Standard-improved／5.5ｍ未満 less than 5.5ｍ／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "standardImprovedLessThan5_5mArea",
+     "header": "規格改良済 Standard-improved／5.5ｍ未満 less than 5.5ｍ／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "unimprovedTotalLength",
+     "header": "未改良 Unimproved／計 Total／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "unimprovedTotalArea",
+     "header": "未改良 Unimproved／計 Total／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "unimproved5_5mAndOverLength",
+     "header": "未改良 Unimproved／5.5ｍ以上 5.5ｍ and over／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "unimproved5_5mAndOverArea",
+     "header": "未改良 Unimproved／5.5ｍ以上 5.5ｍ and over／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "unimproved3_5mAndOverLength",
+     "header": "未改良 Unimproved／3.5ｍ以上 3.5ｍ and over／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "unimproved3_5mAndOverArea",
+     "header": "未改良 Unimproved／3.5ｍ以上 3.5ｍ and over／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "unimprovedLessThan3_5mLength",
+     "header": "未改良 Unimproved／3.5ｍ未満 less than 3.5ｍ／延長 Length",
+     "type": "Int"
+    },
+    {
+     "name": "unimprovedLessThan3_5mArea",
+     "header": "未改良 Unimproved／3.5ｍ未満 less than 3.5ｍ／面積 Area",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoMotorVehiclesByDistrict",
+   "apiId": "t000003d2000001150-c8e8126d874528b1b673a0ca7b8bf1cf-0",
+   "table": "4-5",
+   "title": "Motor vehicles owned and pay parking lots by district",
+   "japaneseTitle": "地域別自動車保有台数及び有料駐車場数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "motorVehiclesRegisteredTotal",
+     "header": "登録自動車 Motor vehicles registered／総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "motorVehiclesRegisteredTrucksTotal",
+     "header": "登録自動車 Motor vehicles registered／貨物自動車 Trucks／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "motorVehiclesRegisteredTrucksOrdinary",
+     "header": "登録自動車 Motor vehicles registered／貨物自動車 Trucks／普通車 Ordinary",
+     "type": "Int"
+    },
+    {
+     "name": "motorVehiclesRegisteredTrucksSmall",
+     "header": "登録自動車 Motor vehicles registered／貨物自動車 Trucks／小型車 Small",
+     "type": "Int"
+    },
+    {
+     "name": "motorVehiclesRegisteredTrucksTrailers",
+     "header": "登録自動車 Motor vehicles registered／貨物自動車 Trucks／被けん引車 Trailers",
+     "type": "Int"
+    },
+    {
+     "name": "motorVehiclesRegisteredPassengerCarsTotal",
+     "header": "登録自動車 Motor vehicles registered／乗用車 Passenger cars／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "motorVehiclesRegisteredPassengerCarsOrdinary",
+     "header": "登録自動車 Motor vehicles registered／乗用車 Passenger cars／普通車 Ordinary",
+     "type": "Int"
+    },
+    {
+     "name": "motorVehiclesRegisteredPassengerCarsSmall",
+     "header": "登録自動車 Motor vehicles registered／乗用車 Passenger cars／小型車 Small",
+     "type": "Int"
+    },
+    {
+     "name": "motorVehiclesRegisteredBuses",
+     "header": "登録自動車 Motor vehicles registered／乗合自動車 Buses",
+     "type": "Int"
+    },
+    {
+     "name": "motorVehiclesRegisteredSpecialUseMotorVehicles",
+     "header": "登録自動車 Motor vehicles registered／特種用途車 Special use motor vehicles",
+     "type": "Int"
+    },
+    {
+     "name": "motorVehiclesRegisteredHeavySpecialTypeMotorVehicles",
+     "header": "登録自動車 Motor vehicles registered／大型特殊車 Heavy special type motor vehicles",
+     "type": "Int"
+    },
+    {
+     "name": "lightTwoWheeledMotorVehiclesInspected",
+     "header": "小型二輪車（検査） Light two-wheeled motor vehicles ( Inspected ) 1)",
+     "type": "Int"
+    },
+    {
+     "name": "lightFourWheeledMotorVehiclesRegistered",
+     "header": "課税登録台数軽自動車(四輪車) Light four-wheeled motor vehicles registered 2)",
+     "type": "Int"
+    },
+    {
+     "name": "payParkingLotsQuantity",
+     "header": "有料駐車場 Pay parking lots／駐車場数 Quantity",
+     "type": "Int"
+    },
+    {
+     "name": "payParkingLotsCapacity",
+     "header": "有料駐車場 Pay parking lots／収容台数 Capacity",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoPostOfficesByDistrict",
+   "apiId": "t000003d2000001151-a4599d13a5c10996a73b72d16494ae94-0",
+   "table": "5-1",
+   "title": "Post offices, mailboxes and stamp shops by district",
+   "japaneseTitle": "地域別郵便局数等",
+   "mark": false,
+   "columns": [
+    {
+     "name": "endOfFiscalYear",
+     "header": "End of fiscal year",
+     "type": "Int"
+    },
+    {
+     "name": "postOfficesTotal",
+     "header": "郵便局 Post offices／総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "postOfficesPostOfficesDirectManagement",
+     "header": "郵便局 Post offices／郵便局(直営) Post offices(direct management)",
+     "type": "Int"
+    },
+    {
+     "name": "postOfficesPostalAgencies",
+     "header": "郵便局 Post offices／簡易郵便局 Postal agencies",
+     "type": "Int"
+    },
+    {
+     "name": "mailboxes",
+     "header": "郵便差出箱 Mailboxes",
+     "type": "Int"
+    },
+    {
+     "name": "stampAndRevenueStampShops",
+     "header": "郵便切手類販売所 Stamp and revenue stamp shops",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoWaterSupplyFacilitiesByDistrict",
+   "apiId": "t000003d2000001152-f71f45b955c0b824a4abef803f456822-0",
+   "table": "6-3",
+   "title": "Water supply facilities and equipment by district",
+   "japaneseTitle": "地域別上水道施設及び付属設備",
+   "mark": false,
+   "columns": [
+    {
+     "name": "endOfFiscalYear",
+     "header": "End of fiscal year",
+     "type": "Int"
+    },
+    {
+     "name": "purificationPlants",
+     "header": "浄水場数 Purification plants",
+     "type": "Int"
+    },
+    {
+     "name": "distributionStations",
+     "header": "給水所数 Distribution stations",
+     "type": "Int"
+    },
+    {
+     "name": "serviceStations",
+     "header": "営業所数 Service stations",
+     "type": "Int"
+    },
+    {
+     "name": "waterPipesTotalLengthM",
+     "header": "配水管 Water pipes／総延長 Total length (m)",
+     "type": "Int"
+    },
+    {
+     "name": "waterPipesWaterMainsM",
+     "header": "配水管 Water pipes／配水本管 Water mains (m)",
+     "type": "Int"
+    },
+    {
+     "name": "waterPipesServicePipesM",
+     "header": "配水管 Water pipes／配水小管 Service pipes (m)",
+     "type": "Int"
+    },
+    {
+     "name": "fireHydrants",
+     "header": "消火栓数 Fire hydrants",
+     "type": "Int"
+    },
+    {
+     "name": "hydraulicControlValves",
+     "header": "制水弁数 Hydraulic control valves",
+     "type": "Int"
+    },
+    {
+     "name": "airReliefValves",
+     "header": "空気弁数 Air relief valves",
+     "type": "Int"
+    },
+    {
+     "name": "drainageValves",
+     "header": "排水弁数 Drainage valves",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoSewerageCoverageByDistrict",
+   "apiId": "t000003d2000001152-ff2472e938c90659c919f6e9d1e0d868-0",
+   "table": "6-4",
+   "title": "Sewerage coverage by district",
+   "japaneseTitle": "地域別下水道の普及状況",
+   "mark": true,
+   "columns": [
+    {
+     "name": "endOfFiscalYear",
+     "header": "End of fiscal year",
+     "type": "Int"
+    },
+    {
+     "name": "totalPopulationA",
+     "header": "総人口 Total population (A) 1)",
+     "type": "Int"
+    },
+    {
+     "name": "areasServedBySewerageSystemPopulationB",
+     "header": "排水区域 Areas served by sewerage system／人口 Population (B)",
+     "type": "Int"
+    },
+    {
+     "name": "areasServedBySewerageSystemPlannedAreaHa",
+     "header": "排水区域 Areas served by sewerage system／計画面積 Planned area (ha)",
+     "type": "Int"
+    },
+    {
+     "name": "areasServedBySewerageSystemAreaHa",
+     "header": "排水区域 Areas served by sewerage system／面積 Area　(ha)",
+     "type": "Int"
+    },
+    {
+     "name": "areasServedBySewerageSystemAndSewageTreatmentSystemPopulation",
+     "header": "処理区域 Areas served by sewerage system and sewage treatment system／人口 Population",
+     "type": "Int"
+    },
+    {
+     "name": "areasServedBySewerageSystemAndSewageTreatmentSystemPlannedAreaHa",
+     "header": "処理区域 Areas served by sewerage system and sewage treatment system／計画面積 Planned area (ha)",
+     "type": "Int"
+    },
+    {
+     "name": "areasServedBySewerageSystemAndSewageTreatmentSystemAreaHa",
+     "header": "処理区域Areas served by sewerage system and sewage treatment system／面積 Area (ha)",
+     "type": "Int"
+    },
+    {
+     "name": "n2NumberOfSewageTreatmentPlants2",
+     "header": "終末処理場数2 Number of sewage treatment plants 2 2)",
+     "type": "Int"
+    },
+    {
+     "name": "n1NumberOfSewageTreatmentPlants1",
+     "header": "終末処理場数1 Number of sewage treatment plants 1",
+     "type": "Int"
+    },
+    {
+     "name": "sewerageSystemCoverageBA",
+     "header": "普及率 Sewerage system coverage (%) (B／A)",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoSewerageFacilitiesByDistrict",
+   "apiId": "t000003d2000001152-9429cf26957062b0d788decbe63aa625-0",
+   "table": "6-5",
+   "title": "Sewerage facilities and equipment by district",
+   "japaneseTitle": "地域別下水道施設及び付属設備",
+   "mark": false,
+   "columns": [
+    {
+     "name": "endOfFiscalYear",
+     "header": "End of fiscal year",
+     "type": "Int"
+    },
+    {
+     "name": "sewegeTreatmentPlants",
+     "header": "終末処理場数 Sewege treatment plants",
+     "type": "Int"
+    },
+    {
+     "name": "pumpingStations",
+     "header": "ポンプ所数 Pumping stations",
+     "type": "Int"
+    },
+    {
+     "name": "sewerageOffices",
+     "header": "事務所数 Sewerage offices",
+     "type": "Int"
+    },
+    {
+     "name": "sewerPipesTotalM",
+     "header": "下水道暗きょ Sewer pipes／総数 Total (m)",
+     "type": "Int"
+    },
+    {
+     "name": "sewerPipesTrunkSewersM",
+     "header": "下水道暗きょ Sewer pipes／幹線 Trunk sewers (m)",
+     "type": "Int"
+    },
+    {
+     "name": "sewerPipesBranchSewersM",
+     "header": "下水道暗きょ Sewer pipes／枝線 Branch sewers (m)",
+     "type": "Int"
+    },
+    {
+     "name": "manholesPieces",
+     "header": "マンホール数 Manholes (個 pieces ) ",
+     "type": "Int"
+    },
+    {
+     "name": "sewageBasinsPieces",
+     "header": "汚水枡数 Sewage basins (個 pieces )",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoEstablishmentsByDistrict",
+   "apiId": "t000003d2000001154-a9c481fa21ef54eff57ed93d7ca09a9f-0",
+   "table": "8-1",
+   "title": "Establishments and persons employed by sex, by district, legal organisation and major industry group",
+   "japaneseTitle": "地域、経営組織、産業(大分類)別事業所数及び男女別従業者数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "totalNumberOfEstablishments",
+     "header": "総数 Total／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "totalNumberOfEmployees",
+     "header": "総数 Total／従業者数 Number of  employees 1) ",
+     "type": "Int"
+    },
+    {
+     "name": "totalNumberOfEmployeesMale",
+     "header": "総数 Total／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "totalNumberOfEmployeesFemale",
+     "header": "総数 Total／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedTotalNumberOfEstablishments",
+     "header": "民営 Privately owned／総数 Total／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedTotalNumberOfEmployees",
+     "header": "民営 Privately owned／総数 Total／従業者数 Number of employees 1) ",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedTotalNumberOfEmployeesMale",
+     "header": "民営 Privately owned／総数 Total／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedTotalNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／総数 Total／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedAgricultureForestryAndFisheriesNumberOfEstablishments",
+     "header": "民営 Privately owned／Ａ農業、林業・Ｂ漁業 Agriculture， forestry and fisheries／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedAgricultureForestryAndFisheriesNumberOfEmployees",
+     "header": "民営 Privately owned／Ａ農業、林業・Ｂ漁業 Agriculture， forestry and fisheries／従業者数 Number of employees 1) ",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedAgricultureForestryAndFisheriesNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ａ農業、林業・Ｂ漁業 Agriculture， forestry and fisheries／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedAgricultureForestryAndFisheriesNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ａ農業、林業・Ｂ漁業 Agriculture， forestry and fisheries／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedMiningAndQuarryingOfStoneAndGravelNumberOfEstablishments",
+     "header": "民営 Privately owned／Ｃ鉱業、採石業、砂利採取業 Mining and quarrying of stone and gravel／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedMiningAndQuarryingOfStoneAndGravelNumberOfEmployees",
+     "header": "民営 Privately owned／Ｃ鉱業、採石業、砂利採取業 Mining and quarrying of stone and gravel／従業者数 Number of employees 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedMiningAndQuarryingOfStoneAndGravelNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ｃ鉱業、採石業、砂利採取業 Mining and quarrying of stone and gravel／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedMiningAndQuarryingOfStoneAndGravelNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ｃ鉱業、採石業、砂利採取業 Mining and quarrying of stone and gravel／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedConstructionNumberOfEstablishments",
+     "header": "民営 Privately owned／Ｄ建設業 Construction／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedConstructionNumberOfEmployees",
+     "header": "民営 Privately owned／Ｄ建設業 Construction／従業者数 Number of employees 1) ",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedConstructionNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ｄ建設業 Construction／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedConstructionNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ｄ建設業 Construction／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedManufacturingNumberOfEstablishments",
+     "header": "民営 Privately owned／Ｅ製造業 Manufacturing／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedManufacturingNumberOfEmployees",
+     "header": "民営 Privately owned／Ｅ製造業 Manufacturing／従業者数 Number of employees 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedManufacturingNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ｅ製造業 Manufacturing／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedManufacturingNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ｅ製造業 Manufacturing／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedElectricityGasHeatSupplyAndWaterNumberOfEstablishments",
+     "header": "民営 Privately owned／Ｆ電気・ガス・熱供給・水道業 Electricity， gas， heat supply and water／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedElectricityGasHeatSupplyAndWaterNumberOfEmployees",
+     "header": "民営 Privately owned／Ｆ電気・ガス・熱供給・水道業 Electricity， gas， heat supply and water／従業者数 Number of employees 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedElectricityGasHeatSupplyAndWaterNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ｆ電気・ガス・熱供給・水道業 Electricity， gas， heat supply and water／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedElectricityGasHeatSupplyAndWaterNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ｆ電気・ガス・熱供給・水道業 Electricity， gas， heat supply and water／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedInformationAndCommunicationsNumberOfEstablishments",
+     "header": "民営 Privately owned／Ｇ情報通信業 Information and communications／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedInformationAndCommunicationsNumberOfEmployees",
+     "header": "民営 Privately owned／Ｇ情報通信業 Information and communications／従業者数 Number of employees 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedInformationAndCommunicationsNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ｇ情報通信業 Information and communications／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedInformationAndCommunicationsNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ｇ情報通信業 Information and communications／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedTransportAndPostalActivitiesNumberOfEstablishments",
+     "header": "民営 Privately owned／Ｈ運輸業、郵便業 Transport and postal activities／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedTransportAndPostalActivitiesNumberOfEmployees",
+     "header": "民営 Privately owned／Ｈ運輸業、郵便業 Transport and postal activities／従業者数 Number of employees 1)　",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedTransportAndPostalActivitiesNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ｈ運輸業、郵便業 Transport and postal activities／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedTransportAndPostalActivitiesNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ｈ運輸業、郵便業 Transport and postal activities／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedWholesaleAndRetailTradeNumberOfEstablishments",
+     "header": "民営 Privately owned／Ｉ卸売業、小売業 Wholesale and retail trade／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedWholesaleAndRetailTradeNumberOfEmployees",
+     "header": "民営 Privately owned／Ｉ卸売業、小売業 Wholesale and retail trade／従業者数 Number of employees 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedWholesaleAndRetailTradeNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ｉ卸売業、小売業 Wholesale and retail trade／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedWholesaleAndRetailTradeNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ｉ卸売業、小売業 Wholesale and retail trade／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedFinanceAndInsuranceNumberOfEstablishments",
+     "header": "民営 Privately owned／Ｊ金融業、保険業 Finance and insurance／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedFinanceAndInsuranceNumberOfEmployees",
+     "header": "民営 Privately owned／Ｊ金融業、保険業 Finance and insurance／従業者数 Number of employees 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedFinanceAndInsuranceNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ｊ金融業、保険業 Finance and insurance／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedFinanceAndInsuranceNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ｊ金融業、保険業 Finance and insurance／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedRealEstateAndGoodsRentalAndLeasingNumberOfEstablishments",
+     "header": "民営 Privately owned／Ｋ不動産業、物品賃貸業 Real estate and goods rental and leasing／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedRealEstateAndGoodsRentalAndLeasingNumberOfEmployees",
+     "header": "民営 Privately owned／Ｋ不動産業、物品賃貸業 Real estate and goods rental and leasing／従業者数 Number of employees 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedRealEstateAndGoodsRentalAndLeasingNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ｋ不動産業、物品賃貸業 Real estate and goods rental and leasing／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedRealEstateAndGoodsRentalAndLeasingNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ｋ不動産業、物品賃貸業 Real estate and goods rental and leasing／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedScientificResearchProfessionalAndTechnicalServicesNumberOfEstablishments",
+     "header": "民営 Privately owned／Ｌ学術研究、専門・技術サービス業 Scientific research， professional and technical services／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedScientificResearchProfessionalAndTechnicalServicesNumberOfEmployees",
+     "header": "民営 Privately owned／Ｌ学術研究、専門・技術サービス業 Scientific research， professional and technical services／従業者数 Number of employees 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedScientificResearchProfessionalAndTechnicalServicesNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ｌ学術研究、専門・技術サービス業 Scientific research， professional and technical services／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedScientificResearchProfessionalAndTechnicalServicesNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ｌ学術研究、専門・技術サービス業 Scientific research， professional and technical services／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedAccommodationsEatingAndDrinkingServicesNumberOfEstablishments",
+     "header": "民営 Privately owned／Ｍ宿泊業、飲食サービス業 Accommodations， eating and drinking services／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedAccommodationsEatingAndDrinkingServicesNumberOfEmployees",
+     "header": "民営 Privately owned／Ｍ宿泊業、飲食サービス業 Accommodations， eating and drinking services／従業者数 Number of employees 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedAccommodationsEatingAndDrinkingServicesNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ｍ宿泊業、飲食サービス業 Accommodations， eating and drinking services／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedAccommodationsEatingAndDrinkingServicesNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ｍ宿泊業、飲食サービス業 Accommodations， eating and drinking services／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedLivingRelatedAndPersonalServicesAndAmusementServicesNumberOfEstablishments",
+     "header": "民営 Privately owned／Ｎ生活関連サービス業、娯楽業 Living-related and personal services and amusement services／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedLivingRelatedAndPersonalServicesAndAmusementServicesNumberOfEmployees",
+     "header": "民営 Privately owned／Ｎ生活関連サービス業、娯楽業 Living-related and personal services and amusement services／従業者数 Number of employees 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedLivingRelatedAndPersonalServicesAndAmusementServicesNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ｎ生活関連サービス業、娯楽業 Living-related and personal services and amusement services／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedLivingRelatedAndPersonalServicesAndAmusementServicesNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ｎ生活関連サービス業、娯楽業 Living-related and personal services and amusement services／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedEducationLearningSupportNumberOfEstablishments",
+     "header": "民営 Privately owned／Ｏ教育、学習支援業 Education， learning support／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedEducationLearningSupportNumberOfEmployees",
+     "header": "民営 Privately owned／Ｏ教育、学習支援業 Education， learning support／従業者数 Number of employees 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedEducationLearningSupportNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ｏ教育、学習支援業 Education， learning support／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedEducationLearningSupportNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ｏ教育、学習支援業 Education， learning support／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedMedicalHealthCareAndWelfareNumberOfEstablishments",
+     "header": "民営 Privately owned／Ｐ医療、福祉 Medical， health care and welfare／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedMedicalHealthCareAndWelfareNumberOfEmployees",
+     "header": "民営 Privately owned／Ｐ医療、福祉 Medical， health care and welfare／従業者数 Number of employees 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedMedicalHealthCareAndWelfareNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ｐ医療、福祉 Medical， health care and welfare／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedMedicalHealthCareAndWelfareNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ｐ医療、福祉 Medical， health care and welfare／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedCompoundServicesNumberOfEstablishments",
+     "header": "民営 Privately owned／Ｑ複合サービス事業 Compound services／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedCompoundServicesNumberOfEmployees",
+     "header": "民営 Privately owned／Ｑ複合サービス事業 Compound services／従業者数 Number of employees 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedCompoundServicesNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ｑ複合サービス事業 Compound services／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedCompoundServicesNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ｑ複合サービス事業 Compound services／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedServicesNECNumberOfEstablishments",
+     "header": "民営 Privately owned／Ｒサービス業 (他に分類されないもの) Services， n.e.c.／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedServicesNECNumberOfEmployees",
+     "header": "民営 Privately owned／Ｒサービス業 (他に分類されないもの) Services， n.e.c.／従業者数 Number of employees 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedServicesNECNumberOfEmployeesMale",
+     "header": "民営 Privately owned／Ｒサービス業 (他に分類されないもの) Services， n.e.c.／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "privatelyOwnedServicesNECNumberOfEmployeesFemale",
+     "header": "民営 Privately owned／Ｒサービス業 (他に分類されないもの) Services， n.e.c.／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    },
+    {
+     "name": "nationalAndLocalGovernmentsNumberOfEstablishments",
+     "header": "国、地方公共団体 National and local governments／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "nationalAndLocalGovernmentsNumberOfEmployees",
+     "header": "国、地方公共団体 National and local governments／従業者数 Number of employees 1)",
+     "type": "Int"
+    },
+    {
+     "name": "nationalAndLocalGovernmentsNumberOfEmployeesMale",
+     "header": "国、地方公共団体 National and local governments／従業者数 Number of  employees／男 Male 1)",
+     "type": "Int"
+    },
+    {
+     "name": "nationalAndLocalGovernmentsNumberOfEmployeesFemale",
+     "header": "国、地方公共団体 National and local governments／従業者数 Number of  employees／女 Female 1)",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoFarmsByDistrict",
+   "apiId": "t000003d2000001155-a4cb51213af76728f69a761ecfc756c9-0",
+   "table": "9-1",
+   "title": "Farm households and cultivated land of agricultural management entities by district",
+   "japaneseTitle": "地域別農家数及び農業経営体の経営耕地面積",
+   "mark": false,
+   "columns": [
+    {
+     "name": "farmHouseholdsTotal",
+     "header": "農家数 Farm households／総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "farmHouseholdsNonCommercialFarmHouseholds",
+     "header": "農家数 Farm households／自給的農家数 Non-commercial farm households",
+     "type": "Int"
+    },
+    {
+     "name": "farmHouseholdsCommercialFarmHouseholds",
+     "header": "農家数 Farm households／販売農家数 Commercial farm households",
+     "type": "Int"
+    },
+    {
+     "name": "farmManagementEntityManagedCultivatedLandAreaPaddyFieldsNumberOfManagementEntities",
+     "header": "農業経営体 Farm management entity／経営耕地面積 Managed cultivated land area／田 Paddy-fields／経営体数 Number of management entities",
+     "type": "Int"
+    },
+    {
+     "name": "farmManagementEntityManagedCultivatedLandAreaPaddyFieldsPlantedArea",
+     "header": "農業経営体 Farm management entity／経営耕地面積 Managed cultivated land area／田 Paddy-fields／面積 Planted area",
+     "type": "Int"
+    },
+    {
+     "name": "farmManagementEntityManagedCultivatedLandAreaFieldsExcludingOrchardsNumberOfManagementEntities",
+     "header": "農業経営体 Farm management entity／経営耕地面積 Managed cultivated land area／畑(樹園地を除く) Fields (Excluding orchards)／経営体数 Number of management entities",
+     "type": "Int"
+    },
+    {
+     "name": "farmManagementEntityManagedCultivatedLandAreaFieldsExcludingOrchardsPlantedArea",
+     "header": "農業経営体 Farm management entity／経営耕地面積 Managed cultivated land area／畑(樹園地を除く) Fields (Excluding orchards)／面積 Planted area",
+     "type": "Int"
+    },
+    {
+     "name": "farmManagementEntityManagedCultivatedLandAreaOrchardsNumberOfManagementEntities",
+     "header": "農業経営体 Farm management entity／経営耕地面積 Managed cultivated land area／樹園地 Orchards／経営体数 Number of management entities",
+     "type": "Int"
+    },
+    {
+     "name": "farmManagementEntityManagedCultivatedLandAreaOrchardsPlantedArea",
+     "header": "農業経営体 Farm management entity／経営耕地面積 Managed cultivated land area／樹園地 Orchards／面積 Planted area",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoFarmsBySalesAndDistrict",
+   "apiId": "t000003d2000001155-284a12ae94c7e9aedf57bf87e316fd8c-0",
+   "table": "9-2",
+   "title": "Agricultural management entities by district and size of sales",
+   "japaneseTitle": "地域、 農産物販売金額規模別経営体数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "farmManagementEntitySellingPriceOfProduceTotal",
+     "header": "農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "farmManagementEntitySellingPriceOfProduceNotForSale",
+     "header": "農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／販売なし Not for sale",
+     "type": "Int"
+    },
+    {
+     "name": "farmManagementEntitySellingPriceOfProduceUnder0_5MilYen",
+     "header": "農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／50万円未満 Under 0.5 mil. yen",
+     "type": "Int"
+    },
+    {
+     "name": "farmManagementEntitySellingPriceOfProduce0_5MilYenUnder1MilYen",
+     "header": "農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／50万円～100万円未満 0.5 mil. yen - Under 1 mil. yen",
+     "type": "Int"
+    },
+    {
+     "name": "farmManagementEntitySellingPriceOfProduce1MilYenUnder3MilYen",
+     "header": "農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／100万円～300万円未満 1 mil. yen - Under 3 mil. yen",
+     "type": "Int"
+    },
+    {
+     "name": "farmManagementEntitySellingPriceOfProduce3MilYenUnder5MilYen",
+     "header": "農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／300万円～500万円未満 3 mil. yen - Under 5 mil. yen",
+     "type": "Int"
+    },
+    {
+     "name": "farmManagementEntitySellingPriceOfProduce5MilYenUnder10MilYen",
+     "header": "農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／500万円～1000万円未満 5 mil. yen - Under 10 mil. yen",
+     "type": "Int"
+    },
+    {
+     "name": "farmManagementEntitySellingPriceOfProduce10MilYenUnder30MilYen",
+     "header": "農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／1000万円～3000万円未満 10 mil. yen - Under 30 mil. yen",
+     "type": "Int"
+    },
+    {
+     "name": "farmManagementEntitySellingPriceOfProduce30MilYenUnder50MilYen",
+     "header": "農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／3000万円～5000万円未満 30 mil. yen - Under 50 mil. yen",
+     "type": "Int"
+    },
+    {
+     "name": "farmManagementEntitySellingPriceOfProduce50MilYenUnder100MilYen",
+     "header": "農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／5000万円～1億円未満 50 mil. yen - Under 100 mil. yen",
+     "type": "Int"
+    },
+    {
+     "name": "farmManagementEntitySellingPriceOfProduce100MilYenAndOver",
+     "header": "農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／1億以上 100 mil. yen and over",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoFarmWorkersByDistrict",
+   "apiId": "t000003d2000001155-ee2fe2143b996c3f29472fd6f4c921aa-0",
+   "table": "9-3",
+   "title": "Core agricultural workers of individual management entities by district, age and sex",
+   "japaneseTitle": "地域、 年齢及び男女別基幹的農業従事者数 (個人経営体)",
+   "mark": false,
+   "columns": [
+    {
+     "name": "totalTotal",
+     "header": "総数 Total／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "totalMale",
+     "header": "総数 Total／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "totalFemale",
+     "header": "総数 Total／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "n15_19yearsOldTotal",
+     "header": "15歳～19歳 15-19years old／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "n15_19yearsOldMale",
+     "header": "15歳～19歳 15-19years old／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "n15_19yearsOldFemale",
+     "header": "15歳～19歳 15-19years old／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "n20_24yearsOldTotal",
+     "header": "20歳～24歳 20-24years old／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "n20_24yearsOldMale",
+     "header": "20歳～24歳 20-24years old／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "n20_24yearsOldFemale",
+     "header": "20歳～24歳 20-24years old／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "n25_29yearsOldTotal",
+     "header": "25歳～29歳 25-29years old／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "n25_29yearsOldMale",
+     "header": "25歳～29歳 25-29years old／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "n25_29yearsOldFemale",
+     "header": "25歳～29歳 25-29years old／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "n30_34yearsOldTotal",
+     "header": "30歳～34歳 30-34years old／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "n30_34yearsOldMale",
+     "header": "30歳～34歳 30-34years old／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "n30_34yearsOldFemale",
+     "header": "30歳～34歳 30-34years old／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "n35_39yearsOldTotal",
+     "header": "35歳～39歳 35-39years old／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "n35_39yearsOldMale",
+     "header": "35歳～39歳 35-39years old／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "n35_39yearsOldFemale",
+     "header": "35歳～39歳 35-39years old／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "n40_44yearsOldTotal",
+     "header": "40歳～44歳 40-44years old／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "n40_44yearsOldMale",
+     "header": "40歳～44歳 40-44years old／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "n40_44yearsOldFemale",
+     "header": "40歳～44歳 40-44years old／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "n45_49yearsOldTotal",
+     "header": "45歳～49歳 45-49years old／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "n45_49yearsOldMale",
+     "header": "45歳～49歳 45-49years old／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "n45_49yearsOldFemale",
+     "header": "45歳～49歳 45-49years old／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "n50_54yearsOldTotal",
+     "header": "50歳～54歳 50-54years old／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "n50_54yearsOldMale",
+     "header": "50歳～54歳 50-54years old／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "n50_54yearsOldFemale",
+     "header": "50歳～54歳 50-54years old／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "n55_59yearsOldTotal",
+     "header": "55歳～59歳 55-59years old／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "n55_59yearsOldMale",
+     "header": "55歳～59歳 55-59years old／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "n55_59yearsOldFemale",
+     "header": "55歳～59歳 55-59years old／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "n60_64yearsOldTotal",
+     "header": "60歳～64歳 60-64years old／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "n60_64yearsOldMale",
+     "header": "60歳～64歳 60-64years old／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "n60_64yearsOldFemale",
+     "header": "60歳～64歳 60-64years old／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "n65_69yearsOldTotal",
+     "header": "65歳～69歳 65-69years old／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "n65_69yearsOldMale",
+     "header": "65歳～69歳 65-69years old／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "n65_69yearsOldFemale",
+     "header": "65歳～69歳 65-69years old／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "n70_74yearsOldTotal",
+     "header": "70歳～74歳 70-74years old／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "n70_74yearsOldMale",
+     "header": "70歳～74歳 70-74years old／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "n70_74yearsOldFemale",
+     "header": "70歳～74歳 70-74years old／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "n75_79yearsOldTotal",
+     "header": "75歳～79歳 75-79years old／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "n75_79yearsOldMale",
+     "header": "75歳～79歳 75-79years old／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "n75_79yearsOldFemale",
+     "header": "75歳～79歳 75-79years old／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "n80_84yearsOldTotal",
+     "header": "80歳～84歳 80-84years old／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "n80_84yearsOldMale",
+     "header": "80歳～84歳 80-84years old／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "n80_84yearsOldFemale",
+     "header": "80歳～84歳 80-84years old／女 Female",
+     "type": "Int"
+    },
+    {
+     "name": "n85yearsOldAndOverTotal",
+     "header": "85歳以上 85years old and over／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "n85yearsOldAndOverMale",
+     "header": "85歳以上 85years old and over／男 Male",
+     "type": "Int"
+    },
+    {
+     "name": "n85yearsOldAndOverFemale",
+     "header": "85歳以上 85years old and over／女 Female",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoWholesaleAndRetailByDistrict",
+   "apiId": "t000003d2000001158-28b79a8bf80cd9e29f4be472b2fa16a7-0",
+   "table": "12-1",
+   "title": "Wholesale and retail trade: establishments, persons employed, annual sales and sales floor area by district",
+   "japaneseTitle": "卸売業、小売業の地域別事業所数、従業者数、年間商品販売額及び売場面積",
+   "mark": false,
+   "columns": [
+    {
+     "name": "totalNumberOfEstablishments",
+     "header": "総数 Total／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "totalNumberOfEmployees",
+     "header": "総数 Total／従業者数 Number of employees",
+     "type": "Int"
+    },
+    {
+     "name": "totalAnnualSalesOfGoods",
+     "header": "総数 Total／年間商品販売額 Annual sales of goods",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeNumberOfEstablishments",
+     "header": "卸売業 Wholesale trade／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeNumberOfEmployees",
+     "header": "卸売業 Wholesale trade／従業者数 Number of employees",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeAnnualSalesOfGoods",
+     "header": "卸売業 Wholesale trade／年間商品販売額 Annual sales of goods",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeNumberOfEstablishments",
+     "header": "小売業 Retail trade／事業所数 Number of establishments",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeNumberOfEmployees",
+     "header": "小売業 Retail trade／従業者数 Number of employees",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeAnnualSalesOfGoods",
+     "header": "小売業 Retail trade／年間商品販売額 Annual sales of goods",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeSalesFloorSpaceM2",
+     "header": "小売業 Retail trade／売場面積 Sales floor space (m2)",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoShopsByKindAndDistrict",
+   "apiId": "t000003d2000001158-ae920df7f4cfdd77e612d18cd24bc004-0",
+   "table": "12-2",
+   "title": "Wholesale and retail establishments by district and minor industry group",
+   "japaneseTitle": "卸売業、小売業の地域、産業小分類別事業所数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "numberOfEstablishmentsTotal",
+     "header": "事業所総数／Number of establishments Total",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeTotal",
+     "header": "卸売業 Wholesale trade／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeWholesaleTradeGeneralMerchandise",
+     "header": "卸売業 Wholesale trade／各種商品卸売業 Wholesale trade， general merchandise",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeTextileProductsExceptApparelAccessoriesAndNotions",
+     "header": "卸売業 Wholesale trade／繊維品卸売業 (衣服、身の回り品を除く) Textile products (except apparel，  accessories and notions)",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeApparel",
+     "header": "卸売業 Wholesale trade／衣服卸売業 Apparel",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeApparelAccessoriesAndNotions",
+     "header": "卸売業 Wholesale trade／身の回り品卸売業 Apparel accessories and notions",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeAgriculturalAnimalAndPoultryFarmAndAquaticProducts",
+     "header": "卸売業 Wholesale trade／農畜産物・水産物卸売業 Agricultural， animal and poultry farm and aquatic products",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeFoodAndBeverages",
+     "header": "卸売業 Wholesale trade／食料・飲料卸売業 Food and beverages",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeBuildingMaterials",
+     "header": "卸売業 Wholesale trade／建築材料卸売業 Building materials",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeChemicalsAndRelatedProducts",
+     "header": "卸売業 Wholesale trade／化学製品卸売業 Chemicals and related products",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradePetroleumAndMinerals",
+     "header": "卸売業 Wholesale trade／石油・鉱物卸売業 Petroleum and minerals",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeIronAndSteelProducts",
+     "header": "卸売業 Wholesale trade／鉄鋼製品卸売業 Iron and steel products",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeNonFerrousMetals",
+     "header": "卸売業 Wholesale trade／非鉄金属卸売業 Non-ferrous metals",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeRecycledMaterial",
+     "header": "卸売業 Wholesale trade／再生資源卸売業 Recycled material",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeIndustryMachineryAndEquipment",
+     "header": "卸売業 Wholesale trade／産業機械器具卸売業 Industry machinery and equipment",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeMotorVehicles",
+     "header": "卸売業 Wholesale trade／自動車卸売業 Motor vehicles",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeElectricalMachineryEquipmentAndSupplies",
+     "header": "卸売業 Wholesale trade／電気機械器具卸売業 Electrical machinery， equipment and supplies",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeMiscellaneousMachineryAndEquipment",
+     "header": "卸売業 Wholesale trade／その他の機械器具卸売業 Miscellaneous machinery and equipment",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeFurnitureFixturesAndHouseFurnishings",
+     "header": "卸売業 Wholesale trade／家具・建具・じゅう器等卸売業 Furniture， fixtures and house furnishings",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeDrugsAndToiletries",
+     "header": "卸売業 Wholesale trade／医薬品・化粧品等卸売業 Drugs and toiletries",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradePaperAndPaperProducts",
+     "header": "卸売業 Wholesale trade／紙・紙製品卸売業 Paper and paper products",
+     "type": "Int"
+    },
+    {
+     "name": "wholesaleTradeOtherProductsNEC",
+     "header": "卸売業 Wholesale trade／他に分類されない卸売業 Other products， n.e.c.",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeTotal",
+     "header": "小売業 Retail trade／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeDepartmentStoresAndGeneralMerchandiseSupermarkets",
+     "header": "小売業 Retail trade／百貨店、総合スーパー Department stores and general merchandise supermarkets",
+     "type": "Int"
+    },
+    {
+     "name": "retailTrade50MiscellaneousRetailTradeGeneralMerchandiseWithLessThan50Employees",
+     "header": "小売業 Retail trade／その他の各種商品小売業 (従業者が常時50人未満のもの) Miscellaneous retail trade， general merchandise (with less than 50 employees)",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeDryGoodsClothAndBeddingStores",
+     "header": "小売業 Retail trade／呉服・服地・寝具小売業 Dry goods， cloth and bedding stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeMenSClothingStores",
+     "header": "小売業 Retail trade／男子服小売業 Men's clothing stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeWomenSAndChildrenSClothingStores",
+     "header": "小売業 Retail trade／婦人・子供服小売業 Women's and children's clothing stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeFootwearStores",
+     "header": "小売業 Retail trade／靴・履物小売業 Footwear stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeMiscellaneousDryGoodsApparelAndApparelAccessoriesStores",
+     "header": "小売業 Retail trade／その他の織物・衣服・身の回り品小売業 Miscellaneous dry goods， apparel and apparel accessories stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeGroceryStores",
+     "header": "小売業 Retail trade／各種食料品小売業 Grocery stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeVegetableAndFruitStores",
+     "header": "小売業 Retail trade／野菜・果実小売業 Vegetable and fruit stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeMeatAndPoultryStores",
+     "header": "小売業 Retail trade／食肉小売業 Meat and poultry stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeFreshFishStores",
+     "header": "小売業 Retail trade／鮮魚小売業 Fresh fish stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeLiquorStores",
+     "header": "小売業 Retail trade／酒小売業 Liquor stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeConfectioneriesAndBakeries",
+     "header": "小売業 Retail trade／菓子・パン小売業 Confectioneries and bakeries",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeRetailFoodAndBeverageStoresNEC",
+     "header": "小売業 Retail trade／その他の飲食料品小売業 Retail food and beverage stores， n.e.c.",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeMotorVehicleStores",
+     "header": "小売業 Retail trade／自動車小売業 Motor vehicle stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeBicycleStores",
+     "header": "小売業 Retail trade／自転車小売業 Bicycle stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeApplianceStoresExceptMotorcyclesAndBicycles",
+     "header": "小売業 Retail trade／機械器具小売業 (自動車、自転車を除く) Appliance stores， except motorcycles and bicycles",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeFurnitureFixtureAndTatamiMatStores",
+     "header": "小売業 Retail trade／家具・建具・畳小売業 Furniture， fixture and \"Tatami\" mat stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeHouseholdUtensilStores",
+     "header": "小売業 Retail trade／じゅう器小売業 Household utensil stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeDrugAndToiletryStores",
+     "header": "小売業 Retail trade／医薬品・化粧品小売業 Drug and toiletry stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeFarmingAndGardeningSupplyStores",
+     "header": "小売業 Retail trade／農耕用品小売業 Farming and gardening supply stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeFuelStores",
+     "header": "小売業 Retail trade／燃料小売業 Fuel stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeBookAndStationeryStores",
+     "header": "小売業 Retail trade／書籍・文房具小売業 Book and stationery stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeSportingGoodsToyAmusementGoodsAndMusicalInstrumentStores",
+     "header": "小売業 Retail trade／スポーツ用品・がん具・娯楽用品・楽器小売業 Sporting goods， toy， amusement goods and musical instrument stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeCameraWatchAndSpectaclesStores",
+     "header": "小売業 Retail trade／写真機・時計・眼鏡小売業 Camera， watch and  spectacles stores",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeRetailTradeNEC",
+     "header": "小売業 Retail trade／他に分類されない小売業 Retail trade， n.e.c.",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeMailOrderHousesAndDoorToDoorSales",
+     "header": "小売業 Retail trade／通信販売・訪問販売小売業 Mail order houses and door-to-door sales",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeVendingMachineSales",
+     "header": "小売業 Retail trade／自動販売機による小売業 Vending machine sales",
+     "type": "Int"
+    },
+    {
+     "name": "retailTradeMiscellaneousNonstoreRetailers",
+     "header": "小売業 Retail trade／その他の無店舗小売業 Miscellaneous nonstore retailers",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoResidentialLandPricesByDistrict",
+   "apiId": "t000003d2000001159-131bb929cdca54b99e6c9459a6614ed7-0",
+   "table": "13-4",
+   "title": "Average published land prices over time, residential land",
+   "japaneseTitle": "地価公示の平均価格の推移(住宅地)",
+   "mark": false,
+   "columns": [
+    {
+     "name": "year2017",
+     "header": "平成29年 2017",
+     "type": "Int"
+    },
+    {
+     "name": "year2018",
+     "header": "平成30年 2018",
+     "type": "Int"
+    },
+    {
+     "name": "year2019",
+     "header": "平成31年 2019",
+     "type": "Int"
+    },
+    {
+     "name": "year2020",
+     "header": "令和2年 2020",
+     "type": "Int"
+    },
+    {
+     "name": "year2021",
+     "header": "令和3年 2021",
+     "type": "Int"
+    },
+    {
+     "name": "year2022",
+     "header": "令和4年 2022",
+     "type": "Int"
+    },
+    {
+     "name": "year2023",
+     "header": "令和5年 2023",
+     "type": "Int"
+    },
+    {
+     "name": "year2024",
+     "header": "令和6年 2024",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoCommercialLandPricesByDistrict",
+   "apiId": "t000003d2000001159-66dd1c7c16a2bd393537474a488ace8e-0",
+   "table": "13-5",
+   "title": "Average published land prices over time, commercial land",
+   "japaneseTitle": "地価公示の平均価格の推移(商業地)",
+   "mark": false,
+   "columns": [
+    {
+     "name": "year2017",
+     "header": "平成29年 2017",
+     "type": "Int"
+    },
+    {
+     "name": "year2018",
+     "header": "平成30年 2018",
+     "type": "Int"
+    },
+    {
+     "name": "year2019",
+     "header": "平成31年 2019",
+     "type": "Int"
+    },
+    {
+     "name": "year2020",
+     "header": "令和2年 2020",
+     "type": "Int"
+    },
+    {
+     "name": "year2021",
+     "header": "令和3年 2021",
+     "type": "Int"
+    },
+    {
+     "name": "year2022",
+     "header": "令和4年 2022",
+     "type": "Int"
+    },
+    {
+     "name": "year2023",
+     "header": "令和5年 2023",
+     "type": "Int"
+    },
+    {
+     "name": "year2024",
+     "header": "令和6年 2024",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoSocialEducationFacilitiesByDistrict",
+   "apiId": "t000003d2000001163-cdc1fe3c1673717bce160fbf93e7f3d0-0",
+   "table": "17-8",
+   "title": "Social education facilities and social education programmes",
+   "japaneseTitle": "社会教育施設数及び社会教育事業数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "numberOfFacilities",
+     "header": "施設数 Number of facilities 1)",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsTotal",
+     "header": "学級・事業数 Classes and Programs／総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsClassesAndCoursesByTargetTotal",
+     "header": "学級・事業数 Classes and programs／学級・講座(対象別学級数) Classes and courses (by  target)／計 Total",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsClassesAndCoursesByTargetSeniors",
+     "header": "学級・事業数 Classes and programs／学級・講座(対象別学級数) Classes and courses (by  target)／高齢者 Seniors",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsClassesAndCoursesByTargetWomen",
+     "header": "学級・事業数 Classes and programs／学級・講座(対象別学級数) Classes and courses (by  target)／女性 Women",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsClassesAndCoursesByTargetHomeEducation",
+     "header": "学級・事業数 Classes and programs／学級・講座(対象別学級数) Classes and courses (by target)／家庭教育 Home education",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsClassesAndCoursesByTargetYouth",
+     "header": "学級・事業数 Classes and programs／学級・講座(対象別学級数) Classes and courses (by target)／青年 Youth",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsClassesAndCoursesByTargetChildren",
+     "header": "学級・事業数 Classes and programs／学級・講座(対象別学級数) Classes and courses (by target)／少年 Children",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsClassesAndCoursesByTargetAdultsAndGeneralPublic",
+     "header": "学級・事業数 Classes and programs／学級・講座(対象別学級数) Classes and courses (by target)／成人・一般 Adults and general public",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsProgramsByCategoryLeadershipTrainingAndWorkshops",
+     "header": "学級・事業数 Classes and programs／分野別事業数 Programs by category／リーダー講習・研修会 Leadership training and workshops",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsProgramsByCategoryEventsAndMeets",
+     "header": "学級・事業数 Classes and programs／分野別事業数 Programs by category／行事・大会 Events and meets",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsProgramsByCategoryCulturalPropertyProtectionPromotion",
+     "header": "学級・事業数 Classes and programs／分野別事業数 Programs by category／文化財保護普及事業 Cultural property protection ／ promotion",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsProgramsByCategoryProgramsForTheDisabled",
+     "header": "学級・事業数 Classes and programs／分野別事業数 Programs by category／障害者対象事業 Programs for the disabled",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsProgramsByCategoryYouthPrograms",
+     "header": "学級・事業数 Classes and programs／分野別事業数 Programs by category／青少年対策事業 Youth programs",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsProgramsByCategoryAudioVisualPrograms",
+     "header": "学級・事業数 Classes and programs／分野別事業数 Programs by category／視聴覚事業 Audio-visual programs",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsProgramsByCategoryLibraryPrograms",
+     "header": "学級・事業数 Classes and programs／分野別事業数 Programs by category／図書館事業 Library programs",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsProgramsByCategoryMuseumPrograms",
+     "header": "学級・事業数 Classes and programs／分野別事業数 Programs by category／博物館事業 Museum programs",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsProgramsByCategoryHumanRightsStudyPromotion",
+     "header": "学級・事業数 Classes and programs／分野別事業数 Programs by category／人権学習促進事業 Human rights study／promotion",
+     "type": "Int"
+    },
+    {
+     "name": "classesAndProgramsProgramsByCategoryOthersPrograms",
+     "header": "学級・事業数 Classes and programs／分野別事業数 Programs by category／その他の事業 Others programs",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoParksByDistrict",
+   "apiId": "t000003d2000001163-1cacc4a3d03141fe7d29fda56cc54842-0",
+   "table": "17-20",
+   "title": "Parks",
+   "japaneseTitle": "公園",
+   "mark": true,
+   "columns": [
+    {
+     "name": "totalNumber",
+     "header": "計 Total／数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "totalArea",
+     "header": "計 Total／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "urbanParksTokyoMetropolitanParksNumber",
+     "header": "都市公園 Urban parks／都立公園 Tokyo metropolitan parks／数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "urbanParksTokyoMetropolitanParksArea",
+     "header": "都市公園 Urban parks／都立公園 Tokyo metropolitan parks／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "urbanParksMunicipalParksNumber",
+     "header": "都市公園 Urban parks／区市町村立公園 Municipal parks／数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "urbanParksMunicipalParksArea",
+     "header": "都市公園 Urban parks／区市町村立公園 Municipal parks／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "urbanParksNationalGovernmentParksNumber",
+     "header": "都市公園 Urban parks／国営公園 National government parks／数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "urbanParksNationalGovernmentParksArea",
+     "header": "都市公園 Urban parks／国営公園 National government parks／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "parksOtherThanUrbanParksNatureParksNumber",
+     "header": "都市公園以外の都区市町村立公園 Parks other than urban parks／自然ふれあい公園 Nature parks／数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "parksOtherThanUrbanParksNatureParksArea",
+     "header": "都市公園以外の都区市町村立公園 Parks other than urban parks／自然ふれあい公園 Nature parks／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "parksOtherThanUrbanParksMarineParksNumber",
+     "header": "都市公園以外の都区市町村立公園 Parks other than urban parks／海上公園 Marine Parks／数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "parksOtherThanUrbanParksMarineParksArea",
+     "header": "都市公園以外の都区市町村立公園 Parks other than urban parks／海上公園 Marine Parks／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "parksOtherThanUrbanParksMunicipalParksNumber",
+     "header": "都市公園以外の都区市町村立公園 Parks other than urban parks／区市町村立公園 Municipal parks／数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "parksOtherThanUrbanParksMunicipalParksArea",
+     "header": "都市公園以外の都区市町村立公園 Parks other than urban parks／区市町村立公園 Municipal parks／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "othersNationalParksNumber",
+     "header": "その他 Others／国民公園等 National parks／数 Number",
+     "type": "Int"
+    },
+    {
+     "name": "othersNationalParksArea",
+     "header": "その他 Others／国民公園等 National parks／面積 Area",
+     "type": "Int"
+    },
+    {
+     "name": "othersPublicHousingParksNumber",
+     "header": "その他 Others／公団・公社の設置する公園 Public housing parks／数　Number",
+     "type": "Int"
+    },
+    {
+     "name": "othersPublicHousingParksArea",
+     "header": "その他 Others／公団・公社の設置する公園 Public housing parks／面積 Area",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoNurseriesByDistrict",
+   "apiId": "t000003d2000001164-faece43e6fa6ec5378f25d03bf68f1d1-0",
+   "table": "18-5",
+   "title": "Nurseries",
+   "japaneseTitle": "保育所の状況",
+   "mark": false,
+   "columns": [
+    {
+     "name": "year",
+     "header": "Year",
+     "type": "Int"
+    },
+    {
+     "name": "facilitiesTotal",
+     "header": "施設数 Facilities／総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "facilitiesPublic",
+     "header": "施設数 Facilities／公立 Public",
+     "type": "Int"
+    },
+    {
+     "name": "facilitiesPrivate",
+     "header": "施設数 Facilities／私立 Private",
+     "type": "Int"
+    },
+    {
+     "name": "capacityTotal",
+     "header": "定員 Capacity／総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "capacityPublic",
+     "header": "定員 Capacity／公立 Public",
+     "type": "Int"
+    },
+    {
+     "name": "capacityPrivate",
+     "header": "定員 Capacity／私立 Private",
+     "type": "Int"
+    },
+    {
+     "name": "childrenEnrolledTotal",
+     "header": "入所児童数 Children enrolled／総数 Total 2)",
+     "type": "Int"
+    },
+    {
+     "name": "childrenEnrolledPublic",
+     "header": "入所児童数 Children enrolled／公立 Public 2)",
+     "type": "Int"
+    },
+    {
+     "name": "childrenEnrolledPrivate",
+     "header": "入所児童数 Children enrolled／私立 Private 2)",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoChildrensHallsByDistrict",
+   "apiId": "t000003d2000001164-433cb84ee1a3302d858a65bf4e7339b7-0",
+   "table": "18-6",
+   "title": "Children's halls and after-school clubs",
+   "japaneseTitle": "児童館・学童クラブの状況",
+   "mark": false,
+   "columns": [
+    {
+     "name": "endOfFiscalYear",
+     "header": "End of fiscal year",
+     "type": "Int"
+    },
+    {
+     "name": "childCenterFacilities",
+     "header": "児童館 Child center／施設数 Facilities",
+     "type": "Int"
+    },
+    {
+     "name": "childCenterPublic",
+     "header": "児童館 Child center／公立 Public",
+     "type": "Int"
+    },
+    {
+     "name": "childCenterPrivate",
+     "header": "児童館 Child center／私立 Private",
+     "type": "Int"
+    },
+    {
+     "name": "afterSchoolCenterFacilities",
+     "header": "学童クラブ After-school center／施設数 Facilities",
+     "type": "Int"
+    },
+    {
+     "name": "afterSchoolCenterCapacity",
+     "header": "学童クラブ After-school center／定員 Capacity",
+     "type": "Int"
+    },
+    {
+     "name": "afterSchoolCenterChildrenRegistered",
+     "header": "学童クラブ After-school center／登録児数 Children registered",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoPublicAssistanceByDistrict",
+   "apiId": "t000003d2000001164-a1acb93419b3f7837b50b8b3b5ae102f-0",
+   "table": "18-9",
+   "title": "Households on public assistance by kind of assistance",
+   "japaneseTitle": "生活保護の扶助別世帯数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "fiscalYearAverage",
+     "header": "Fiscal year average",
+     "type": "Int"
+    },
+    {
+     "name": "householdsAssisted",
+     "header": "被保護世帯数 Households assisted 1)",
+     "type": "Int"
+    },
+    {
+     "name": "livelihoodAssistance",
+     "header": "生活扶助 Livelihood assistance",
+     "type": "Int"
+    },
+    {
+     "name": "housingAssistance",
+     "header": "住宅扶助 Housing assistance",
+     "type": "Int"
+    },
+    {
+     "name": "educationAssistance",
+     "header": "教育扶助 Education assistance",
+     "type": "Int"
+    },
+    {
+     "name": "ltcAssistance",
+     "header": "介護扶助 LTC assistance",
+     "type": "Int"
+    },
+    {
+     "name": "medicalAssistance",
+     "header": "医療扶助 Medical assistance",
+     "type": "Int"
+    },
+    {
+     "name": "maternityAssistance",
+     "header": "出産扶助 Maternity assistance",
+     "type": "Int"
+    },
+    {
+     "name": "occupationalAssistance",
+     "header": "生業扶助 Occupational assistance",
+     "type": "Int"
+    },
+    {
+     "name": "funeralAssistance",
+     "header": "葬祭扶助 Funeral assistance",
+     "type": "Int"
+    },
+    {
+     "name": "personsAssistedPersons",
+     "header": "被保護人員数 Persons assisted(人 persons) 1)",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoWelfareCommissionersByDistrict",
+   "apiId": "t000003d2000001164-c18074e03b8c23633939dcb474c8b5a2-0",
+   "table": "18-10",
+   "title": "Activities of welfare commissioners and child welfare commissioners",
+   "japaneseTitle": "民生委員・児童委員活動状況",
+   "mark": false,
+   "columns": [
+    {
+     "name": "fiscalYear",
+     "header": "Fiscal year",
+     "type": "Int"
+    },
+    {
+     "name": "currentNumberPersons",
+     "header": "民生児童委員数 Current number (人 persons) 1)",
+     "type": "Int"
+    },
+    {
+     "name": "consultationsAndSupportCases",
+     "header": "相談・支援件数 Consultations and support (件 cases)",
+     "type": "Int"
+    },
+    {
+     "name": "surveyAndUnderstandingOfTheActualSituationCases",
+     "header": "調査・実態把握 Survey and understanding of the actual situation (件 cases)",
+     "type": "Int"
+    },
+    {
+     "name": "eventParticipationAndCooperationTimes",
+     "header": "行事参加・協力 Event participation and cooperation (回 times)",
+     "type": "Int"
+    },
+    {
+     "name": "communityAndIndependentActivitiesTimes",
+     "header": "地域・自主活動 Community and independent activities (回 times)",
+     "type": "Int"
+    },
+    {
+     "name": "managementAndTrainingOfTheCouncilOfCommissionedWelfareAndChildWelfareVolunteersTimes",
+     "header": "民生児童委員協議会運営・研修 Management and training of the council of commissioned welfare and child welfare volunteers (回 times)",
+     "type": "Int"
+    },
+    {
+     "name": "certificationAffairsCases",
+     "header": "証明事務 Certification affairs (件 cases)",
+     "type": "Int"
+    },
+    {
+     "name": "notificationOfChildrenInNeedOfProtectionCases",
+     "header": "要保護児童通告等 Notification of children in need of protection (件 cases)",
+     "type": "Int"
+    },
+    {
+     "name": "numberOfVisitsTimes",
+     "header": "訪問回数 Number of visits (回 times)",
+     "type": "Int"
+    },
+    {
+     "name": "liaisonAndCoordinationTimes",
+     "header": "連絡調整回数 Liaison and coordination (回 times)",
+     "type": "Int"
+    },
+    {
+     "name": "numberOfDaysOfActivityDays",
+     "header": "活動日数 Number of days of activity (日 days)",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoLongTermCareInsuranceByDistrict",
+   "apiId": "t000003d2000001164-239ef5a778de404e25892f632c57d2cc-0",
+   "table": "18-11",
+   "title": "Long-term care insurance: insured persons, certified persons and recipients",
+   "japaneseTitle": "介護保険被保険者・認定者・受給者の状況",
+   "mark": false,
+   "columns": [
+    {
+     "name": "fiscalYear",
+     "header": "Fiscal year",
+     "type": "Int"
+    },
+    {
+     "name": "primaryInsuredPersons",
+     "header": "第1号被保険者数 Primary insured persons",
+     "type": "Int"
+    },
+    {
+     "name": "personsCertifiedForLtcSupportPrimary",
+     "header": "要介護(要支援)認定者数 Persons certified for LTC／support ／第1号 Primary",
+     "type": "Int"
+    },
+    {
+     "name": "personsCertifiedForLtcSupportSecondary",
+     "header": "要介護(要支援)認定者数 Persons certified for LTC／support ／第2号 Secondary",
+     "type": "Int"
+    },
+    {
+     "name": "recipientsOfInHomeLtcServicesPrimary",
+     "header": "居宅介護(支援)サービス受給者数  Recipients of in-home LTC services ／第1号 Primary",
+     "type": "Int"
+    },
+    {
+     "name": "recipientsOfInHomeLtcServicesSecondary",
+     "header": "居宅介護(支援)サービス受給者数  Recipients of in-home LTC services ／第2号 Secondary",
+     "type": "Int"
+    },
+    {
+     "name": "recipientsOfCommunityBasedLtcServicesPrimary",
+     "header": "地域密着型サービス受給者数  Recipients of community-based LTC services ／第1号 Primary",
+     "type": "Int"
+    },
+    {
+     "name": "recipientsOfCommunityBasedLtcServicesSecondary",
+     "header": "地域密着型サービス受給者数 Recipients of community-based LTC services ／第2号 Secondary",
+     "type": "Int"
+    },
+    {
+     "name": "recipientsOfLtcServicesInFacilitiesPrimary",
+     "header": "施設介護サービス受給者数  Recipients of LTC services in facilities ／第1号 Primary",
+     "type": "Int"
+    },
+    {
+     "name": "recipientsOfLtcServicesInFacilitiesSecondary",
+     "header": "施設介護サービス受給者数  Recipients of LTC services in facilities ／第2号 Secondary",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoMedicalFacilitiesByDistrict",
+   "apiId": "t000003d2000001165-0450cdd3531a965ee3cfc6b3f9433c87-0",
+   "table": "19-1",
+   "title": "Medical facilities by district",
+   "japaneseTitle": "地域別医療施設数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "year",
+     "header": "Year",
+     "type": "Int"
+    },
+    {
+     "name": "hospitalTotal",
+     "header": "病院 Hospital／総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "hospitalPsychiatricHospital",
+     "header": "病院 Hospital／精神科病院 Psychiatric hospital",
+     "type": "Int"
+    },
+    {
+     "name": "hospitalGeneralHospital",
+     "header": "病院 Hospital／一般病院 General hospital",
+     "type": "Int"
+    },
+    {
+     "name": "hospitalRelistedDesignatedEmergencyHospital",
+     "header": "病院 Hospital／(再掲) (Relisted)／救急告示病院 Designated emergency hospital",
+     "type": "Int"
+    },
+    {
+     "name": "hospitalRelistedHospitalWithLongTermCareBeds",
+     "header": "病院 Hospital／(再掲)( Relisted)／療養病床を有するもの Hospital with long-term care beds",
+     "type": "Int"
+    },
+    {
+     "name": "generalClinic",
+     "header": "一般診療所 General  clinic",
+     "type": "Int"
+    },
+    {
+     "name": "dentalClinic",
+     "header": "歯科診療所 Dental clinic",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoMedicalPersonnelByDistrict",
+   "apiId": "t000003d2000001165-815b6a308f4f87363a27d35858abd71f-0",
+   "table": "19-2",
+   "title": "Medical personnel by district",
+   "japaneseTitle": "地域別医療従事者数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "endOfYear",
+     "header": "End of year",
+     "type": "Int"
+    },
+    {
+     "name": "physiciansTotal",
+     "header": "医師数 Physicians／総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "physiciansMedicalInstitutionPersonnel",
+     "header": "医師数 Physicians／医療施設の従事者 Medical institution personnel",
+     "type": "Int"
+    },
+    {
+     "name": "physiciansMedicalInstitutionPersonnelHospitalFounderOrPresident",
+     "header": "医師数 Physicians／医療施設の従事者 Medical institution personnel／病院の開設者又は法人の代表者 Hospital founder or president",
+     "type": "Int"
+    },
+    {
+     "name": "physiciansMedicalInstitutionPersonnelHospitalEmployeesExcludingUniversityHospitals",
+     "header": "医師数 Physicians／医療施設の従事者 Medical institution personnel／病院(医育機関附属の病院を除く)の勤務者 Hospital employees (excluding university hospitals)",
+     "type": "Int"
+    },
+    {
+     "name": "physiciansMedicalInstitutionPersonnelUniversityHospitalEmployees",
+     "header": "医師数 Physicians／医療施設の従事者 Medical institution personnel／医育機関附属の病院の勤務者 University hospital employees",
+     "type": "Int"
+    },
+    {
+     "name": "physiciansMedicalInstitutionPersonnelClinicFounderOrPresident",
+     "header": "医師数 Physicians／医療施設の従事者 Medical institution personnel／診療所の開設者又は法人の代表者 Clinic founder or president",
+     "type": "Int"
+    },
+    {
+     "name": "physiciansMedicalInstitutionPersonnelClinicEmployee",
+     "header": "医師数 Physicians／医療施設の従事者 Medical institution personnel／診療所の勤務者 Clinic employee",
+     "type": "Int"
+    },
+    {
+     "name": "physiciansLongTermCareHealthFacilityPersonnel",
+     "header": "医師数 Physicians／介護老人保健施設の従事者 Long-term care health facility personnel",
+     "type": "Int"
+    },
+    {
+     "name": "physiciansLongTermCareHealthFacilityPersonnelLongTermCareHealthFacilityFounderOrPresident",
+     "header": "医師数 Physicians／介護老人保健施設の従事者 Long-term care health facility personnel／介護老人保健施設の開設者又は法人の代表者 Long-term care health facility founder or president",
+     "type": "Int"
+    },
+    {
+     "name": "physiciansLongTermCareHealthFacilityPersonnelLongTermCareHealthFacilityEmployee",
+     "header": "医師数 Physicians／介護老人保健施設の従事者 Long-term care health facility personnel／介護老人保健施設の勤務者 Long-term care health facility employee",
+     "type": "Int"
+    },
+    {
+     "name": "physiciansLongTermCareMedicalInstitutionPersonnel",
+     "header": "医師数 Physicians／介護医療院の従事者 Long-term care medical institution personnel 1)",
+     "type": "Int"
+    },
+    {
+     "name": "physiciansPersonnelOtherThanThoseInMedicalInstitutionsLongTermCareHealthFacilitiesAndLongTermCareMedicalInstitutions",
+     "header": "医師数 Physicians／医療施設・介護老人保健施設・介護医療院以外の従事者 Personnel other than those in medical institutions， long-term care health facilities and long-term care medical institutions.",
+     "type": "Int"
+    },
+    {
+     "name": "physiciansOther",
+     "header": "医師数 Physicians／その他 Other",
+     "type": "Int"
+    },
+    {
+     "name": "physiciansUnknown",
+     "header": "医師数 Physicians／不詳 Unknown",
+     "type": "Int"
+    },
+    {
+     "name": "dentist",
+     "header": "歯科医師 Dentist",
+     "type": "Int"
+    },
+    {
+     "name": "nurse",
+     "header": "看護師 Nurse",
+     "type": "Int"
+    },
+    {
+     "name": "assistantNurses",
+     "header": "准看護師 Assistant nurses",
+     "type": "Int"
+    },
+    {
+     "name": "pharmacist",
+     "header": "薬剤師 Pharmacist",
+     "type": "Int"
+    },
+    {
+     "name": "theNumberOfPhysiciansPerPopulationOf100000",
+     "header": "人口10万人あたりの医師数 The number of physicians per population of 100000",
+     "type": "Float"
+    }
+   ]
+  },
+  {
+   "field": "tokyoHospitalBedsByDistrict",
+   "apiId": "t000003d2000001165-d5aa039147efa4cdce30dd0e610c6ba7-0",
+   "table": "19-3",
+   "title": "Hospital beds by kind, and patient days",
+   "japaneseTitle": "種類別病床数及び患者延数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "fiscalYear",
+     "header": "Fiscal year",
+     "type": "Int"
+    },
+    {
+     "name": "bedsTotal",
+     "header": "病院病床  Beds／総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "bedsPsychiatric",
+     "header": "病院病床  Beds／精神病床 Psychiatric ",
+     "type": "Int"
+    },
+    {
+     "name": "bedsInfectiousDiseasesBeds",
+     "header": "病院病床  Beds／感染症病床 Infectious diseases beds",
+     "type": "Int"
+    },
+    {
+     "name": "bedsTuberculosis",
+     "header": "病院病床  Beds／結核病床 Tuberculosis",
+     "type": "Int"
+    },
+    {
+     "name": "bedsLongTermCare",
+     "header": "病院病床  Beds ／療養病床 Long-term care",
+     "type": "Int"
+    },
+    {
+     "name": "bedsGeneral",
+     "header": "病院病床  Beds／一般病床 General",
+     "type": "Int"
+    },
+    {
+     "name": "totalNumberOfPatientsInpatients",
+     "header": "患者延数 Total number of patients／在院患者 Inpatients",
+     "type": "Int"
+    },
+    {
+     "name": "totalNumberOfPatientsNewInpatients",
+     "header": "患者延数 Total number of patients／新入院患者数 New inpatients",
+     "type": "Int"
+    },
+    {
+     "name": "totalNumberOfPatientsOutpatients",
+     "header": "患者延数 Total number of patients／外来患者数 Outpatients",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoHygieneBusinessesByDistrict",
+   "apiId": "t000003d2000001165-de8107c6d4e1b3ddad6a814d1a3571bb-0",
+   "table": "19-7",
+   "title": "Environmental hygiene businesses: barbers, beauty salons, dry-cleaners, public baths, hotels, entertainment places and swimming pools",
+   "japaneseTitle": "環境衛生営業施設数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "endOfFiscalYear",
+     "header": "End of fiscal year",
+     "type": "Int"
+    },
+    {
+     "name": "barber",
+     "header": "理容所 Barber",
+     "type": "Int"
+    },
+    {
+     "name": "beautySalon",
+     "header": "美容所  Beauty salon",
+     "type": "Int"
+    },
+    {
+     "name": "dryCleaner",
+     "header": "クリーニング所 Dry-cleaner",
+     "type": "Int"
+    },
+    {
+     "name": "publicBathsTotal",
+     "header": "公衆浴場 Public baths／総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "publicBathsGeneral",
+     "header": "公衆浴場 Public baths／普通 General",
+     "type": "Int"
+    },
+    {
+     "name": "publicBathsOthers",
+     "header": "公衆浴場 Public baths／その他 Others",
+     "type": "Int"
+    },
+    {
+     "name": "hotSprings",
+     "header": "温泉利用施設 Hot springs",
+     "type": "Int"
+    },
+    {
+     "name": "hotelsAndInnsTotal",
+     "header": "旅館等  Hotels and inns／総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "hotelsAndInnsJapaneseStyleHotelsInnsRyokanAndHotel",
+     "header": "旅館等 Hotels and inns／旅館・ホテル Japanese-style hotels & inns (ryokan) and hotel",
+     "type": "Int"
+    },
+    {
+     "name": "hotelsAndInnsBudgetHotel",
+     "header": "旅館等 Hotels and inns／簡易宿所 Budget hotel",
+     "type": "Int"
+    },
+    {
+     "name": "hotelsAndInnsBoardingHousesAndLodgings",
+     "header": "旅館等  Hotels and inns／下宿 Boarding houses and lodgings",
+     "type": "Int"
+    },
+    {
+     "name": "entertainmentPlacesTotal",
+     "header": "常設興業場 Entertainment places／総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "entertainmentPlacesCinema",
+     "header": "常設興業場 Entertainment places／映画館 Cinema",
+     "type": "Int"
+    },
+    {
+     "name": "entertainmentPlacesSportsCenter",
+     "header": "常設興業場 Entertainment places／スポーツ施設 Sports center",
+     "type": "Int"
+    },
+    {
+     "name": "entertainmentPlacesOthers",
+     "header": "常設興業場 Entertainment places／その他 Others",
+     "type": "Int"
+    },
+    {
+     "name": "swimmingPool",
+     "header": "プール Swimming pool",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoFoodBusinessesByDistrict",
+   "apiId": "t000003d2000001165-a65934791a6c1c07f166c90308f426aa-0",
+   "table": "19-8",
+   "title": "Food hygiene businesses: eateries, food shops and food manufacturers",
+   "japaneseTitle": "食品衛生営業施設数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "endOfFiscalYear",
+     "header": "End of fiscal year",
+     "type": "Int"
+    },
+    {
+     "name": "eateries",
+     "header": "飲食店営業 Eateries",
+     "type": "Int"
+    },
+    {
+     "name": "processedMeatSales",
+     "header": "食肉販売業 Processed meat sales",
+     "type": "Int"
+    },
+    {
+     "name": "seafoodSales",
+     "header": "魚介類販売業 Seafood sales",
+     "type": "Int"
+    },
+    {
+     "name": "confectioners",
+     "header": "菓子製造業 Confectioners",
+     "type": "Int"
+    },
+    {
+     "name": "tofuManufacturers",
+     "header": "豆腐製造業 Tofu manufacturers",
+     "type": "Int"
+    },
+    {
+     "name": "noodleManufacturers",
+     "header": "麺類製造業 Noodle manufacturers",
+     "type": "Int"
+    },
+    {
+     "name": "preparedFoodManufacturers",
+     "header": "そうざい製造業 Prepared food manufacturers",
+     "type": "Int"
+    },
+    {
+     "name": "dairyProductSales",
+     "header": "乳類販売業 Dairy product sales",
+     "type": "Int"
+    },
+    {
+     "name": "bentoSales",
+     "header": "弁当販売業 Bento sales",
+     "type": "Int"
+    },
+    {
+     "name": "vegetableFruitSales",
+     "header": "野菜果物販売業 Vegetable & fruit sales",
+     "type": "Int"
+    },
+    {
+     "name": "riceGrainSales",
+     "header": "米穀類販売業 Rice grain sales",
+     "type": "Int"
+    },
+    {
+     "name": "convenienceStore",
+     "header": "コンビニエンスストア Convenience store",
+     "type": "Int"
+    },
+    {
+     "name": "departmentStoresAndGeneralMerchandiseSupermarkets",
+     "header": "百貨店・総合スーパー Department stores and general merchandise supermarkets",
+     "type": "Int"
+    },
+    {
+     "name": "massFeedingFacilities",
+     "header": "集団給食施設 Mass feeding facilities",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoGarbageByDistrict",
+   "apiId": "t000003d2000001166-4cdfa320e313c8a6f483f59be6e896da-0",
+   "table": "19-9",
+   "title": "Garbage and night soil",
+   "japaneseTitle": "ごみ・し尿",
+   "mark": false,
+   "columns": [
+    {
+     "name": "fiscalYear",
+     "header": "Fiscal year",
+     "type": "Int"
+    },
+    {
+     "name": "refuseVolumeDischargedTotalT",
+     "header": "ごみ Refuse volume／排出量 Discharged／総計 Total (t)",
+     "type": "Int"
+    },
+    {
+     "name": "refuseVolumeDischargedVolumeCollectedAndCarriedInTotalT",
+     "header": "ごみ Refuse volume／排出量 Discharged／収集量及び持込量 Volume collected and carried-in／計 Total (t)",
+     "type": "Int"
+    },
+    {
+     "name": "refuseVolumeDischargedVolumeCollectedAndCarriedInCombustiblesT",
+     "header": "ごみ Refuse volume／排出量 Discharged／収集量及び持込量 Volume collected and carried-in／可燃ごみ Combustibles (t)",
+     "type": "Int"
+    },
+    {
+     "name": "refuseVolumeDischargedVolumeCollectedAndCarriedInNonCombustiblesT",
+     "header": "ごみ Refuse volume／排出量 Discharged／収集量及び持込量Volume collected and carried-in／不燃ごみ Non-combustibles (t)",
+     "type": "Int"
+    },
+    {
+     "name": "refuseVolumeDischargedVolumeCollectedAndCarriedInLargeSizedRefuseT",
+     "header": "ごみ Refuse volume／排出量 Discharged／収集量及び持込量 Volume collected and carried-in／粗大ごみ Large-sized refuse (t)",
+     "type": "Int"
+    },
+    {
+     "name": "refuseVolumeDischargedVolumeCollectedAndCarriedInRecyclableRefuseT",
+     "header": "ごみ Refuse volume／排出量 Discharged／収集量及び持込量 Volume collected and carried-in／資源ごみ Recyclable refuse (t)",
+     "type": "Int"
+    },
+    {
+     "name": "refuseVolumeDischargedVolumeCollectedAndCarriedInToxicRefuseT",
+     "header": "ごみ Refuse volume／排出量 Discharged／収集量及び持込量 Volume collected and carried-in／有害ごみ Toxic refuse (t)",
+     "type": "Int"
+    },
+    {
+     "name": "refuseVolumeDischargedGroupCollectionRecyclablesT",
+     "header": "ごみ Refuse volume／排出量 Discharged／集団回収量 Group-collection recyclables (t)",
+     "type": "Int"
+    },
+    {
+     "name": "refuseVolumeDischargedRecyclablesRecoveredFromRefuseT",
+     "header": "ごみ Refuse volume／排出量 Discharged／ピックアップ回収量 Recyclables recovered from refuse (t)",
+     "type": "Int"
+    },
+    {
+     "name": "refuseVolumeIntermediateDisposalIncineratedT",
+     "header": "ごみ Refuse volume／中間処分量 Intermediate disposal／焼却 Incinerated (t)",
+     "type": "Int"
+    },
+    {
+     "name": "refuseVolumeIntermediateDisposalOthersT",
+     "header": "ごみ Refuse volume／中間処分量 Intermediate disposal／その他 Others (t)",
+     "type": "Int"
+    },
+    {
+     "name": "refuseVolumeFinalDisposalT",
+     "header": "ごみ Refuse volume／最終処分量 Final disposal (t)",
+     "type": "Int"
+    },
+    {
+     "name": "refuseVolumeTotalRecycledAmountT",
+     "header": "ごみ Refuse volume／総資源化量 Total recycled amount (t)",
+     "type": "Int"
+    },
+    {
+     "name": "humanWasteDischargedKl",
+     "header": "し尿 Human waste／排出量 Discharged (kl)",
+     "type": "Int"
+    },
+    {
+     "name": "humanWasteDisposedKl",
+     "header": "し尿 Human waste／処分量 Disposed (kl)",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoPollutionComplaintsByDistrict",
+   "apiId": "t000003d2000001166-d9f4a08015132a198e60ae26a0d28f78-0",
+   "table": "19-11",
+   "title": "Pollution complaints by kind of pollution",
+   "japaneseTitle": "公害の種類別苦情件数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "fiscalYear",
+     "header": "Fiscal year",
+     "type": "Int"
+    },
+    {
+     "name": "total",
+     "header": "総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "airPollution",
+     "header": "大気汚染 Air pollution",
+     "type": "Int"
+    },
+    {
+     "name": "waterPollution",
+     "header": "水質汚濁 Water pollution",
+     "type": "Int"
+    },
+    {
+     "name": "soilPollution",
+     "header": "土壌汚染 Soil pollution",
+     "type": "Int"
+    },
+    {
+     "name": "noise",
+     "header": "騒音 Noise",
+     "type": "Int"
+    },
+    {
+     "name": "vibration",
+     "header": "振動 Vibration",
+     "type": "Int"
+    },
+    {
+     "name": "groundSubsidence",
+     "header": "地盤沈下 Ground subsidence",
+     "type": "Int"
+    },
+    {
+     "name": "offensiveOdors",
+     "header": "悪臭 Offensive odors",
+     "type": "Int"
+    },
+    {
+     "name": "otherPollution",
+     "header": "典型7公害以外計 Other pollution",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoFiresByDistrict",
+   "apiId": "t000003d2000001167-97b80b980f290106e3d2c2c4d344446c-0",
+   "table": "20-17",
+   "title": "Fires by district",
+   "japaneseTitle": "地域別火災の発生件数",
+   "mark": false,
+   "columns": [
+    {
+     "name": "year",
+     "header": "Year",
+     "type": "Int"
+    },
+    {
+     "name": "numberOfFiresTotal",
+     "header": "発生件数 Number of fires／総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "numberOfFiresBuildings",
+     "header": "発生件数 Number of fires／建物 Buildings",
+     "type": "Int"
+    },
+    {
+     "name": "numberOfFiresVehicles",
+     "header": "発生件数 Number of fires／車両 Vehicles",
+     "type": "Int"
+    },
+    {
+     "name": "numberOfFiresVessels",
+     "header": "発生件数 Number of fires／船舶 Vessels",
+     "type": "Int"
+    },
+    {
+     "name": "numberOfFiresForests",
+     "header": "発生件数 Number of fires／林野 Forests",
+     "type": "Int"
+    },
+    {
+     "name": "numberOfFiresOthers",
+     "header": "発生件数 Number of fires／その他 Others",
+     "type": "Int"
+    },
+    {
+     "name": "householdsDamagedTotalDestruction",
+     "header": "被災世帯数 Households damaged／全損 Total destruction",
+     "type": "Int"
+    },
+    {
+     "name": "householdsDamagedSignificantPartialDestruction",
+     "header": "被災世帯数 Households damaged／半損 Significant partial destruction",
+     "type": "Int"
+    },
+    {
+     "name": "householdsDamagedPartialDestruction",
+     "header": "被災世帯数 Households damaged／小損 Partial destruction",
+     "type": "Int"
+    },
+    {
+     "name": "totalAreaDamagedBuildingsM2",
+     "header": "被災延面積 Total area damaged／建物 Buildings (m2)",
+     "type": "Int"
+    },
+    {
+     "name": "totalAreaDamagedForestsM2",
+     "header": "被災延面積 Total area damaged／林野 Forests (m2)",
+     "type": "Int"
+    },
+    {
+     "name": "killedOrInjuredKilled",
+     "header": "死傷者 Killed or injured／死者 Killed 1)",
+     "type": "Int"
+    },
+    {
+     "name": "killedOrInjuredInjured",
+     "header": "死傷者 Killed or injured／傷者 Injured 1)",
+     "type": "Int"
+    },
+    {
+     "name": "estimatedAmountOfLossInThousandsYen",
+     "header": "損害見積額 Estimated amount of loss (千円 in thousands yen)",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoAmbulanceCallsByDistrict",
+   "apiId": "t000003d2000001167-5670050fceaa2cc817270461bd8245d4-0",
+   "table": "20-19",
+   "title": "Ambulance calls by district and kind",
+   "japaneseTitle": "地域別種類別救急件数",
+   "mark": true,
+   "columns": [
+    {
+     "name": "total",
+     "header": "総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "trafficAccidents",
+     "header": "交通事故 Traffic accidents",
+     "type": "Int"
+    },
+    {
+     "name": "fireAccidents",
+     "header": "火災事故 Fire accidents",
+     "type": "Int"
+    },
+    {
+     "name": "sportsAccidents",
+     "header": "運動競技事故 Sports accidents",
+     "type": "Int"
+    },
+    {
+     "name": "naturalDisastersAccidents",
+     "header": "自然災害事故 Natural disasters accidents",
+     "type": "Int"
+    },
+    {
+     "name": "drowningAccidents",
+     "header": "水難事故 Drowning accidents",
+     "type": "Int"
+    },
+    {
+     "name": "laborAccidents",
+     "header": "労働災害事故 Labor accidents",
+     "type": "Int"
+    },
+    {
+     "name": "generalInjuries",
+     "header": "一般負傷 General injuries",
+     "type": "Int"
+    },
+    {
+     "name": "selfInflictedInjuries",
+     "header": "自損行為 Self-inflicted injuries",
+     "type": "Int"
+    },
+    {
+     "name": "assault",
+     "header": "加害 Assault",
+     "type": "Int"
+    },
+    {
+     "name": "acuteIllness",
+     "header": "急病 Acute illness",
+     "type": "Int"
+    },
+    {
+     "name": "transportedToADifferentHospital",
+     "header": "転院搬送 Transported to a different hospital",
+     "type": "Int"
+    },
+    {
+     "name": "doctorTransport",
+     "header": "医師搬送 Doctor transport",
+     "type": "Int"
+    },
+    {
+     "name": "transportOfEquipmentEtc",
+     "header": "資器材等輸送 Transport of equipment， etc.",
+     "type": "Int"
+    },
+    {
+     "name": "otherResponses",
+     "header": "その他 Other responses",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoMetropolitanTaxRevenueByDistrict",
+   "apiId": "t000003d2000001168-ac4c2534b0ca2cd81415fb89ee09e912-0",
+   "table": "21-7",
+   "title": "Metropolitan tax revenue collected, by district",
+   "japaneseTitle": "都税収入済額 (2)地域別",
+   "mark": true,
+   "columns": [
+    {
+     "name": "fy2020",
+     "header": "令和2年度 FY 2020",
+     "type": "Int"
+    },
+    {
+     "name": "fy2021",
+     "header": "令和3年度 FY 2021",
+     "type": "Int"
+    },
+    {
+     "name": "fy2022",
+     "header": "令和4年度 FY 2022",
+     "type": "Int"
+    },
+    {
+     "name": "fy2023",
+     "header": "令和5年度 FY 2023",
+     "type": "Int"
+    },
+    {
+     "name": "fy2024",
+     "header": "令和6年度 FY 2024",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoInhabitantTaxByDistrict",
+   "apiId": "t000003d2000001168-fa231a0990b489a41164e499f7f2ccfb-0",
+   "table": "21-8",
+   "title": "Individual inhabitant tax by district",
+   "japaneseTitle": "地域別個人住民税負担額",
+   "mark": false,
+   "columns": [
+    {
+     "name": "fiscalYear",
+     "header": "Fiscal year",
+     "type": "Int"
+    },
+    {
+     "name": "inhabitantTaxTotalMillionsYen",
+     "header": "住民税負担額 (百万円) Inhabitant tax／計 Total (millions yen)",
+     "type": "Int"
+    },
+    {
+     "name": "inhabitantTaxPrefecturalMillionsYen",
+     "header": "住民税負担額 (百万円) Inhabitant tax／道府県民税分 Prefectural (millions yen)",
+     "type": "Int"
+    },
+    {
+     "name": "inhabitantTaxMunicipalMillionsYen",
+     "header": "住民税負担額 (百万円) Inhabitant tax／市町村民税分 Municipal (millions yen)",
+     "type": "Int"
+    },
+    {
+     "name": "taxLeviedPerCapitaTotalYen",
+     "header": "1人当たり負担額 (円) Tax levied per capita／計 Total (yen)",
+     "type": "Int"
+    },
+    {
+     "name": "taxLeviedPerCapitaPrefecturalYen",
+     "header": "1人当たり負担額 (円) Tax levied per capita／道府県民税分 Prefectural (yen)",
+     "type": "Int"
+    },
+    {
+     "name": "taxLeviedPerCapitaMunicipalYen",
+     "header": "1人当たり負担額 (円) Tax levied per capita／市町村民税分 Municipal (yen)",
+     "type": "Int"
+    },
+    {
+     "name": "taxLeviedPerHouseholdTotalYen",
+     "header": "1世帯当たり負担額 (円) Tax levied per household／計 Total (yen)",
+     "type": "Int"
+    },
+    {
+     "name": "taxLeviedPerHouseholdPrefecturalYen",
+     "header": "1世帯当たり負担額 (円) Tax levied per household／道府県民税分 Prefectural (yen)",
+     "type": "Int"
+    },
+    {
+     "name": "taxLeviedPerHouseholdMunicipalYen",
+     "header": "1世帯当たり負担額 (円) Tax levied per household／市町村民税分 Municipal (yen)",
+     "type": "Int"
+    }
+   ]
+  },
+  {
+   "field": "tokyoWardStaffByDistrict",
+   "apiId": "t000003d2000001169-31e2aabe2b302909c55269fd8b7d4c63-0",
+   "table": "22-5",
+   "title": "Number of staff of the wards",
+   "japaneseTitle": "職員数 (2)区",
+   "mark": false,
+   "columns": [
+    {
+     "name": "total",
+     "header": "総数 Total",
+     "type": "Int"
+    },
+    {
+     "name": "generalAdministrativeServices",
+     "header": "一般行政職 General administrative services",
+     "type": "Int"
+    },
+    {
+     "name": "taxServices",
+     "header": "税務職 Tax services",
+     "type": "Int"
+    },
+    {
+     "name": "physiciansAndDentists",
+     "header": "医師・歯科医師職 Physicians and dentists",
+     "type": "Int"
+    },
+    {
+     "name": "pharmacistsAndMedicalTechniciansIncludesNutritionists",
+     "header": "薬剤師医療技術職(栄養士含む） Pharmacists and medical technicians (includes nutritionists)",
+     "type": "Int"
+    },
+    {
+     "name": "nursingAndPublicHealthServices",
+     "header": "看護保健職 Nursing and public health services",
+     "type": "Int"
+    },
+    {
+     "name": "socialWelfareServices",
+     "header": "福祉職 Social welfare services",
+     "type": "Int"
+    },
+    {
+     "name": "publicEnterpriseEmployees",
+     "header": "企業職 Public enterprise employees",
+     "type": "Int"
+    },
+    {
+     "name": "vocationalLabor",
+     "header": "技能労務職 Vocational labor",
+     "type": "Int"
+    },
+    {
+     "name": "educationalServices",
+     "header": "教育職 Educational services",
+     "type": "Int"
+    },
+    {
+     "name": "otherEducationalServices",
+     "header": "その他教育職 Other Educational services",
+     "type": "Int"
+    },
+    {
+     "name": "temporaryEmployees",
+     "header": "臨時職員 Temporary employees",
+     "type": "Int"
+    }
+   ]
+  }
+ ]
+}

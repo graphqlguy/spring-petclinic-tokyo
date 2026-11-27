@@ -54,7 +54,7 @@ export default function ChatPanel() {
           <div className="bg-spring-brown px-4 py-2 text-sm text-spring-light-grey">Clinic assistant</div>
           <div ref={list} className="flex-1 space-y-3 overflow-y-auto p-3 text-sm">
             {messages.length === 0 && (
-              <p className="text-spring-grey">Ask about owners, pets, vets and visits, or about public data on the animals of Tokyo.</p>
+              <p className="text-spring-grey">Ask about owners, pets, vets and visits, or about public data on the animals and the wards of Tokyo.</p>
             )}
             {messages.map((message, i) =>
               message.from === 'you' ? (

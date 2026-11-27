@@ -1,0 +1,1488 @@
+{
+ "mappings": [
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 1-1: Land area by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001147-8eb57506d9836e44a1badbb930a1ee57-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoLandAreaByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001147-8eb57506d9836e44a1badbb930a1ee57-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 1-2: Land use area by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001147-007ca56a2c8c9e1f14b6b88a9c755aff-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoLandUseByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001147-007ca56a2c8c9e1f14b6b88a9c755aff-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 1-3: Land area by district and land category",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001147-fa5e70681d0128a0961116c31c0a2d78-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoLandByCategoryAndDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001147-fa5e70681d0128a0961116c31c0a2d78-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 1-4: Land use area by city planning zone",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001147-547d37a61dea94009b3981a4e276c40f-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoLandUseByPlanningZoneAndDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001147-547d37a61dea94009b3981a4e276c40f-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 1-5: Land ownership by ward and city and by owner, all land categories",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001147-9724903e4c556eabc214973b8bec44ec-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoLandOwnershipByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001147-9724903e4c556eabc214973b8bec44ec-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 2-3: Population by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001148-76a8519f735aff7db13668a6734eb885-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoPopulationByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001148-76a8519f735aff7db13668a6734eb885-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 2-6: Population movement by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001148-5e1036ec8a10bcbbeaaead1b98223814-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoPopulationMovementByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001148-5e1036ec8a10bcbbeaaead1b98223814-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 2-7: Vital statistics by district and sex",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001148-9bdc7a706d1c477b2d0eb4e07cb4e14c-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoVitalStatisticsByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001148-9bdc7a706d1c477b2d0eb4e07cb4e14c-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 2-10: Private households by district, number of household members and family type",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001148-c64479216d3920936a715b921e1c5610-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoHouseholdsByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001148-c64479216d3920936a715b921e1c5610-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 2-11: Daytime population and resident population by district over time",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001148-b4ff506aa1e89163f5af581c858a1ecd-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoDaytimePopulationTrendByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001148-b4ff506aa1e89163f5af581c858a1ecd-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 2-12: Daytime population, inflow population and outflow population by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001148-d9d8d287a4f4f4e56b15074b778fe19e-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoDaytimePopulationByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001148-d9d8d287a4f4f4e56b15074b778fe19e-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 3-2: Buildings and floor area by district, kind and structure",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001149-3c7456f51b1ad2e27730c48947ba1093-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoBuildingsByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001149-3c7456f51b1ad2e27730c48947ba1093-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 3-3: Dwellings by district, kind of dwelling, tenure, type of building and structure",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001149-93d87a02489ee37764bbfe7dcda19e33-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoDwellingsByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001149-93d87a02489ee37764bbfe7dcda19e33-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 3-4: Dwellings, households, household members and rooms for each dwelling, by district and tenure",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001149-46b5d92e8b085d1ddc5d9e4d4ddecaa0-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoDwellingsByTenureAndDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001149-46b5d92e8b085d1ddc5d9e4d4ddecaa0-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 3-5: Rental housing units managed by Tokyo, municipalities, housing corporations and the Urban Renaissance Agency",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001149-e96541eb6eee56c719fc9b55b7ccd602-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoPublicRentalHousingByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001149-e96541eb6eee56c719fc9b55b7ccd602-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 3-7: Building construction starts by district and structure",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001149-41eb2b0c69049ffe6b7f39cedf4c4600-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoBuildingStartsByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001149-41eb2b0c69049ffe6b7f39cedf4c4600-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 3-11: Housing starts by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001149-af1d7f16c29c74b731a4a19a65a79db8-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoHousingStartsByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001149-af1d7f16c29c74b731a4a19a65a79db8-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 3-12: Dwellings by district and floor area, and principal households by tenure",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001149-0929f410939e11da8cc3bdf93a6afda7-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoDwellingsByFloorAreaAndDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001149-0929f410939e11da8cc3bdf93a6afda7-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 4-1: Length and area of roads by district and kind of road",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001150-071c298ffb5be9cbb9040677ccf146f0-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoRoadsByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001150-071c298ffb5be9cbb9040677ccf146f0-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 4-2: Road pavement by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001150-de02b304b746a5c58459659271af0779-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoRoadPavementByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001150-de02b304b746a5c58459659271af0779-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 4-3: Length and area of roads by district and width",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001150-615b23a58826ebabdd9165a5c91fee39-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoRoadsByWidthAndDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001150-615b23a58826ebabdd9165a5c91fee39-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 4-5: Motor vehicles owned and pay parking lots by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001150-c8e8126d874528b1b673a0ca7b8bf1cf-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoMotorVehiclesByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001150-c8e8126d874528b1b673a0ca7b8bf1cf-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 5-1: Post offices, mailboxes and stamp shops by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001151-a4599d13a5c10996a73b72d16494ae94-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoPostOfficesByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001151-a4599d13a5c10996a73b72d16494ae94-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 6-3: Water supply facilities and equipment by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001152-f71f45b955c0b824a4abef803f456822-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoWaterSupplyFacilitiesByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001152-f71f45b955c0b824a4abef803f456822-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 6-4: Sewerage coverage by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001152-ff2472e938c90659c919f6e9d1e0d868-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoSewerageCoverageByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001152-ff2472e938c90659c919f6e9d1e0d868-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 6-5: Sewerage facilities and equipment by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001152-9429cf26957062b0d788decbe63aa625-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoSewerageFacilitiesByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001152-9429cf26957062b0d788decbe63aa625-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 8-1: Establishments and persons employed by sex, by district, legal organisation and major industry group",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001154-a9c481fa21ef54eff57ed93d7ca09a9f-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoEstablishmentsByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001154-a9c481fa21ef54eff57ed93d7ca09a9f-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 9-1: Farm households and cultivated land of agricultural management entities by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001155-a4cb51213af76728f69a761ecfc756c9-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoFarmsByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001155-a4cb51213af76728f69a761ecfc756c9-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 9-2: Agricultural management entities by district and size of sales",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001155-284a12ae94c7e9aedf57bf87e316fd8c-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoFarmsBySalesAndDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001155-284a12ae94c7e9aedf57bf87e316fd8c-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 9-3: Core agricultural workers of individual management entities by district, age and sex",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001155-ee2fe2143b996c3f29472fd6f4c921aa-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoFarmWorkersByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001155-ee2fe2143b996c3f29472fd6f4c921aa-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 12-1: Wholesale and retail trade: establishments, persons employed, annual sales and sales floor area by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001158-28b79a8bf80cd9e29f4be472b2fa16a7-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoWholesaleAndRetailByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001158-28b79a8bf80cd9e29f4be472b2fa16a7-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 12-2: Wholesale and retail establishments by district and minor industry group",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001158-ae920df7f4cfdd77e612d18cd24bc004-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoShopsByKindAndDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001158-ae920df7f4cfdd77e612d18cd24bc004-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 13-4: Average published land prices over time, residential land",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001159-131bb929cdca54b99e6c9459a6614ed7-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoResidentialLandPricesByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001159-131bb929cdca54b99e6c9459a6614ed7-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 13-5: Average published land prices over time, commercial land",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001159-66dd1c7c16a2bd393537474a488ace8e-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoCommercialLandPricesByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001159-66dd1c7c16a2bd393537474a488ace8e-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 17-8: Social education facilities and social education programmes",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001163-cdc1fe3c1673717bce160fbf93e7f3d0-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoSocialEducationFacilitiesByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001163-cdc1fe3c1673717bce160fbf93e7f3d0-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 17-20: Parks",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001163-1cacc4a3d03141fe7d29fda56cc54842-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoParksByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001163-1cacc4a3d03141fe7d29fda56cc54842-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 18-5: Nurseries",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001164-faece43e6fa6ec5378f25d03bf68f1d1-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoNurseriesByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001164-faece43e6fa6ec5378f25d03bf68f1d1-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 18-6: Children's halls and after-school clubs",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001164-433cb84ee1a3302d858a65bf4e7339b7-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoChildrensHallsByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001164-433cb84ee1a3302d858a65bf4e7339b7-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 18-9: Households on public assistance by kind of assistance",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001164-a1acb93419b3f7837b50b8b3b5ae102f-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoPublicAssistanceByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001164-a1acb93419b3f7837b50b8b3b5ae102f-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 18-10: Activities of welfare commissioners and child welfare commissioners",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001164-c18074e03b8c23633939dcb474c8b5a2-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoWelfareCommissionersByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001164-c18074e03b8c23633939dcb474c8b5a2-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 18-11: Long-term care insurance: insured persons, certified persons and recipients",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001164-239ef5a778de404e25892f632c57d2cc-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoLongTermCareInsuranceByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001164-239ef5a778de404e25892f632c57d2cc-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 19-1: Medical facilities by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001165-0450cdd3531a965ee3cfc6b3f9433c87-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoMedicalFacilitiesByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001165-0450cdd3531a965ee3cfc6b3f9433c87-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 19-2: Medical personnel by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001165-815b6a308f4f87363a27d35858abd71f-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoMedicalPersonnelByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001165-815b6a308f4f87363a27d35858abd71f-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 19-3: Hospital beds by kind, and patient days",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001165-d5aa039147efa4cdce30dd0e610c6ba7-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoHospitalBedsByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001165-d5aa039147efa4cdce30dd0e610c6ba7-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 19-7: Environmental hygiene businesses: barbers, beauty salons, dry-cleaners, public baths, hotels, entertainment places and swimming pools",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001165-de8107c6d4e1b3ddad6a814d1a3571bb-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoHygieneBusinessesByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001165-de8107c6d4e1b3ddad6a814d1a3571bb-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 19-8: Food hygiene businesses: eateries, food shops and food manufacturers",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001165-a65934791a6c1c07f166c90308f426aa-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoFoodBusinessesByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001165-a65934791a6c1c07f166c90308f426aa-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 19-9: Garbage and night soil",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001166-4cdfa320e313c8a6f483f59be6e896da-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoGarbageByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001166-4cdfa320e313c8a6f483f59be6e896da-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 19-11: Pollution complaints by kind of pollution",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001166-d9f4a08015132a198e60ae26a0d28f78-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoPollutionComplaintsByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001166-d9f4a08015132a198e60ae26a0d28f78-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 20-17: Fires by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001167-97b80b980f290106e3d2c2c4d344446c-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoFiresByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001167-97b80b980f290106e3d2c2c4d344446c-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 20-19: Ambulance calls by district and kind",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001167-5670050fceaa2cc817270461bd8245d4-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoAmbulanceCallsByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001167-5670050fceaa2cc817270461bd8245d4-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 21-7: Metropolitan tax revenue collected, by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001168-ac4c2534b0ca2cd81415fb89ee09e912-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoMetropolitanTaxRevenueByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001168-ac4c2534b0ca2cd81415fb89ee09e912-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 21-8: Individual inhabitant tax by district",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001168-fa231a0990b489a41164e499f7f2ccfb-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoInhabitantTaxByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001168-fa231a0990b489a41164e499f7f2ccfb-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo Statistical Yearbook 2024, table 22-5: Number of staff of the wards",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001169-31e2aabe2b302909c55269fd8b7d4c63-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-yearbook/tokyoWardStaffByDistrict.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001169-31e2aabe2b302909c55269fd8b7d4c63-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  }
+ ]
+}

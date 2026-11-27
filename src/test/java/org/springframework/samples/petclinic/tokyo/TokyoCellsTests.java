@@ -13,7 +13,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 class TokyoCellsTests {
 
 	@ParameterizedTest
-	@CsvSource({ "'13,396', 13396", "' 565,562 ', 565562", "0, 0", "3632, 3632" })
+	@CsvSource({ "'13,396', 13396", "' 565,562 ', 565562", "0, 0", "3632, 3632", "-457, -457", "'5)  12，730', 12730",
+			"１２３, 123" })
 	void readsACountFromTextWithSeparatorsAndSpaces(String cell, int count) {
 		assertThat(TokyoCells.count(cell)).isEqualTo(count);
 	}
@@ -24,7 +25,7 @@ class TokyoCellsTests {
 	}
 
 	@ParameterizedTest
-	@ValueSource(strings = { "…", "－", "", "(249)", "令和8年度" })
+	@ValueSource(strings = { "…", "－", "", "(249)", "令和8年度", "3000000000", "1)" })
 	void leavesACellWithoutACountEmpty(String cell) {
 		assertThat(TokyoCells.count(cell)).isNull();
 	}
@@ -42,6 +43,8 @@ class TokyoCellsTests {
 		assertThat(TokyoCells.decimal(74.2)).isEqualTo(74.2);
 		assertThat(TokyoCells.decimal("68.8")).isEqualTo(68.8);
 		assertThat(TokyoCells.decimal(35)).isEqualTo(35.0);
+		assertThat(TokyoCells.decimal("1,136.2")).isEqualTo(1136.2);
+		assertThat(TokyoCells.decimal("-0.5")).isEqualTo(-0.5);
 		assertThat(TokyoCells.decimal("…")).isNull();
 	}
 
