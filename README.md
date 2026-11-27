@@ -75,7 +75,7 @@ Connect it to `http://localhost:8080/mcp` with the Streamable HTTP transport. Th
 
 ## Public data from Japan
 
-On this branch the schema reads public data next to the clinic's own data, from services that are run from Japan. It has 20 query fields: the clinic's 5, and 15 that read tables of the open data catalogue of the Tokyo Metropolitan Government. The catalogue serves each table as an API of its own, and the schema has one file for each group of tables in `src/main/resources/graphql`:
+On this branch the schema reads public data next to the clinic's own data, from services that are run from Japan. It has 21 query fields: the clinic's 6, one of which is deprecated, and 15 that read tables of the open data catalogue of the Tokyo Metropolitan Government. With the clinic's 5 mutations that makes 26 root fields. The catalogue serves each table as an API of its own, and the schema has one file for each group of tables in `src/main/resources/graphql`:
 
 | File | What it reads | Who publishes it | Root fields |
 | --- | --- | --- | --- |
