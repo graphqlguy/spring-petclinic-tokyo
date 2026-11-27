@@ -2,6 +2,21 @@ import { useCallback, useEffect, useState } from 'react'
 import { useGraphQL } from '../context/GraphQLContext'
 import { execute } from './client'
 
+// The queries that are on their way to the backend, by name and variables. In development,
+// React's StrictMode runs the effect of a mounting component twice, and the second run joins
+// the request that the first run sent.
+const inFlight = new Map()
+
+function executeQuery(name, op, json) {
+  const id = `${name}:${json}`
+  let request = inFlight.get(id)
+  if (!request) {
+    request = execute(op, JSON.parse(json)).finally(() => inFlight.delete(id))
+    inFlight.set(id, request)
+  }
+  return request
+}
+
 // Runs a query when the component shows, and again when the variables change.
 export function useQuery(name, variables, { skip = false } = {}) {
   const { operation } = useGraphQL()
@@ -16,7 +31,7 @@ export function useQuery(name, variables, { skip = false } = {}) {
       return undefined
     }
     let active = true
-    execute(op, JSON.parse(json)).then((response) => {
+    executeQuery(name, op, json).then((response) => {
       if (active) {
         setResult({ key, data: response.data ?? null, errors: response.errors ?? null })
       }
@@ -24,7 +39,7 @@ export function useQuery(name, variables, { skip = false } = {}) {
     return () => {
       active = false
     }
-  }, [key, op, json])
+  }, [key, name, op, json])
 
   const current = result.key === key
   return {
