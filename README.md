@@ -12,7 +12,7 @@ The demo is built up on the branches below, and each branch adds to the one befo
 | [`checkpoint-02-curated-operations`](../../tree/checkpoint-02-curated-operations) | GATool, which serves the frontend's operation files as MCP tools at `/mcp` |
 | [`checkpoint-03-in-app-assistant`](../../tree/checkpoint-03-in-app-assistant) | An assistant in the frontend's chat panel: Spring AI's `ChatClient` on a model in Ollama, with the same operation files as tools inside the application |
 | [`checkpoint-04-dynamic-tools`](../../tree/checkpoint-04-dynamic-tools) | GATool's three dynamic tools (`searchSchema`, `introspectType` and `executeGraphql`) in place of the operation files, over MCP and for the assistant, with an embedding model in Ollama to search the schema |
-| [`checkpoint-05-large-schema`](../../tree/checkpoint-05-large-schema) | Public data from Japan in the schema: the registered dogs and the rabies vaccinations of Tokyo, read over REST from the open data of the Tokyo Metropolitan Government, and a mock mode that answers from a recorded response |
+| [`checkpoint-05-large-schema`](../../tree/checkpoint-05-large-schema) | Public data from Japan in the schema: tables about the animals of Tokyo from the open data catalogue of the Tokyo Metropolitan Government (dog registrations, animal welfare, animal hospitals and zoos), read over REST, and a mock mode that answers from recorded responses |
 
 ## What you need
 
@@ -75,13 +75,16 @@ Connect it to `http://localhost:8080/mcp` with the Streamable HTTP transport. Th
 
 ## Public data from Japan
 
-On this branch the schema reads a public service next to the clinic's own data, and it reads services that are run from Japan. It has 8 query fields: the clinic's 5, and 3 that read the open data of the Tokyo Metropolitan Government.
+On this branch the schema reads public data next to the clinic's own data, from services that are run from Japan. It has 20 query fields: the clinic's 5, and 15 that read tables of the open data catalogue of the Tokyo Metropolitan Government. The catalogue serves each table as an API of its own, and the schema has one file for each group of tables in `src/main/resources/graphql`:
 
-| File | What it reads | Who runs it | Root fields |
+| File | What it reads | Who publishes it | Root fields |
 | --- | --- | --- | --- |
-| `tokyo-open-data.graphqls` | The registered dogs and the rabies vaccinations of Tokyo's 62 municipalities, for the fiscal years 2004 to 2022 | The Tokyo Metropolitan Government | 3 |
+| `tokyo-open-data.graphqls` | The registered dogs and the rabies vaccinations of Tokyo's 62 municipalities, for the fiscal years 2004 to 2022 | Tokyo's Bureau of Public Health | 3 |
+| `tokyo-animal-welfare.graphqls` | The animals that Tokyo's Animal Care and Consultation Center took in from 1980 to 2021, the animal welfare promoters of each municipality, and the offices to call about a lost dog or cat | Tokyo's Bureau of Public Health | 3 |
+| `tokyo-municipal-animals.graphqls` | The animal hospitals that work with Machida City, the registered dogs and the dog bites of Fuchu City, the registered dogs and the dead animals of Taito City, and the rabies vaccinations of Komae City | The four cities | 6 |
+| `tokyo-zoos.graphqls` | The animals of Ueno Zoological Gardens and Tama Zoological Park by class, and the visitors of four zoos, from the Tokyo Statistical Yearbook of 2024 | Tokyo's Bureau of General Affairs | 3 |
 
-The schema file is in `src/main/resources/graphql`, and the service is written by hand in the package `tokyo`: `TokyoOpenDataApi` is the HTTP interface that calls it, and `TokyoDogRegistrationsGraphQLController` maps its answer to the types of the schema. Pages count from 0 in `tokyoDogRegistrations`, as they do for the clinic's owners.
+The package `tokyo` holds the code. `TokyoOpenDataApi` is the HTTP interface that calls the service, `TokyoTable` lists the id of each table, and one controller for each schema file maps the rows to the types of the schema. Pages count from 0 in the two fields that take `page` and `size`, as they do for the clinic's owners.
 
 ### How the Tokyo service is queried
 
@@ -96,9 +99,20 @@ The open data API of the Tokyo Metropolitan Government differs from most REST se
 
 The table has 62 rows, so every field reads all of them with one request, and the application filters, sorts and pages in memory. One recorded answer then serves every question in the `mock` profile.
 
-The three fields can be null. When the service cannot be reached, its field answers null with an error that names the service, and the clinic's fields in the same query keep their answers.
+The fields can be null. When the service cannot be reached, its field answers null with an error that names the service, and the clinic's fields in the same query keep their answers.
 
-At its first start on this branch, GATool embeds 60 schema coordinates, which took half a second in one run on a Mac.
+### What the tables look like
+
+The tables started as spreadsheets of different offices, and the API returns their cells as it found them. `TokyoCells` reads them, and the header of each schema file says what its tables needed:
+
+- **A count can be text.** The animal center writes `13,396`, and Fuchu City writes `…` where a number is missing. The schema returns `13396` and `null`.
+- **A fiscal year comes in three forms.** `2022`, `4` next to a column with `2022`, or `令和 3年度`, which is 2021. `平成元年度` is the first year of Heisei, 1989.
+- **A header of the yearbook is a path in two languages**, such as `入園人員 Number of visitors／有料 Paid／総数 Total`, and its spacing differs from table to table. The application finds a column by the end of its header.
+- **Coordinates can be swapped.** In one list of Machida City, 27 of the 84 animal hospitals have the latitude in the column of the longitude. They are the hospitals outside Machida. The application puts the two values back.
+- **A dataset can hold tables of another topic.** The dataset about lost pets has six tables, and five of them are about child care. The schema reads the one with the offices to call.
+- **Two tables can count the same thing.** Fuchu, Taito and Komae publish their own dog numbers, and the table of the Tokyo Metropolitan Government has all 62 municipalities. The field descriptions name `tokyoDogRegistrations` as the field to compare municipalities with.
+
+At its first start on this branch, GATool embeds 171 schema coordinates, which took 2 seconds in one run on a Mac.
 
 ## Without wifi
 
@@ -108,15 +122,15 @@ Start the backend with the `mock` profile:
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=mock
 ```
 
-A [WireMock](https://wiremock.org) server inside the application then answers in place of the Tokyo service, on port 9091, from the answer recorded in `src/main/resources/mock-upstreams` on 23 November 2026. The recording holds all 62 rows of the table, so it serves every question about them. [`SOURCES.md`](src/main/resources/mock-upstreams/SOURCES.md) in that folder credits the service and names its reuse terms. The tests start the application with this profile, so they run without the internet.
+A [WireMock](https://wiremock.org) server inside the application then answers in place of the Tokyo service, on port 9091, from the 17 answers recorded in `src/main/resources/mock-upstreams`: the dog registrations on 23 November 2026 and the other 16 tables on 27 November 2026. Each recording holds all rows of its table, so it serves every question about them. [`SOURCES.md`](src/main/resources/mock-upstreams/SOURCES.md) in that folder credits the publishers and names the reuse terms. The tests start the application with this profile, so they run without the internet.
 
 ## Questions to ask
 
-Ask them in the frontend's chat panel, or in an MCP client connected to `/mcp`. The results were read from the live service through `executeGraphql` on 23 November 2026. A live answer can differ today.
+Ask them in the frontend's chat panel, or in an MCP client connected to `/mcp`. The results were read from the live service through `executeGraphql`, on 23 November 2026 for the first four questions and on 27 November 2026 for the others. A live answer can differ today.
 
-The answers depend on the chat model. On 23 November 2026 each question was asked twice against the live service:
+The answers depend on the chat model. Each question was asked twice against the live service:
 
-- **`qwen3.6:27b`, the default,** answered the four questions correctly in all eight runs.
+- **`qwen3.6:27b`, the default,** answered the first four questions correctly in all eight runs on 23 November 2026. On 27 November 2026, with the 12 new fields in the schema, it answered the seven questions about the new tables and the first question correctly in all 16 runs, in 18 to 43 seconds. In one of them the answer started with a sentence of the model's deliberation ("None of the tools provided a specific ward name directly, but...") before the right figures.
 - **`qwen3:8b`** was stopped after five runs. Two were right, one gave 78.5% as the vaccination share of Setagaya-ku, and two were still without an answer after 10 minutes.
 
 The questions, each with the answer the service gave:
@@ -125,6 +139,13 @@ The questions, each with the answer the service gave:
 - **How many dogs are registered in all of Tokyo, and how has that changed since 2004?** 543,727 in fiscal 2022, up from 393,333 in fiscal 2004.
 - **In which of the 23 wards of Tokyo is the rabies vaccination rate the lowest?** Chiyoda-ku, at 44.5% in fiscal 2022.
 - **How many dogs were registered in Shibuya in 2010 and in 2022?** 8,169 and 11,370.
+- **How many animals did Tokyo's Animal Care and Consultation Center take in in fiscal 2021, and how many in 1980?** 421 and 62,815.
+- **How many animal hospitals work with Machida City, and how many of them are designated for its subsidies?** 85, of which 51 are designated.
+- **How many dog bites were reported in Fuchu City in 2023, and how many of those dogs were vaccinated against rabies?** 12, and 10 of the dogs were vaccinated.
+- **Which zoo in Tokyo had the most visitors in fiscal 2024?** Ueno Zoological Gardens, with 3,362,664 visitors.
+- **In which month of fiscal 2024 did Ueno Zoo have the most visitors?** May 2024, with 410,234 visitors.
+- **Whom do I call if my dog ran away in Hachioji?** The Hachioji City Public Health Center, 042-645-5113.
+- **What was the rabies vaccination rate of dogs in Komae City in 2023?** 74.2%.
 
 Before the description of `tokyoDogRegistrations` said that pages count from 0, `qwen3.6:27b` asked for `page: 1, size: 1` and named Ota-ku, the ward with the second most dogs.
 

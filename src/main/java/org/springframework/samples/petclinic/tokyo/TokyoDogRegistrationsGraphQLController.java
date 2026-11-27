@@ -31,7 +31,7 @@ import org.springframework.stereotype.Controller;
 @Controller
 class TokyoDogRegistrationsGraphQLController {
 
-	static final String TOKYO = "The open data API of the Tokyo Metropolitan Government";
+	static final String TOKYO = TokyoTables.TOKYO;
 
 	private final TokyoOpenDataApi tokyo;
 

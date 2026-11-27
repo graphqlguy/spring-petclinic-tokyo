@@ -1,0 +1,164 @@
+# The zoos of the Tokyo Metropolitan Government, from the Tokyo Statistical Yearbook of Reiwa 6
+# (2024), table 17-18. The Bureau of General Affairs publishes each table of the yearbook in the
+# Tokyo open data catalogue under CC BY. The tables come from the same API as the dog
+# registrations, and the header of tokyo-open-data.graphqls describes how that API is queried.
+# TokyoTable holds the id of each table, and TokyoZoosGraphQLController maps the rows to the
+# types below.
+#
+# What the tables look like, and what the schema does about it:
+#
+# - The yearbook prints its headers in Japanese and in English, and a header with several levels
+#   becomes one column name, such as 入園人員 Number of visitors／有料 Paid／総数 Total. The
+#   spacing inside these names differs from table to table, so the application finds a column
+#   by the end of its name.
+# - The classes of animals are columns: ほ乳類 Mammals／種類 Species holds the species of
+#   mammals, and ほ乳類 Mammals／点数 Number the animals. The schema returns one item for each
+#   class, under the English and the Japanese name of the yearbook. Ueno has a class Others and
+#   Tama a class Insects.
+# - Each table holds the three fiscal years 2022 to 2024. The table of Ueno's visitors also has
+#   a row for each month of fiscal 2024, which uenoZooMonthlyVisitors returns.
+# - The yearbook counts the animals of Ueno Zoological Gardens and Tama Zoological Park, and the
+#   visitors of these two, Inokashira Park Zoo and Tokyo Sea Life Park.
+
+extend type Query {
+
+	"""
+	The animals of the zoos of the Tokyo Metropolitan Government at the end of the fiscal years 2022 to 2024,
+	from the Tokyo Statistical Yearbook. Each row has zoo, name, japaneseName, fiscalYear, species, animals
+	and classes, a list with name, japaneseName, species and animals for each class: Mammals, Birds, Reptiles,
+	Amphibians, Fish, and Others at Ueno or Insects at Tama.
+	The yearbook counts the animals of two zoos: UENO, Ueno Zoological Gardens, and TAMA, Tama Zoological
+	Park. zoo keeps one of them, and without it the list holds both, three years each, oldest first.
+	INOKASHIRA and KASAI return an empty list here.
+	The end of fiscal year 2024 is 31 March 2025.
+	"""
+	tokyoZooAnimals(
+		"UENO or TAMA. Leave it out for both zoos."
+		zoo: TokyoZoo
+	): [TokyoZooAnimals!]
+
+	"""
+	The visitors of the zoos of the Tokyo Metropolitan Government in the fiscal years 2022 to 2024, from the
+	Tokyo Statistical Yearbook. Each row has zoo, name, japaneseName, fiscalYear, openDays, visitors,
+	paidVisitors, freeVisitors and dailyAverage, and the paid visitors by ticket: paidAdults,
+	paidJuniorHighStudents, paidGroupAdults and paidGroupJuniorHighStudents.
+	zoo is UENO for Ueno Zoological Gardens, TAMA for Tama Zoological Park, INOKASHIRA for Inokashira Park Zoo
+	or KASAI for Tokyo Sea Life Park, an aquarium. Without zoo the list holds all four, three years each,
+	oldest first.
+	A fiscal year runs from April to March, so 2024 is April 2024 to March 2025. For the months of one year at
+	Ueno use uenoZooMonthlyVisitors.
+	"""
+	tokyoZooVisitors(
+		"UENO, TAMA, INOKASHIRA or KASAI. Leave it out for all four."
+		zoo: TokyoZoo
+	): [TokyoZooVisitors!]
+
+	"""
+	The visitors of Ueno Zoological Gardens in each month of fiscal year 2024, from April 2024 to March 2025,
+	in that order, from the Tokyo Statistical Yearbook. Each row has fiscalYear, year, month, openDays,
+	visitors, paidVisitors, freeVisitors and dailyAverage, and the paid visitors by ticket: paidAdults,
+	paidJuniorHighStudents, paidGroupAdults and paidGroupJuniorHighStudents.
+	month is 1 for January to 12 for December, and year is the calendar year of the month: 2024 for April to
+	December and 2025 for January to March. The yearbook has the months of Ueno alone.
+	"""
+	uenoZooMonthlyVisitors: [UenoZooMonthlyVisitors!]
+
+}
+
+"The zoos of the Tokyo Metropolitan Government in the Tokyo Statistical Yearbook."
+enum TokyoZoo {
+	"Ueno Zoological Gardens (恩賜上野動物園), in Taito City."
+	UENO
+	"Tama Zoological Park (多摩動物公園), in Hino City."
+	TAMA
+	"Inokashira Park Zoo (井の頭自然文化園), in Musashino City. The yearbook has its visitors."
+	INOKASHIRA
+	"Tokyo Sea Life Park (葛西臨海水族園), an aquarium in Edogawa City. The yearbook has its visitors."
+	KASAI
+}
+
+"The animals of one zoo at the end of a fiscal year."
+type TokyoZooAnimals {
+	zoo: TokyoZoo!
+	"The name of the zoo in English."
+	name: String!
+	"The name of the zoo in Japanese."
+	japaneseName: String!
+	"The fiscal year at whose end the animals were counted: 2024 is 31 March 2025."
+	fiscalYear: Int!
+	"The number of species the zoo keeps."
+	species: Int
+	"The number of animals the zoo keeps."
+	animals: Int
+	"The species and animals of each class."
+	classes: [TokyoZooAnimalClass!]!
+}
+
+"One class of animals in a zoo."
+type TokyoZooAnimalClass {
+	"The class in English, as the yearbook prints it: Mammals, Birds, Reptiles, Amphibians, Fish, Insects or Others."
+	name: String!
+	"The class in Japanese, as the yearbook prints it, such as ほ乳類."
+	japaneseName: String!
+	"The number of species of the class."
+	species: Int
+	"The number of animals of the class."
+	animals: Int
+}
+
+"The visitors of one zoo in a fiscal year."
+type TokyoZooVisitors {
+	zoo: TokyoZoo!
+	"The name of the zoo in English."
+	name: String!
+	"The name of the zoo in Japanese."
+	japaneseName: String!
+	"The year in which the fiscal year starts: 2024 is April 2024 to March 2025."
+	fiscalYear: Int!
+	"The days the zoo was open."
+	openDays: Int
+	"All visitors, paid and free."
+	visitors: Int
+	"The visitors who paid."
+	paidVisitors: Int
+	"Adults with a general ticket."
+	paidAdults: Int
+	"Junior high school students with a general ticket."
+	paidJuniorHighStudents: Int
+	"Adults with a group ticket."
+	paidGroupAdults: Int
+	"Junior high school students with a group ticket."
+	paidGroupJuniorHighStudents: Int
+	"The visitors who entered free of charge."
+	freeVisitors: Int
+	"The visitors of an open day on average."
+	dailyAverage: Int
+}
+
+"The visitors of Ueno Zoological Gardens in one month."
+type UenoZooMonthlyVisitors {
+	"The year in which the fiscal year starts: 2024 is April 2024 to March 2025."
+	fiscalYear: Int!
+	"The calendar year of the month."
+	year: Int!
+	"The month, from 1 for January to 12 for December."
+	month: Int!
+	"The days the zoo was open."
+	openDays: Int
+	"All visitors, paid and free."
+	visitors: Int
+	"The visitors who paid."
+	paidVisitors: Int
+	"Adults with a general ticket."
+	paidAdults: Int
+	"Junior high school students with a general ticket."
+	paidJuniorHighStudents: Int
+	"Adults with a group ticket."
+	paidGroupAdults: Int
+	"Junior high school students with a group ticket."
+	paidGroupJuniorHighStudents: Int
+	"The visitors who entered free of charge."
+	freeVisitors: Int
+	"The visitors of an open day on average."
+	dailyAverage: Int
+}

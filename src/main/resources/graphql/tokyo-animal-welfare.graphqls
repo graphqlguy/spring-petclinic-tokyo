@@ -1,0 +1,112 @@
+# Three tables of the Tokyo open data catalogue about animal welfare, published by the Bureau of
+# Public Health of the Tokyo Metropolitan Government under CC BY. They come from the same
+# API as the dog registrations, and the header of tokyo-open-data.graphqls describes how that API
+# is queried. TokyoTable holds the id of each table, and TokyoAnimalCentreGraphQLController maps
+# the rows to the types below.
+#
+# What the tables look like, and what the schema does about it:
+#
+# - The table of the Animal Care and Consultation Center writes its counts as text with a comma
+#   for the thousands, such as 13,396, and its fiscal years in the Japanese calendar, such as
+#   昭和55年度 for 1980 and 令和 3年度 for 2021. The schema returns numbers and a year of the
+#   Gregorian calendar, and keeps the Japanese year next to it.
+# - The table of promoters ends with a row 合計, the sum. The schema returns it as totalOfTokyo
+#   and leaves it out of the list.
+# - The dataset of the lost pets has six tables in the catalogue, and five of them are about
+#   child care. The schema reads the one that holds the offices to call.
+
+extend type Query {
+
+	"""
+	The animals that the Tokyo Metropolitan Animal Care and Consultation Center took in, one row for each
+	fiscal year from 1980 to 2021, oldest first. Each row has fiscalYear, japaneseFiscalYear, adultDogs, puppies,
+	adultCats, kittens, otherAnimals and total.
+	fromFiscalYear and toFiscalYear keep the years in that range, both included, and each can be left out.
+	The numbers cover the areas the center serves. Hachioji City runs its own public health center since April
+	2007 and Machida City since April 2011, so their animals are outside the numbers from those years on.
+	"""
+	tokyoAnimalCentreIntake(
+		"The first fiscal year to return, such as 2010. Leave it out to start at 1980."
+		fromFiscalYear: Int
+		"The last fiscal year to return, such as 2021. Leave it out to end at the newest year."
+		toFiscalYear: Int
+	): [TokyoAnimalCentreIntake!]
+
+	"""
+	The number of animal welfare promoters (動物愛護推進員) in each municipality of Tokyo. The answer has
+	totalOfTokyo, the sum the table gives for all of Tokyo, and municipalities, a list with municipality,
+	japaneseName, kind and promoters.
+	municipality takes a name with the suffix of its kind, such as Nerima-ku or Machida-shi, or the Japanese
+	name, such as 練馬区. kind keeps one kind, such as WARD for the 23 wards. Without both the list holds all 62
+	municipalities.
+	The table was published in August 2018 and does not say for which day it counts.
+	"""
+	tokyoAnimalWelfarePromoters(
+		"One municipality, such as Nerima-ku or 練馬区. Leave it out for all of them."
+		municipality: String
+		"Keeps the municipalities of one kind."
+		kind: TokyoMunicipalityKind
+	): TokyoAnimalWelfarePromoters
+
+	"""
+	The offices to call in Tokyo when a dog or a cat has run away, one row for each area: the 23 special wards,
+	the Tama area, Hachioji City and Machida City. Each row has area, japaneseArea, office, japaneseOffice and
+	phone. The table is from the center's page for owners whose dog or cat ran away.
+	"""
+	tokyoLostPetContacts: [TokyoLostPetContact!]
+
+}
+
+"The animals the Tokyo Metropolitan Animal Care and Consultation Center took in during one fiscal year."
+type TokyoAnimalCentreIntake {
+	"The year in which the fiscal year starts: 2021 is April 2021 to March 2022."
+	fiscalYear: Int!
+	"The fiscal year as the table writes it, in the Japanese calendar, such as 令和 3年度."
+	japaneseFiscalYear: String
+	"Adult dogs."
+	adultDogs: Int
+	"Puppies."
+	puppies: Int
+	"Adult cats."
+	adultCats: Int
+	"Kittens."
+	kittens: Int
+	"Rabbits and other animals."
+	otherAnimals: Int
+	"All animals of the year."
+	total: Int
+}
+
+"The animal welfare promoters of Tokyo."
+type TokyoAnimalWelfarePromoters {
+	"The promoters in all of Tokyo, as the last row of the table gives the sum. It stays the same when the list is filtered."
+	totalOfTokyo: Int
+	"The municipalities that the query asked for, in the order of the table: the wards, the cities, then the towns and villages."
+	municipalities: [TokyoAnimalWelfarePromoterCount!]!
+}
+
+"The animal welfare promoters of one municipality."
+type TokyoAnimalWelfarePromoterCount {
+	"The name in Latin letters with the suffix of its kind, such as Suginami-ku."
+	municipality: String!
+	"The name as the table writes it, such as 杉並区."
+	japaneseName: String!
+	"Whether the municipality is a ward, a city, a town or a village."
+	kind: TokyoMunicipalityKind!
+	"The number of promoters. Several villages have 0."
+	promoters: Int
+}
+
+"The office to call about a dog or a cat that ran away in one area of Tokyo."
+type TokyoLostPetContact {
+	"The area in English, or null for an area that is new to the table."
+	area: String
+	"The area as the table writes it, such as 多摩地域."
+	japaneseArea: String!
+	"The office in English, or null for an office that is new to the table."
+	office: String
+	"The office as the table writes it, such as 動物愛護相談センター多摩支所."
+	japaneseOffice: String!
+	"The telephone number of the office, as dialled inside Japan."
+	phone: String
+}

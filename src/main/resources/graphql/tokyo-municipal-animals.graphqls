@@ -1,0 +1,255 @@
+# Tables that three municipalities of Tokyo publish about their own animals in the Tokyo open data
+# catalogue, each under CC BY: the animal hospitals of Machida City, the dogs and the dog bites
+# of Fuchu City, the dogs and the dead animals of Taito City, and the rabies vaccinations of Komae
+# City. They come from the same API as the dog registrations, and the header of
+# tokyo-open-data.graphqls describes how that API is queried. TokyoTable holds the id of each
+# table.
+#
+# What the tables look like, and what the schema does about it:
+#
+# - Machida City publishes two lists of animal hospitals, and 50 hospitals are on both. The schema
+#   returns each hospital once, with the lists it is on.
+# - In the first list of Machida, 27 of the 84 rows hold the latitude in the column 経度
+#   (longitude) and the longitude in the column 緯度 (latitude). They are the 27 hospitals
+#   outside Machida. The schema puts the two values of such a row back. The names and addresses
+#   are in Japanese, and the table does not have them in Latin letters.
+# - Fuchu City counted the vaccination tags of two rounds a year until fiscal 1984. The column
+#   of the second round holds 0 for fiscal 1985 to 1988 and … from fiscal 1989 on, which the
+#   schema returns as null.
+# - Taito City names each fiscal year twice: as a year of the Japanese era, such as 元 for the
+#   first year of Reiwa, and as a year of the Gregorian calendar. The schema reads the second.
+# - These tables count dogs by the city's own books. tokyoDogRegistrations has the registered
+#   dogs of all 62 municipalities for fiscal 2004 to 2022 from one table of the Tokyo
+#   Metropolitan Government, and it is the field to compare municipalities with.
+
+extend type Query {
+
+	"""
+	The animal hospitals that work with Machida City, a city in the west of Tokyo, one page at a time. Each
+	hospital has name, postcode, address, phone, latitude, longitude and services. The list is as of 1 July
+	2021, and the names and addresses are in Japanese.
+	services says what a hospital does for the city. VACCINATION_TAG_AND_DOG_LICENCE: the hospital hands out
+	the rabies vaccination tag, and the dog licence when a dog is registered with its vaccination. 84 hospitals
+	do: 57 in Machida and 27 in neighbouring cities such as Sagamihara, Hachioji, Kawasaki and Yokohama.
+	MICROCHIP_AND_NEUTERING_SUBSIDY: the city designates the hospital for its subsidies for microchips of
+	dogs and cats and for neutering cats without an owner. 51 hospitals are designated, all in Machida.
+	service keeps the hospitals with one of these two services. search keeps the hospitals whose name or
+	address holds the text, written as the list writes it, such as 玉川学園 for a neighbourhood.
+	page counts from 0, so the first page is page 0, which is also the page when it is left out. size is the
+	number of hospitals on a page: 10 when it is left out, and 50 at most. totalHospitals is the number of
+	hospitals across all pages, 85 without a filter.
+	"""
+	machidaAnimalHospitals(
+		"Keeps the hospitals with this service. Leave it out for all hospitals."
+		service: MachidaAnimalHospitalService
+		"A part of a name or of an address in Japanese, such as 玉川学園."
+		search: String
+		"The page to return. Pages count from 0, and a value below 0 returns the first page."
+		page: Int! = 0
+		"The number of hospitals on a page, from 1 to 50. A value outside that range is moved to the nearest limit."
+		size: Int! = 10
+	): MachidaAnimalHospitalPage
+
+	"""
+	The dogs registered in Fuchu City, a city in the west of Tokyo, one row for each fiscal year from 1973 to
+	2024, oldest first. Each row has fiscalYear, registeredDogs, vaccinationTagsFirstRound,
+	vaccinationTagsSecondRound and deathNotices, the dogs whose death was reported to the city.
+	The city issued rabies vaccination tags in two rounds a year until fiscal 1984, and the tags of a year are
+	the sum of both rounds. vaccinationTagsSecondRound is 0 for fiscal 1985 to 1988 and null from fiscal 1989
+	on, so vaccinationTagsFirstRound holds the tags of the whole year from fiscal 1985 on.
+	fromFiscalYear and toFiscalYear keep the years in that range, both included, and each can be left out.
+	To compare Fuchu with other municipalities use tokyoDogRegistrations.
+	"""
+	fuchuDogRegistrations(
+		"The first fiscal year to return, such as 2015. Leave it out to start at 1973."
+		fromFiscalYear: Int
+		"The last fiscal year to return, such as 2024. Leave it out to end at the newest year."
+		toFiscalYear: Int
+	): [FuchuDogRegistration!]
+
+	"""
+	The dog bites reported in Fuchu City, one row for each fiscal year from 1973 to 2023, oldest first. Each row
+	has fiscalYear, total, and the bites by the dog that bit: byRegisteredVaccinatedDogs,
+	byRegisteredUnvaccinatedDogs, byUnregisteredVaccinatedDogs, byUnregisteredUnvaccinatedDogs and
+	byUnknownDogs, where vaccinated means vaccinated against rabies. tethered and notTethered count the bites
+	by whether the dog was tied up. In the table these two add up to total in every year except 1990 and 2023.
+	fromFiscalYear and toFiscalYear keep the years in that range, both included, and each can be left out.
+	"""
+	fuchuDogBites(
+		"The first fiscal year to return, such as 2015. Leave it out to start at 1973."
+		fromFiscalYear: Int
+		"The last fiscal year to return, such as 2023. Leave it out to end at the newest year."
+		toFiscalYear: Int
+	): [FuchuDogBites!]
+
+	"""
+	The dogs registered in Taito City, one of the 23 special wards of Tokyo, one row for each fiscal year from
+	2009 to 2022, oldest first. Each row has fiscalYear, registeredDogs at the end of the fiscal year,
+	vaccinationTags, the rabies vaccination tags issued in the year, and reissuedVaccinationTags, the tags among
+	them that replaced a lost one.
+	fromFiscalYear and toFiscalYear keep the years in that range, both included, and each can be left out.
+	To compare Taito with other municipalities use tokyoDogRegistrations.
+	"""
+	taitoDogRegistrations(
+		"The first fiscal year to return, such as 2015. Leave it out to start at 2009."
+		fromFiscalYear: Int
+		"The last fiscal year to return, such as 2022. Leave it out to end at the newest year."
+		toFiscalYear: Int
+	): [TaitoDogRegistration!]
+
+	"""
+	The dead animals that the cleaning service of Taito City collected, one row for each fiscal year from 2009
+	to 2022, oldest first. Each row has fiscalYear, three groups of counts, total and note. pets are the animals
+	an owner paid the city to collect. foundOnStreets are the animals collected free of charge from roads and
+	other places. all is the sum of the two. Each group has cats, dogs and others.
+	fromFiscalYear and toFiscalYear keep the years in that range, both included, and each can be left out.
+	"""
+	taitoAnimalCarcasses(
+		"The first fiscal year to return, such as 2015. Leave it out to start at 2009."
+		fromFiscalYear: Int
+		"The last fiscal year to return, such as 2022. Leave it out to end at the newest year."
+		toFiscalYear: Int
+	): [TaitoAnimalCarcasses!]
+
+	"""
+	The rabies vaccinations of dogs in Komae City, a city in the west of Tokyo, one row for each fiscal year from
+	2017 to 2023, oldest first. Each row has fiscalYear, eligibleDogs, vaccinatedDogs, vaccinationRate as a
+	percentage, and where the dogs were vaccinated: atGroupSessions, the vaccination days the city holds, and
+	atAnimalHospitals.
+	fromFiscalYear and toFiscalYear keep the years in that range, both included, and each can be left out.
+	To compare Komae with other municipalities use tokyoDogRegistrations.
+	"""
+	komaeRabiesVaccinations(
+		"The first fiscal year to return, such as 2020. Leave it out to start at 2017."
+		fromFiscalYear: Int
+		"The last fiscal year to return, such as 2023. Leave it out to end at the newest year."
+		toFiscalYear: Int
+	): [KomaeRabiesVaccination!]
+
+}
+
+"An animal hospital that works with Machida City, as of 1 July 2021."
+type MachidaAnimalHospital {
+	"The name as the list writes it, in Japanese, such as 山口動物病院."
+	name: String!
+	"The postcode, such as 194-0003."
+	postcode: String
+	"The address as the list writes it, in Japanese, starting with the city."
+	address: String
+	"The telephone number, as dialled inside Japan."
+	phone: String
+	"The latitude in degrees."
+	latitude: Float
+	"The longitude in degrees."
+	longitude: Float
+	"What the hospital does for Machida City. A hospital on both lists has both services."
+	services: [MachidaAnimalHospitalService!]!
+}
+
+"What an animal hospital does for Machida City."
+enum MachidaAnimalHospitalService {
+	"The hospital hands out the rabies vaccination tag, and the dog licence when a dog is registered with its vaccination."
+	VACCINATION_TAG_AND_DOG_LICENCE
+	"The city designates the hospital for its subsidies for microchips of dogs and cats and for neutering cats without an owner."
+	MICROCHIP_AND_NEUTERING_SUBSIDY
+}
+
+"One page of animal hospitals. Pages count from 0."
+type MachidaAnimalHospitalPage {
+	"The hospitals on this page."
+	hospitals: [MachidaAnimalHospital!]!
+	"The number of this page."
+	page: Int!
+	"The number of pages."
+	totalPages: Int!
+	"The number of hospitals across all pages."
+	totalHospitals: Int!
+}
+
+"The registered dogs of Fuchu City in one fiscal year."
+type FuchuDogRegistration {
+	"The year in which the fiscal year starts: 2024 is April 2024 to March 2025."
+	fiscalYear: Int!
+	"The dogs registered with the city."
+	registeredDogs: Int
+	"The rabies vaccination tags of the first round, and of the whole year from fiscal 1985 on."
+	vaccinationTagsFirstRound: Int
+	"The rabies vaccination tags of the second round, until fiscal 1984. 0 for fiscal 1985 to 1988, and null from fiscal 1989 on."
+	vaccinationTagsSecondRound: Int
+	"The dogs whose death was reported to the city."
+	deathNotices: Int
+}
+
+"The dog bites reported in Fuchu City in one fiscal year."
+type FuchuDogBites {
+	"The year in which the fiscal year starts: 2023 is April 2023 to March 2024."
+	fiscalYear: Int!
+	"All reported bites."
+	total: Int
+	"Bites by a registered dog that was vaccinated against rabies."
+	byRegisteredVaccinatedDogs: Int
+	"Bites by a registered dog that was not vaccinated."
+	byRegisteredUnvaccinatedDogs: Int
+	"Bites by an unregistered dog that was vaccinated."
+	byUnregisteredVaccinatedDogs: Int
+	"Bites by an unregistered dog that was not vaccinated."
+	byUnregisteredUnvaccinatedDogs: Int
+	"Bites by a dog that was not identified."
+	byUnknownDogs: Int
+	"Bites by a dog that was tied up."
+	tethered: Int
+	"Bites by a dog that was not tied up."
+	notTethered: Int
+}
+
+"The registered dogs of Taito City in one fiscal year."
+type TaitoDogRegistration {
+	"The year in which the fiscal year starts: 2022 is April 2022 to March 2023."
+	fiscalYear: Int!
+	"The dogs registered with the city at the end of the fiscal year."
+	registeredDogs: Int
+	"The rabies vaccination tags issued in the fiscal year."
+	vaccinationTags: Int
+	"The tags among vaccinationTags that replaced a lost one."
+	reissuedVaccinationTags: Int
+}
+
+"The dead animals Taito City collected in one fiscal year."
+type TaitoAnimalCarcasses {
+	"The year in which the fiscal year starts: 2022 is April 2022 to March 2023."
+	fiscalYear: Int!
+	"The pets an owner paid the city to collect."
+	pets: TaitoAnimalCounts!
+	"The animals collected free of charge from roads and other places."
+	foundOnStreets: TaitoAnimalCounts!
+	"The sum of pets and foundOnStreets."
+	all: TaitoAnimalCounts!
+	"All animals of the year."
+	total: Int
+	"The note of the table, in Japanese. It says that the counts are cases and include animals on metropolitan roads."
+	note: String
+}
+
+"Counts of dead animals by kind."
+type TaitoAnimalCounts {
+	cats: Int
+	dogs: Int
+	"Animals other than cats and dogs."
+	others: Int
+}
+
+"The rabies vaccinations of dogs in Komae City in one fiscal year."
+type KomaeRabiesVaccination {
+	"The year in which the fiscal year starts: 2023 is April 2023 to March 2024."
+	fiscalYear: Int!
+	"The dogs that were due for a vaccination."
+	eligibleDogs: Int
+	"The dogs that were vaccinated."
+	vaccinatedDogs: Int
+	"The vaccinated dogs as a percentage of the eligible dogs, with one decimal, for example 74.2."
+	vaccinationRate: Float
+	"The dogs vaccinated at the group vaccination days of the city."
+	atGroupSessions: Int
+	"The dogs vaccinated at an animal hospital."
+	atAnimalHospitals: Int
+}

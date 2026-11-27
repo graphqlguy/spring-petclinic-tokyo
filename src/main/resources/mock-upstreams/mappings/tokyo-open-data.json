@@ -29,6 +29,454 @@
    }
   },
   {
+   "name": "Tokyo open data: animals the Animal Care and Consultation Center took in, 42 fiscal years",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000055d0000000427-d6f06bfad25c3a28dfe0dd34e592f46e-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/animal-centre-intake.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000055d0000000427-d6f06bfad25c3a28dfe0dd34e592f46e-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo open data: animal welfare promoters by municipality, 62 municipalities and the sum",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000055d0000000428-983e0ec02bf4c70dc046875976df20f1-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/animal-welfare-promoters.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000055d0000000428-983e0ec02bf4c70dc046875976df20f1-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo open data: offices to call about a lost dog or cat, 4 rows",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000055d0000000590-732ce854d8b39d781e77b164611ac981-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/lost-pet-contacts.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000055d0000000590-732ce854d8b39d781e77b164611ac981-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo open data: Machida City, animal hospitals that hand out vaccination tags and dog licences, 84 rows",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t132098d0000000113-5da454ef79609cc0e9a0c87853ad1d35-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/machida-hospitals-registration.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t132098d0000000113-5da454ef79609cc0e9a0c87853ad1d35-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo open data: Machida City, animal hospitals designated for subsidies, 51 rows",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t132098d0000000113-b7b64d6fbb74f148bb2ddae70c3dfb24-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/machida-hospitals-subsidy.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t132098d0000000113-b7b64d6fbb74f148bb2ddae70c3dfb24-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo open data: Fuchu City, registered dogs, fiscal 1973 to 2024",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t132063d0000000006-49510e55c08921268e8f9e29d0f2de56-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/fuchu-dog-registrations.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t132063d0000000006-49510e55c08921268e8f9e29d0f2de56-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo open data: Fuchu City, dog bites, fiscal 1973 to 2023",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t132063d0000000006-e2be9956c2fa2721ab9b3f1cc72d2611-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/fuchu-dog-bites.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t132063d0000000006-e2be9956c2fa2721ab9b3f1cc72d2611-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo open data: Taito City, registered dogs, fiscal 2009 to 2022",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t131067d0000000317-dceac4247d7ed9f22d4a4c5640b93994-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/taito-dog-registrations.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t131067d0000000317-dceac4247d7ed9f22d4a4c5640b93994-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo open data: Taito City, dead animals collected, fiscal 2009 to 2022",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t131067d0000000336-e024c34374bd070e10fab5c0c949607a-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/taito-animal-carcasses.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t131067d0000000336-e024c34374bd070e10fab5c0c949607a-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo open data: Komae City, rabies vaccinations, fiscal 2017 to 2023",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t132195d0000000379-24488d726cf73ff1b7d564477db86aa4-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/komae-rabies-vaccinations.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t132195d0000000379-24488d726cf73ff1b7d564477db86aa4-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo open data: Ueno Zoological Gardens, animals by class, fiscal 2022 to 2024",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001163-58fdf6ed96f064a4703c894c198dda13-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/ueno-zoo-animals.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001163-58fdf6ed96f064a4703c894c198dda13-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo open data: Ueno Zoological Gardens, visitors by fiscal year and by month of fiscal 2024",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001163-26d024e8b150618ae9221902c7f4e860-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/ueno-zoo-visitors.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001163-26d024e8b150618ae9221902c7f4e860-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo open data: Tama Zoological Park, animals by class, fiscal 2022 to 2024",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001163-bfc00c589a3dd7fdea39ae9ea04326d8-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/tama-zoo-animals.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001163-bfc00c589a3dd7fdea39ae9ea04326d8-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo open data: Tama Zoological Park, visitors, fiscal 2022 to 2024",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001163-4779b2babea31aaf6e570db30548ebfc-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/tama-zoo-visitors.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001163-4779b2babea31aaf6e570db30548ebfc-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo open data: Inokashira Park Zoo, visitors, fiscal 2022 to 2024",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001163-defab39603f38bbab3f0963f35adbb80-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/inokashira-visitors.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001163-defab39603f38bbab3f0963f35adbb80-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
+   "name": "Tokyo open data: Tokyo Sea Life Park, visitors, fiscal 2022 to 2024",
+   "priority": 2,
+   "request": {
+    "method": "POST",
+    "urlPath": "/tokyo-open-data/api/t000003d2000001163-408e843f37e237638edfb3329e2a9072-0/json",
+    "headers": {
+     "Content-Type": {
+      "contains": "application/json"
+     }
+    },
+    "bodyPatterns": [
+     {
+      "equalToJson": "{}"
+     }
+    ]
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "bodyFileName": "tokyo-open-data/kasai-visitors.json"
+   },
+   "metadata": {
+    "description": "Recorded from POST https://service.api.metro.tokyo.lg.jp/api/t000003d2000001163-408e843f37e237638edfb3329e2a9072-0/json?limit=1000 with the body {}, on 27 November 2026: all rows of the table"
+   }
+  },
+  {
    "name": "Tokyo open data: a read with GET",
    "priority": 2,
    "request": {
