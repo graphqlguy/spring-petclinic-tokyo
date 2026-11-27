@@ -12,7 +12,7 @@ The demo is built up on the branches below, and each branch adds to the one befo
 | [`checkpoint-02-curated-operations`](../../tree/checkpoint-02-curated-operations) | GATool, which serves the frontend's operation files as MCP tools at `/mcp` |
 | [`checkpoint-03-in-app-assistant`](../../tree/checkpoint-03-in-app-assistant) | An assistant in the frontend's chat panel: Spring AI's `ChatClient` on a model in Ollama, with the same operation files as tools inside the application |
 | [`checkpoint-04-dynamic-tools`](../../tree/checkpoint-04-dynamic-tools) | GATool's three dynamic tools (`searchSchema`, `introspectType` and `executeGraphql`) in place of the operation files, over MCP and for the assistant, with an embedding model in Ollama to search the schema |
-| [`checkpoint-05-large-schema`](../../tree/checkpoint-05-large-schema) | Public data from Japan in the schema: tables about the animals of Tokyo from the open data catalogue of the Tokyo Metropolitan Government (dog registrations, animal welfare, animal hospitals and zoos), read over REST, and a mock mode that answers from recorded responses |
+| [`checkpoint-05-large-schema`](../../tree/checkpoint-05-large-schema) | A large schema: 68 more query fields over tables of the open data catalogue of the Tokyo Metropolitan Government, read over REST. 15 are written by hand, about the dogs, animal welfare, animal hospitals and zoos of Tokyo, and 53 are generated from the tables of the Tokyo Statistical Yearbook that have a row for each ward. A mock mode answers from recorded responses |
 
 ## What you need
 
