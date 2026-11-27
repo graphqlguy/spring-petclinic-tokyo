@@ -54,8 +54,7 @@ class ChatController {
 				household spending, finance, schools, libraries, museums and sports facilities, welfare,
 				health, courts and police, traffic accidents, public finance and elections.
 				For a question on any of these topics, search the schema before you decide the API cannot answer it.
-				When an answer comes from the open data catalogue, name it and the city or bureau that published
-				the table.
+				When an answer comes from the open data catalogue, name the catalogue and the table.
 				Write a GraphQL document on one line that starts with the word query. A document that calls
 				the same field twice needs an alias for each call, as in a: field(...) b: field(...).
 				When a call fails, read the error and change the document before you try again.
