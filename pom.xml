@@ -109,11 +109,6 @@
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-restclient</artifactId>
     </dependency>
-    <!-- SOAP client for Europe PMC -->
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-webservices</artifactId>
-    </dependency>
     <!-- Serves recorded answers of the public services when the "mock" profile is active -->
     <dependency>
       <groupId>org.wiremock</groupId>

@@ -12,7 +12,7 @@ The demo is built up on the branches below, and each branch adds to the one befo
 | [`checkpoint-02-curated-operations`](../../tree/checkpoint-02-curated-operations) | GATool, which serves the frontend's operation files as MCP tools at `/mcp` |
 | [`checkpoint-03-in-app-assistant`](../../tree/checkpoint-03-in-app-assistant) | An assistant in the frontend's chat panel: Spring AI's `ChatClient` on a model in Ollama, with the same operation files as tools inside the application |
 | [`checkpoint-04-dynamic-tools`](../../tree/checkpoint-04-dynamic-tools) | GATool's three dynamic tools (`searchSchema`, `introspectType` and `executeGraphql`) in place of the operation files, over MCP and for the assistant, with an embedding model in Ollama to search the schema |
-| [`checkpoint-05-large-schema`](../../tree/checkpoint-05-large-schema) | A large schema: public data on animals from Tokyo and from worldwide services, read over REST and SOAP, and a mock mode that answers from recorded responses |
+| [`checkpoint-05-large-schema`](../../tree/checkpoint-05-large-schema) | A large schema: public data on animals from Tokyo and from worldwide services, read over REST, and a mock mode that answers from recorded responses |
 
 ## What you need
 
@@ -75,16 +75,15 @@ Connect it to `http://localhost:8080/mcp` with the Streamable HTTP transport. Th
 
 ## The public services
 
-On this branch the schema grows from the clinic's 5 query fields to 247. The other 242 read six public services, and each service has a schema file of its own in `src/main/resources/graphql`:
+On this branch the schema grows from the clinic's 5 query fields to 244. The other 239 read five public services over REST, and each service has a schema file of its own in `src/main/resources/graphql`:
 
-| File | What it reads | Who runs it | Read over | Root fields |
-| --- | --- | --- | --- | --- |
-| `tokyo-open-data.graphqls` | The registered dogs and the rabies vaccinations of Tokyo's 62 municipalities, for the fiscal years 2004 to 2022 | The Tokyo Metropolitan Government | REST | 3 |
-| `photon.graphqls` | Veterinary clinics, dog parks, pet shops and other places of OpenStreetMap, around a point or a named place | komoot, with the data of OpenStreetMap | REST | 2 |
-| `gbif.graphqls` | The names and classification of species, their occurrences, and the datasets and collections behind them | GBIF, the Global Biodiversity Information Facility | REST | 226 |
-| `inaturalist.graphqls` | The animals seen in a place | iNaturalist | REST | 6 |
-| `europepmc.graphqls` | Veterinary research papers | Europe PMC | SOAP | 3 |
-| `openfda.graphqls` | Adverse reactions to veterinary medicines | openFDA | REST | 2 |
+| File | What it reads | Who runs it | Root fields |
+| --- | --- | --- | --- |
+| `tokyo-open-data.graphqls` | The registered dogs and the rabies vaccinations of Tokyo's 62 municipalities, for the fiscal years 2004 to 2022 | The Tokyo Metropolitan Government | 3 |
+| `photon.graphqls` | Veterinary clinics, dog parks, pet shops and other places of OpenStreetMap, around a point or a named place | komoot, with the data of OpenStreetMap | 2 |
+| `gbif.graphqls` | The names and classification of species, their occurrences, and the datasets and collections behind them | GBIF, the Global Biodiversity Information Facility | 226 |
+| `inaturalist.graphqls` | The animals seen in a place | iNaturalist | 6 |
+| `openfda.graphqls` | Adverse reactions to veterinary medicines | openFDA | 2 |
 
 GBIF's 226 fields are generated from its OpenAPI documents, and one fetcher serves them all from the operation table in `src/main/resources/gbif/operations.json`. The other services are written by hand, each in a package of its own. Pages count from 0 in the fields that take `page` and `size`, as they do for the clinic's owners.
 
@@ -125,7 +124,7 @@ The table has 62 rows, so every field reads all of them with one request, and th
 
 Each place whose `nearby` a query selects is one more request to Photon, which asks for fair use, so one query can select `nearby` on 5 places. OpenStreetMap is drawn by volunteers and holds a part of the clinics of Tokyo: on 24 November 2026 it had 16 veterinary clinics within 3 km of Shibuya Station, and the list for 2 km around Tokyo Station was empty.
 
-At its first start on this branch, GATool embeds 2,181 schema coordinates, which took 25 seconds in one run on a Mac. One `searchSchema` call returns up to 5,000 tokens of results.
+At its first start on this branch, GATool embeds 2,110 schema coordinates, which took 24 seconds in one run on a Mac. One `searchSchema` call returns up to 5,000 tokens of results.
 
 ## Without wifi
 
@@ -135,15 +134,15 @@ Start the backend with the `mock` profile:
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=mock
 ```
 
-A [WireMock](https://wiremock.org) server inside the application then answers in place of the six services, on port 9091, from the 250 answers recorded in `src/main/resources/mock-upstreams`. [`SOURCES.md`](src/main/resources/mock-upstreams/SOURCES.md) in that folder credits the six services and names their reuse terms. The profile also sets the application's clock to 15 November 2026 at 17:00 UTC, when the answers of GBIF, openFDA and Europe PMC were recorded. The clock is in Tokyo's time zone, where that moment is 02:00 on 16 November, so the assistant takes 16 November as today. The answers about Tokyo were recorded on 23 November 2026: its dog registrations, and its place and its mammals in iNaturalist. The answers of Photon were recorded on 24 November 2026 around Shibuya Station. With the profile, a search by text finds Shibuya Station whatever the text is, and the places around a point are the veterinary clinics, the dog parks and the pet shops around that station. The tests start the application with this profile, so they run without the internet.
+A [WireMock](https://wiremock.org) server inside the application then answers in place of the five services, on port 9091, from the 245 answers recorded in `src/main/resources/mock-upstreams`. [`SOURCES.md`](src/main/resources/mock-upstreams/SOURCES.md) in that folder credits the five services and names their reuse terms. The profile also sets the application's clock to 15 November 2026 at 17:00 UTC, when the answers of GBIF and openFDA were recorded. The clock is in Tokyo's time zone, where that moment is 02:00 on 16 November, so the assistant takes 16 November as today. The answers about Tokyo were recorded on 23 November 2026: its dog registrations, and its place and its mammals in iNaturalist. The answers of Photon were recorded on 24 November 2026 around Shibuya Station. With the profile, a search by text finds Shibuya Station whatever the text is, and the places around a point are the veterinary clinics, the dog parks and the pet shops around that station. The tests start the application with this profile, so they run without the internet.
 
 ## Questions to ask
 
-Ask them in the frontend's chat panel, or in an MCP client connected to `/mcp`. The results about Tokyo were read from the live services through `executeGraphql` on 23 November 2026, the places of Photon on 24 November 2026, and the one about research papers on 15 November 2026. A live answer can differ today.
+Ask them in the frontend's chat panel, or in an MCP client connected to `/mcp`. The results about Tokyo were read from the live services through `executeGraphql` on 23 November 2026, and the places of Photon on 24 November 2026. A live answer can differ today.
 
 The answers depend on the chat model. On 23 November 2026 each question was asked twice against the live services:
 
-- **`qwen3.6:27b`, the default,** answered the five questions about Tokyo correctly in all ten runs. For the research papers it named the paper below in one run, with a count of 1,802. In the other run several of its queries failed, and it reported 100 papers and another newest paper.
+- **`qwen3.6:27b`, the default,** answered the five questions about Tokyo correctly in all ten runs.
 - **`qwen3.6:27b` and Photon,** on 24 November 2026: the three questions about places were asked 16 times in all, and every answer named the places below. The log shows one search by text and one request around the found place for each answer. In 10 of the 16 the second request asked for one place more than a round number, which is how the `nearby` field of a place asks, so there the model made both requests with one `executeGraphql` call. In the other 6 the limit was 50, which fits `nearby` and `photonNearby` alike. The model chooses the radius for "near", and with 2 km it listed seven pet shops where 1 km gives three. For a clinic that OpenStreetMap holds under a Japanese name, three of four answers added a reading of their own in Latin letters, such as "Taikoyama" for 代官山, which reads Daikanyama. The assistant's prompt then got a sentence that asks for names as the tool returned them, and six more answers kept the clinic's name as it is.
 - **`qwen3:8b`** was stopped after five runs. Two were right, one gave 78.5% as the vaccination share of Setagaya-ku, and two were still without an answer after 10 minutes.
 
@@ -157,7 +156,6 @@ The questions, each with the answer the service gave:
 - **Where is the nearest dog park to Yoyogi Park, and how far is it?** Yoyogi Park Dogrun, 193 m from the point OpenStreetMap gives the park.
 - **Which pet shops are near Shibuya Station?** Within 1 km: ベビードール at 260 m, アオヤマケンネル at 736 m and Fukuro Cafe Hoot Hoot at 747 m.
 - **Which mammals were seen most often in Tokyo in 2026?** The Japanese raccoon dog with 399 observations, then the common raccoon with 182 and the red fox with 170 (iNaturalist, which counts 51 species of mammal there for 2026). The model named them by their scientific names: *Nyctereutes viverrinus*, *Procyon lotor* and *Vulpes vulpes*.
-- **How many research papers are there about parvovirus vaccines for dogs, and which is the newest?** 2,734 papers for the search "canine parvovirus vaccine". The newest is "Canine parvovirus in Africa: Explaining persistent disease despite vaccination." in Vet Anim Sci, 5 September 2026. The count depends on the words the model searches for.
 
 Before the description of `tokyoDogRegistrations` said that pages count from 0, `qwen3.6:27b` asked for `page: 1, size: 1` and named Ota-ku, the ward with the second most dogs.
 

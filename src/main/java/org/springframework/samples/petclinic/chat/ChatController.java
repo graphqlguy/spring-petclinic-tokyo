@@ -43,8 +43,8 @@ class ChatController {
 				dogs and the rabies vaccinations of each ward, city, town and village of Tokyo (the open data of
 				the Tokyo Metropolitan Government), veterinary clinics, dog parks, pet shops and other places
 				around a point or a named place (Photon, a search over OpenStreetMap), adverse reactions to
-				veterinary medicines (openFDA), veterinary research papers (Europe PMC), and the names,
-				classification and sightings of species (GBIF and iNaturalist).
+				veterinary medicines (openFDA), and the names, classification and sightings of species
+				(GBIF and iNaturalist).
 				For a question on any of these topics, search the schema before you decide the API cannot answer it.
 				When an answer comes from a public service, name the service.
 				Write a GraphQL document on one line that starts with the word query. A document that calls

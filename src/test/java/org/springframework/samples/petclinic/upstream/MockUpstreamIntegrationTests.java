@@ -7,7 +7,6 @@ import static com.github.tomakehurst.wiremock.client.WireMock.containing;
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.equalToJson;
 import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;
-import static com.github.tomakehurst.wiremock.client.WireMock.matchingXPath;
 import static com.github.tomakehurst.wiremock.client.WireMock.postRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathMatching;
@@ -688,127 +687,6 @@ class MockUpstreamIntegrationTests extends MockUpstreamTests {
 			.path("inaturalistTaxonDetails.results[0].children[*].name")
 			.entityList(String.class)
 			.hasSize(2);
-	}
-
-	@Test
-	void veterinaryPapersFromEuropePmcOverSoap() {
-		this.mockUpstreams.resetRequests();
-
-		this.graphQl
-			.document(
-					"""
-							{
-							  europePmcSearchPublications(queryString: "canine parvovirus vaccine", resultType: "lite", pageSize: 3) {
-							    version hitCount nextCursorMark
-							    request { queryString resultType cursorMark pageSize }
-							    resultList {
-							      result {
-							        id source pmid pmcid doi title authorString journalTitle pubYear isOpenAccess citedByCount
-							        firstPublicationDate fullTextIdList { fullTextId }
-							      }
-							    }
-							  }
-							}""")
-			.execute()
-			.path("europePmcSearchPublications.hitCount")
-			.entity(Integer.class)
-			.isEqualTo(2734)
-			.path("europePmcSearchPublications.request.resultType")
-			.entity(String.class)
-			.isEqualTo("LITE")
-			.path("europePmcSearchPublications.resultList.result[*].id")
-			.entityList(String.class)
-			.hasSize(3)
-			.path("europePmcSearchPublications.resultList.result[1].title")
-			.entity(String.class)
-			.satisfies((title) -> assertThat(title).startsWith("Development of a Novel Canine Parvovirus Vaccine"))
-			.path("europePmcSearchPublications.resultList.result[0].journalTitle")
-			.entity(String.class)
-			.isEqualTo("Vaccines (Basel)")
-			.path("europePmcSearchPublications.resultList.result[0].citedByCount")
-			.entity(Integer.class)
-			.isEqualTo(2)
-			.path("europePmcSearchPublications.resultList.result[0].fullTextIdList.fullTextId")
-			.entityList(String.class)
-			.containsExactly("PMC12390283");
-
-		// the arguments go out as the elements of the SOAP request, under their own names
-		this.mockUpstreams.verify(postRequestedFor(urlPathEqualTo("/europepmc/europepmc/webservices/soap"))
-			.withRequestBody(matchingXPath("//*[local-name()='searchPublications']"
-					+ "[queryString='canine parvovirus vaccine'][resultType='lite'][cursorMark='*'][pageSize='3']"
-					+ "[not(sort)][not(synonym)]")));
-	}
-
-	@Test
-	void papersThatCiteAPaperFromEuropePmcOverSoap() {
-		this.graphQl.document("""
-				{
-				  europePmcGetCitations(id: "37766175", source: "MED", offSet: 0, pageSize: 3) {
-				    hitCount
-				    request { id source offSet pageSize }
-				    citationList { citation { id source citationType title authorString journalAbbreviation pubYear } }
-				  }
-				}""")
-			.execute()
-			.path("europePmcGetCitations.hitCount")
-			.entity(Integer.class)
-			.isEqualTo(14)
-			.path("europePmcGetCitations.citationList.citation[*].id")
-			.entityList(String.class)
-			.hasSize(3)
-			.path("europePmcGetCitations.citationList.citation[0].journalAbbreviation")
-			.entity(String.class)
-			.isEqualTo("Vet Anim Sci");
-	}
-
-	@Test
-	void europePmcPaperWithoutCitationsHasAnEmptyList() {
-		this.graphQl.document("""
-				{ europePmcGetCitations(id: "0", source: "MED") { hitCount citationList { citation { id } } } }""")
-			.execute()
-			.path("europePmcGetCitations.hitCount")
-			.entity(Integer.class)
-			.isEqualTo(0)
-			.path("europePmcGetCitations.citationList.citation")
-			.valueIsNull();
-	}
-
-	@Test
-	void referencesOfAPaperFromEuropePmcOverSoap() {
-		this.mockUpstreams.resetRequests();
-
-		this.graphQl.document("""
-				{
-				  europePmcGetReferences(id: "37766175", source: "MED", pageSize: 3) {
-				    hitCount
-				    referenceList { reference { id title journalAbbreviation pubYear ISSN citedOrder match } }
-				  }
-				}""")
-			.execute()
-			.path("europePmcGetReferences.hitCount")
-			.entity(Integer.class)
-			.isEqualTo(26)
-			.path("europePmcGetReferences.referenceList.reference[0].citedOrder")
-			.entity(Integer.class)
-			.isEqualTo(1)
-			.path("europePmcGetReferences.referenceList.reference[0].journalAbbreviation")
-			.entity(String.class)
-			.isEqualTo("Vet Microbiol");
-
-		this.mockUpstreams.verify(
-				postRequestedFor(urlPathEqualTo("/europepmc/europepmc/webservices/soap")).withRequestBody(matchingXPath(
-						"//*[local-name()='getReferences'][id='37766175'][source='MED'][pageSize='3'][not(offSet)]")));
-	}
-
-	@Test
-	void europePmcSoapFaultReachesTheClient() {
-		this.graphQl.document("{ europePmcSearchPublications(queryString: \"\") { hitCount } }")
-			.execute()
-			.errors()
-			.satisfy((errors) -> assertThat(errors).singleElement().satisfies((error) -> {
-				assertThat(error.getErrorType()).isEqualTo(ErrorType.BAD_REQUEST);
-				assertThat(error.getMessage()).contains("No search criteria provided");
-			}));
 	}
 
 }

@@ -34,8 +34,8 @@ import org.springframework.web.util.UriComponentsBuilder;
 /**
  * Fetches a root field that maps to one {@link RestOperation}: it builds the request from
  * the arguments, calls the service, and returns the answer as the service sent it. Each
- * call is logged with its URL and what came back, in the same way as the SOAP calls of
- * Europe PMC, so a demo can show that the live service answered.
+ * call is logged with its URL and what came back, so a demo can show that the live service
+ * answered.
  * <p>
  * An answer of <code>404 Not Found</code> or <code>204 No Content</code> becomes null. An
  * answer of <code>400 Bad Request</code> or <code>422 Unprocessable Content</code>
