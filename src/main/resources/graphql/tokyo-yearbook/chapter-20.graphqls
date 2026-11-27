@@ -1,0 +1,1449 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 20. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Registrations by Type. Table 20-1 of the Tokyo Statistical Yearbook of 2024, 20-1 登記の種類別登記, which has
+	3 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, totalCasesOfRegistration, totalRegisteredItems, registrationOfImmovablesTotalCasesOfRegistration, registrationOfImmovablesTotalRegisteredItems, registrationOfImmovablesLandCasesOfRegistration and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoRegistrationsByType(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoRegistrationsByType!]
+
+	"""
+	Civil Cases by Kind and Court. Table 20-2 of the Tokyo Statistical Yearbook of 2024, 20-2 民事事件の種類、裁判所別件数, which has
+	15 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, level, courtJapanese, court, totalNewlyReceived, totalDisposed and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCivilCasesByKindAndCourt(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCivilCasesByKindAndCourt!]
+
+	"""
+	Work of Court Enforcement Officers by Kind. Table 20-3 of the Tokyo Statistical Yearbook of 2024, 20-3 執行官事務の種類別件数, which has
+	33 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, level, kindJapanese, kind, tokyoDistrictCourtNewlyReceived, tokyoDistrictCourtDisposed and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoWorkOfCourtEnforcementOfficersByKind(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoWorkOfCourtEnforcementOfficersByKind!]
+
+	"""
+	Cases (Persons) Received/Handled by the Public Prosecutor's Office by Office. Table 20-4 of the Tokyo Statistical Yearbook of 2024, 20-4 検察事件の検察庁別受理、処理人員, which has
+	18 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, level, publicProsecutorSOfficeJapanese, publicProsecutorSOffice, receivedTotal, receivedPreviouslyReceived and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCasesReceivedHandledByThePublicProsecutorsOfficeByOffice(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCasesReceivedHandledByThePublicProsecutorsOfficeByOffice!]
+
+	"""
+	Cases of Adjudication of Domestic Relations By Kind. Table 20-5 of the Tokyo Statistical Yearbook of 2024, 20-5 家事審判事件の種類別件数, which has
+	103 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, level, kindJapanese, kind, receivedTotal, receivedPreviouslyReceived and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCasesOfAdjudicationOfDomesticRelationsByKind(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCasesOfAdjudicationOfDomesticRelationsByKind!]
+
+	"""
+	Cases of Conciliation of Domestic Relations by Kind. Table 20-6 of the Tokyo Statistical Yearbook of 2024, 20-6 家事調停事件の種類別件数, which has
+	32 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, level, kindJapanese, kind, receivedTotal, receivedPreviouslyReceived and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCasesOfConciliationOfDomesticRelationsByKind(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCasesOfConciliationOfDomesticRelationsByKind!]
+
+	"""
+	Cases of Infringement on Human Rights by Type. Table 20-7 of the Tokyo Statistical Yearbook of 2024, 20-7 人権侵犯事件の種類別件数, which has
+	66 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, level, typeJapanese, type, type1Japanese, type1 and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCasesOfInfringementOnHumanRightsByType(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCasesOfInfringementOnHumanRightsByType!]
+
+	"""
+	Defendants by Type of Criminal Case, Court Proceeding, and Court. Table 20-8 of the Tokyo Statistical Yearbook of 2024, 20-8 刑事事件の種類、手続、裁判所別人員, which has
+	25 rows. Each row has row, its number in the table, and the columns of the table, such as
+	level, courtJapanese, court, abbreviationJapanese, abbreviation, newlyReceivedATotal and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "level", order: DESC, limit: 3 returns the three rows with the highest level.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoDefendantsByTypeOfCriminalCaseCourtProceedingAndCourt(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoDefendantsByTypeOfCriminalCaseCourtProceedingAndCourt!]
+
+	"""
+	Juvenile Protection Cases, (1) Juveniles by Kind. Table 20-9 (1) of the Tokyo Statistical Yearbook of 2024, 20-9 少年保護事件 (1) 種類別人員, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, kindJapanese, kind, receivedTotal, receivedPreviouslyReceived, receivedNewlyReceivedTotal and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoJuvenileProtectionCasesJuvenilesByKind(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoJuvenileProtectionCasesJuvenilesByKind!]
+
+	"""
+	Juvenile Protection Cases, (2) Newly Received Juveniles by Misconduct. Table 20-9 (2) of the Tokyo Statistical Yearbook of 2024, 20-9 少年保護事件 (2) 非行別新受人員, which has
+	3 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, total, criminalOffenses, criminalOffensesObstructingThePerformanceOfPublicDuty, criminalOffensesHarboringCriminalsAndSuppressingEvidence, criminalOffensesArson and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoJuvenileProtectionCasesNewlyReceivedJuvenilesByMisconduct(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoJuvenileProtectionCasesNewlyReceivedJuvenilesByMisconduct!]
+
+	"""
+	Criminal Offenses Known to the Police by Type of Crime and Police Station. Table 20-10 of the Tokyo Statistical Yearbook of 2024, 20-10 警察署別刑法犯の罪種別認知状況, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as policeStationWithJurisdictionJapanese, policeStationWithJurisdiction, total, feloniousOffensesHomicide, feloniousOffensesBreakingEnteringRobberyHomicide, feloniousOffensesBreakingEnteringRobberyBodilyInjury and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "policeStationWithJurisdictionJapanese", order: DESC, limit: 3 returns the three wards with the highest
+	policeStationWithJurisdictionJapanese. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoCriminalOffensesKnownToThePoliceByTypeOfCrimeAndPoliceStation(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCriminalOffensesKnownToThePoliceByTypeOfCrimeAndPoliceStation!]
+
+	"""
+	Criminal Offense Arrests by Kind. Table 20-11 of the Tokyo Statistical Yearbook of 2024, 20-11 刑法犯の罪種別検挙件数, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, total, feloniousOffensesHomicide, feloniousOffensesBreakingEnteringRobberyHomicide, feloniousOffensesBreakingEnteringRobberyBodilyInjury, feloniousOffensesBreakingEnteringRobberyPenetrativeSexualAssaultEtc and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCriminalOffenseArrestsByKind(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCriminalOffenseArrestsByKind!]
+
+	"""
+	Juvenile Offenders Arrested or Taken into Custody by Type of Criminal Offense, Education, and Age. Table 20-12 of the Tokyo Statistical Yearbook of 2024, 20-12 少年犯罪の包括罪種別・学職別・年齢別の検挙・補導人員, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, total, comprehensiveCrimeTypeFeloniousOffenses, comprehensiveCrimeTypeViolentOffenses, comprehensiveCrimeTypeLarcenousOffenses, comprehensiveCrimeTypeIntellectualOffenses and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoJuvenileOffendersByOffenseEducationAndAge(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoJuvenileOffendersByOffenseEducationAndAge!]
+
+	"""
+	Traffic Accidents Caused by Vehicles Resulting in Injury or Death and Persons Killed or Injured in the Accidents. Table 20-13 of the Tokyo Statistical Yearbook of 2024, 20-13 車両がわの事故原因による人身事故発生件数及び死傷者数, which has
+	27 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, causeJapanese, cause, accidentsTotal, killedOrInjuredTotal, killedOrInjuredKilled and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTrafficAccidentsCausedByVehicles(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTrafficAccidentsCausedByVehicles!]
+
+	"""
+	Traffic Accidents Caused by Pedestrians Resulting in Injury or Death and Persons Killed or Injured in the Accidents. Table 20-14 of the Tokyo Statistical Yearbook of 2024, 20-14 歩行者がわの事故原因による人身事故発生件数及び死傷者数, which has
+	22 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, causeJapanese, cause, classificationJapanese, classification, accidentsTotal and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTrafficAccidentsCausedByPedestrians(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTrafficAccidentsCausedByPedestrians!]
+
+	"""
+	Rescue Operations by Fire Station. Table 20-16 of the Tokyo Statistical Yearbook of 2024, 20-16 消防署別救助活動状況, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as year, fireStationWithJurisdictionJapanese, fireStationWithJurisdiction, numberOfDispatches, numberOfDispatchesOfWhichEngaged, personsRescuedTotal and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "year", order: DESC, limit: 3 returns the three wards with the highest
+	year. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoRescueOperationsByFireStation(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoRescueOperationsByFireStation!]
+
+	"""
+	Number of Fires by District. Table 20-17 of the Tokyo Statistical Yearbook of 2024, 20-17 地域別火災の発生件数, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as year, numberOfFiresTotal, numberOfFiresBuildings, numberOfFiresVehicles, numberOfFiresVessels, numberOfFiresForests and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "year", order: DESC, limit: 3 returns the three wards with the highest
+	year. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoFiresByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoFiresByDistrict!]
+
+	"""
+	Number of Fires by Cause and Area Burned. Table 20-18 of the Tokyo Statistical Yearbook of 2024, 20-18 出火原因別出火件数及び焼損面積, which has
+	30 rows. Each row has row, its number in the table, and the columns of the table, such as
+	causesOfFireJapanese, causesOfFire, numberOfFires, areaBurnedM2, buildingsBurned, householdsAffected.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "causesOfFireJapanese", order: DESC, limit: 3 returns the three rows with the highest causesOfFireJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNumberOfFiresByCauseAndAreaBurned(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNumberOfFiresByCauseAndAreaBurned!]
+
+	"""
+	Emergency cases by District and Kind. Table 20-19 of the Tokyo Statistical Yearbook of 2024, 20-19 地域別種類別救急件数, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as total, trafficAccidents, fireAccidents, sportsAccidents, naturalDisastersAccidents, drowningAccidents and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "total", order: DESC, limit: 3 returns the three wards with the highest
+	total. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoAmbulanceCallsByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoAmbulanceCallsByDistrict!]
+
+}
+
+"One row of table 20-1 of the Tokyo Statistical Yearbook of 2024: Registrations by Type."
+type TokyoRegistrationsByType {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"総数 Total／件数 Cases of registration"
+	totalCasesOfRegistration: Int
+	"総数 Total／個数 Registered items"
+	totalRegisteredItems: Int
+	"不動産登記 Registration of immovables／計 Total／件数 Cases of registration"
+	registrationOfImmovablesTotalCasesOfRegistration: Int
+	"不動産登記 Registration of immovables／計 Total／個数 Registered items"
+	registrationOfImmovablesTotalRegisteredItems: Int
+	"不動産登記 Registration of immovables／土地 Land／件数 Cases of registration"
+	registrationOfImmovablesLandCasesOfRegistration: Int
+	"不動産登記 Registration of immovables／土地 Land／個数 Registered items"
+	registrationOfImmovablesLandRegisteredItems: Int
+	"不動産登記 Registration of immovables／建物 Structures／件数 Cases of registration"
+	registrationOfImmovablesStructuresCasesOfRegistration: Int
+	"不動産登記 Registration of immovables／建物 Structures／個数 Registered items"
+	registrationOfImmovablesStructuresRegisteredItems: Int
+	"立木登記 Registration of trees／件数 Cases of registration"
+	registrationOfTreesCasesOfRegistration: Int
+	"立木登記 Registration of trees／個数 Registered items"
+	registrationOfTreesRegisteredItems: Int
+	"船舶登記 Registration of vessels／件数 Cases of registration"
+	registrationOfVesselsCasesOfRegistration: Int
+	"船舶登記 Registration of vessels／個数 Registered items"
+	registrationOfVesselsRegisteredItems: Int
+	"財団登記 Registration of foundations／件数 Cases of registration"
+	registrationOfFoundationsCasesOfRegistration: Int
+	"財団登記 Registration of foundations／個数 Registered items"
+	registrationOfFoundationsRegisteredItems: Int
+	"農業用動産抵当登記 Registration of agricultural chattel mortgages／件数 Cases of registration"
+	registrationOfAgriculturalChattelMortgagesCasesOfRegistration: Int
+	"農業用動産抵当登記 Registration of agricultural chattel mortgages／個数 Registered items"
+	registrationOfAgriculturalChattelMortgagesRegisteredItems: Int
+	"建設機械登記 Registration of construction machinery／件数 Cases of registration"
+	registrationOfConstructionMachineryCasesOfRegistration: Int
+	"建設機械登記 Registration of construction machinery／個数 Registered items"
+	registrationOfConstructionMachineryRegisteredItems: Int
+	"鉱害賠償登録 Registration of mine disaster compensations／件数 Cases of registration"
+	registrationOfMineDisasterCompensationsCasesOfRegistration: Int
+	"鉱害賠償登録 Registration of mine disaster compensations／個数 Registered items"
+	registrationOfMineDisasterCompensationsRegisteredItems: Int
+	"企業担保権登記 Registration of enterprise mortgages／件数 Cases of registration"
+	registrationOfEnterpriseMortgagesCasesOfRegistration: Int
+	"夫婦財産契約登記 Registration of matrimonial property agreements／件数 Cases of registration"
+	registrationOfMatrimonialPropertyAgreementsCasesOfRegistration: Int
+	"商業登記 Commercial registration／計 Total／件数 Cases of registration"
+	commercialRegistrationTotalCasesOfRegistration: Int
+	"商業登記 Commercial registration／株式会社 Stock companies／件数 Cases of registration"
+	commercialRegistrationStockCompaniesCasesOfRegistration: Int
+	"商業登記 Commercial registration／特例有限会社 Special limited companies／件数 Cases of registration"
+	commercialRegistrationSpecialLimitedCompaniesCasesOfRegistration: Int
+	"商業登記 Commercial registration／合名会社 General partnership companies／件数 Cases of registration"
+	commercialRegistrationGeneralPartnershipCompaniesCasesOfRegistration: Int
+	"商業登記 Commercial registration／合資会社 Limited partnership companies／件数 Cases of registration"
+	commercialRegistrationLimitedPartnershipCompaniesCasesOfRegistration: Int
+	"商業登記 Commercial registration／合同会社 Limited liability companies／件数 Cases of registration"
+	commercialRegistrationLimitedLiabilityCompaniesCasesOfRegistration: Int
+	"商業登記 Commercial registration／外国会社 Foreign companies／件数 Cases of registration"
+	commercialRegistrationForeignCompaniesCasesOfRegistration: Int
+	"商業登記 Commercial registration／商号 Company name／件数 Cases of registration"
+	commercialRegistrationCompanyNameCasesOfRegistration: Int
+	"商業登記 Commercial registration／未成年者 Minors／件数 Cases of registration"
+	commercialRegistrationMinorsCasesOfRegistration: Int
+	"商業登記 Commercial registration／後見人 Guardians／件数 Cases of registration"
+	commercialRegistrationGuardiansCasesOfRegistration: Int
+	"商業登記 Commercial registration／支配人 (個人) Managers (Individuals)／件数 Cases of registration"
+	commercialRegistrationManagersIndividualsCasesOfRegistration: Int
+	"商業登記 Commercial registration／支配人 (会社) Managers (Companies)／件数 Cases of registration"
+	commercialRegistrationManagersCompaniesCasesOfRegistration: Int
+	"一般社団・財団法人登記 Registration of general incorporated associations and foundations／計 Total／件数 Cases of registration"
+	registrationOfGeneralIncorporatedAssociationsAndFoundationsTotalCasesOfRegistration: Int
+	"一般社団・財団法人登記 Registration of general incorporated associations and foundations／一般社団法人 General incorporated associations／件数 Cases of registration"
+	registrationOfGeneralIncorporatedAssociationsAndFoundationsGeneralIncorporatedAssociationsCasesOfRegistration: Int
+	"一般社団・財団法人登記 Registration of general incorporated associations and foundations／一般財団法人 General incorporated foundations／件数 Cases of registration"
+	registrationOfGeneralIncorporatedAssociationsAndFoundationsGeneralIncorporatedFoundationsCasesOfRegistration: Int
+	"相互会社登記 Registration of mutual insurance companies／件数 Cases of registration"
+	registrationOfMutualInsuranceCompaniesCasesOfRegistration: Int
+	"特定目的会社登記 Registration of specific purpose companies／件数 Cases of registration"
+	registrationOfSpecificPurposeCompaniesCasesOfRegistration: Int
+	"投資法人登記 Registration of investment corporations／件数 Cases of registration"
+	registrationOfInvestmentCorporationsCasesOfRegistration: Int
+	"組合その他の法人登記 Registration of unions and other corporations／計 Total／件数 Cases of registration"
+	registrationOfUnionsAndOtherCorporationsTotalCasesOfRegistration: Int
+	"組合その他の法人登記 Registration of unions and other corporations／宗教法人 Religious corporations／件数 Cases of registration"
+	registrationOfUnionsAndOtherCorporationsReligiousCorporationsCasesOfRegistration: Int
+	"組合その他の法人登記 Registration of unions and other corporations／農業協同組合 Agricultural cooperatives／件数 Cases of registration"
+	registrationOfUnionsAndOtherCorporationsAgriculturalCooperativesCasesOfRegistration: Int
+	"組合その他の法人登記 Registration of unions and other corporations／水産業協同組合 Fishery cooperatives／件数 Cases of registration"
+	registrationOfUnionsAndOtherCorporationsFisheryCooperativesCasesOfRegistration: Int
+	"組合その他の法人登記 Registration of unions and other corporations／中小企業等協同組合 Small and mediumsized enterprise cooperatives／件数 Cases of registration"
+	registrationOfUnionsAndOtherCorporationsSmallAndMediumsizedEnterpriseCooperativesCasesOfRegistration: Int
+	"組合その他の法人登記 Registration of unions and other corporations／その他の法人 Other corporations／件数 Cases of registration"
+	registrationOfUnionsAndOtherCorporationsOtherCorporationsCasesOfRegistration: Int
+	"投資事業有限責任組合契約登記 Registration of investment limited partnership agreements／件数 Cases of registration"
+	registrationOfInvestmentLimitedPartnershipAgreementsCasesOfRegistration: Int
+	"有限責任事業組合契約登記 Registration of limited liability partnership agreements／件数 Cases of registration"
+	registrationOfLimitedLiabilityPartnershipAgreementsCasesOfRegistration: Int
+	"限定責任信託登記 Registration of limited liability trusts／件数 Cases of registration"
+	registrationOfLimitedLiabilityTrustsCasesOfRegistration: Int
+	"動産譲渡登記 Registration of transfer of movables／件数 Cases of registration"
+	registrationOfTransferOfMovablesCasesOfRegistration: Int
+	"動産譲渡登記 Registration of transfer of movables／個数 Registered items"
+	registrationOfTransferOfMovablesRegisteredItems: Int
+	"債権譲渡登記 Registration of assignment of claims／件数 Cases of registration"
+	registrationOfAssignmentOfClaimsCasesOfRegistration: Int
+	"債権譲渡登記 Registration of assignment of claims／個数 Registered items"
+	registrationOfAssignmentOfClaimsRegisteredItems: Int
+	"成年後見登記 Registration of adult guardianships／件数 Cases of registration"
+	registrationOfAdultGuardianshipsCasesOfRegistration: Int
+	"筆界特定 Identification of land boundary／新受 Newly received"
+	identificationOfLandBoundaryNewlyReceived: Int
+	"筆界特定 Identification of land boundary／処理 Processed"
+	identificationOfLandBoundaryProcessed: Int
+}
+
+"One row of table 20-2 of the Tokyo Statistical Yearbook of 2024: Civil Cases by Kind and Court."
+type TokyoCivilCasesByKindAndCourt {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"区分階層"
+	level: Int
+	"裁判所"
+	courtJapanese: String
+	"Court"
+	court: String
+	"総数 Total／新受 Newly received"
+	totalNewlyReceived: Int
+	"総数 Total／既済 Disposed"
+	totalDisposed: Int
+	"総数 Total／未済 Pending"
+	totalPending: Int
+	"民事訴訟事件 Civil procedures／第一審 First instance／通常訴訟 Ordinary litigation／新受 Newly received"
+	civilProceduresFirstInstanceOrdinaryLitigationNewlyReceived: Int
+	"民事訴訟事件 Civil procedures／第一審 First instance／通常訴訟 Ordinary litigation／既済 Disposed"
+	civilProceduresFirstInstanceOrdinaryLitigationDisposed: Int
+	"民事訴訟事件 Civil procedures／第一審 First instance／通常訴訟 Ordinary litigation／未済 Pending"
+	civilProceduresFirstInstanceOrdinaryLitigationPending: Int
+	"民事訴訟事件 Civil procedures／第一審 First instance／少額訴訟 Small claims litigation／新受 Newly received"
+	civilProceduresFirstInstanceSmallClaimsLitigationNewlyReceived: Int
+	"民事訴訟事件 Civil procedures／第一審 First instance／少額訴訟 Small claims litigation／既済 Disposed"
+	civilProceduresFirstInstanceSmallClaimsLitigationDisposed: Int
+	"民事訴訟事件 Civil procedures／第一審 First instance／少額訴訟 Small claims litigation／未済 Pending"
+	civilProceduresFirstInstanceSmallClaimsLitigationPending: Int
+	"民事訴訟事件 Civil procedures／第一審 First instance／少額訴訟判決に対する異議申立て Objection to small claims judgment／新受 Newly received"
+	civilProceduresFirstInstanceObjectionToSmallClaimsJudgmentNewlyReceived: Int
+	"民事訴訟事件 Civil procedures／第一審 First instance／少額訴訟判決に対する異議申立て Objection to small claims judgment／既済 Disposed"
+	civilProceduresFirstInstanceObjectionToSmallClaimsJudgmentDisposed: Int
+	"民事訴訟事件 Civil procedures／第一審 First instance／少額訴訟判決に対する異議申立て Objection to small claims judgment／未済 Pending"
+	civilProceduresFirstInstanceObjectionToSmallClaimsJudgmentPending: Int
+	"民事訴訟事件 Civil procedures／第一審 First instance／手形・小切手訴訟 Action on bills and notes or checks／新受 Newly received"
+	civilProceduresFirstInstanceActionOnBillsAndNotesOrChecksNewlyReceived: Int
+	"民事訴訟事件 Civil procedures／第一審 First instance／手形・小切手訴訟 Action on bills and notes or checks／既済 Disposed"
+	civilProceduresFirstInstanceActionOnBillsAndNotesOrChecksDisposed: Int
+	"民事訴訟事件 Civil procedures／第一審 First instance／手形・小切手訴訟 Action on bills and notes or checks／未済 Pending"
+	civilProceduresFirstInstanceActionOnBillsAndNotesOrChecksPending: Int
+	"民事訴訟事件 Civil procedures／第一審 First instance／行政訴訟 Administrative litigation／新受 Newly received"
+	civilProceduresFirstInstanceAdministrativeLitigationNewlyReceived: Int
+	"民事訴訟事件 Civil procedures／第一審 First instance／行政訴訟 Administrative litigation／既済 Disposed"
+	civilProceduresFirstInstanceAdministrativeLitigationDisposed: Int
+	"民事訴訟事件 Civil procedures／第一審 First instance／行政訴訟 Administrative litigation／未済 Pending"
+	civilProceduresFirstInstanceAdministrativeLitigationPending: Int
+	"控訴審通常訴訟 Ordinary appeal to court of second instance／新受 Newly received"
+	ordinaryAppealToCourtOfSecondInstanceNewlyReceived: Int
+	"控訴審通常訴訟 Ordinary appeal to court of second instance／既済 Disposed"
+	ordinaryAppealToCourtOfSecondInstanceDisposed: Int
+	"控訴審通常訴訟 Ordinary appeal to court of second instance／未済 Pending"
+	ordinaryAppealToCourtOfSecondInstancePending: Int
+	"再審 Retrial procedure／新受 Newly received"
+	retrialProcedureNewlyReceived: Int
+	"再審 Retrial procedure／既済 Disposed"
+	retrialProcedureDisposed: Int
+	"再審 Retrial procedure／未済 Pending"
+	retrialProcedurePending: Int
+	"調停事件 Conciliation cases／新受 Newly received"
+	conciliationCasesNewlyReceived: Int
+	"調停事件 Conciliation cases／既済 Disposed"
+	conciliationCasesDisposed: Int
+	"調停事件 Conciliation cases／未済 Pending"
+	conciliationCasesPending: Int
+	"和解 Settlement／新受 Newly received"
+	settlementNewlyReceived: Int
+	"和解 Settlement／既済 Disposed"
+	settlementDisposed: Int
+	"和解 Settlement／未済 Pending"
+	settlementPending: Int
+	"督促 Demand for payment／新受 Newly received"
+	demandForPaymentNewlyReceived: Int
+	"督促 Demand for payment／既済 Disposed"
+	demandForPaymentDisposed: Int
+	"督促 Demand for payment／未済 Pending"
+	demandForPaymentPending: Int
+	"保全命令 Temporary restraining order／新受 Newly received"
+	temporaryRestrainingOrderNewlyReceived: Int
+	"保全命令 Temporary restraining order／既済 Disposed"
+	temporaryRestrainingOrderDisposed: Int
+	"保全命令 Temporary restraining order／未済 Pending"
+	temporaryRestrainingOrderPending: Int
+	"その他の事件 Other cases／新受 Newly received／労働審判 Labor tribunal decisions"
+	otherCasesNewlyReceivedLaborTribunalDecisions: Int
+	"その他の事件 Other cases／新受 Newly received／借地非訟 Non-contentious tenancy cases"
+	otherCasesNewlyReceivedNonContentiousTenancyCases: Int
+	"その他の事件 Other cases／新受 Newly received／強制執行 Compulsory execution"
+	otherCasesNewlyReceivedCompulsoryExecution: Int
+	"その他の事件 Other cases／新受 Newly received／担保権実行 Exercise of security rights"
+	otherCasesNewlyReceivedExerciseOfSecurityRights: Int
+	"その他の事件 Other cases／新受 Newly received／破産 Bankruptcy"
+	otherCasesNewlyReceivedBankruptcy: Int
+	"その他の事件 Other cases／新受 Newly received／会社更生 Company rehabilitation"
+	otherCasesNewlyReceivedCompanyRehabilitation: Int
+	"その他の事件 Other cases／新受 Newly received／公示催告 Public notification"
+	otherCasesNewlyReceivedPublicNotification: Int
+	"その他の事件 Other cases／新受 Newly received／過料 Noncriminal fines"
+	otherCasesNewlyReceivedNoncriminalFines: Int
+	"その他の事件 Other cases／新受 Newly received／その他 Others"
+	otherCasesNewlyReceivedOthers: Int
+	"その他の事件 Other cases／既済 Disposed"
+	otherCasesDisposed: Int
+	"その他の事件 Other cases／未済 Pending"
+	otherCasesPending: Int
+}
+
+"One row of table 20-3 of the Tokyo Statistical Yearbook of 2024: Work of Court Enforcement Officers by Kind."
+type TokyoWorkOfCourtEnforcementOfficersByKind {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"区分階層"
+	level: Int
+	"種類"
+	kindJapanese: String
+	"Kind"
+	kind: String
+	"東京地方裁判所 Tokyo District Court／新受 Newly received"
+	tokyoDistrictCourtNewlyReceived: Int
+	"東京地方裁判所 Tokyo District Court／既済 Disposed"
+	tokyoDistrictCourtDisposed: Int
+	"東京地方裁判所 Tokyo District Court／未済 Pending"
+	tokyoDistrictCourtPending: Int
+	"立川支部 Tachikawa Branch／新受 Newly received"
+	tachikawaBranchNewlyReceived: Int
+	"立川支部 Tachikawa Branch／既済 Disposed"
+	tachikawaBranchDisposed: Int
+	"立川支部 Tachikawa Branch／未済 Pending"
+	tachikawaBranchPending: Int
+}
+
+"One row of table 20-4 of the Tokyo Statistical Yearbook of 2024: Cases (Persons) Received/Handled by the Public Prosecutor's Office by Office."
+type TokyoCasesReceivedHandledByThePublicProsecutorsOfficeByOffice {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"区分階層"
+	level: Int
+	"検察庁"
+	publicProsecutorSOfficeJapanese: String
+	"Public Prosecutor's Office"
+	publicProsecutorSOffice: String
+	"受理 Received／総数 Total"
+	receivedTotal: Int
+	"受理 Received／旧受 Previously received"
+	receivedPreviouslyReceived: Int
+	"受理 Received／新受 Newly received"
+	receivedNewlyReceived: Int
+	"処理 Handled／総数 Total"
+	handledTotal: Int
+	"処理 Handled／起訴 Prosecuted"
+	handledProsecuted: Int
+	"処理 Handled／不起訴 Dismissed"
+	handledDismissed: Int
+	"処理 Handled／中止 Suspended"
+	handledSuspended: Int
+	"処理 Handled／移送 Transferred"
+	handledTransferred: Int
+	"処理 Handled／家裁に送致 Referred to Family Court"
+	handledReferredToFamilyCourt: Int
+	"未済 Pending"
+	pending: Int
+}
+
+"One row of table 20-5 of the Tokyo Statistical Yearbook of 2024: Cases of Adjudication of Domestic Relations By Kind."
+type TokyoCasesOfAdjudicationOfDomesticRelationsByKind {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"区分階層"
+	level: Int
+	"種類"
+	kindJapanese: String
+	"Kind"
+	kind: String
+	"受理 Received／総数 Total"
+	receivedTotal: Int
+	"受理 Received／旧受 Previously received"
+	receivedPreviouslyReceived: Int
+	"受理 Received／新受 Newly received"
+	receivedNewlyReceived: Int
+	"既済 Disposed／総数 Total"
+	disposedTotal: Int
+	"既済 Disposed／認容 Granted"
+	disposedGranted: Int
+	"既済 Disposed／却下 Rejected"
+	disposedRejected: Int
+	"既済 Disposed／取下 Withdrawn"
+	disposedWithdrawn: Int
+	"既済 Disposed／その他 Others"
+	disposedOthers: Int
+	"未済 Pending"
+	pending: Int
+}
+
+"One row of table 20-6 of the Tokyo Statistical Yearbook of 2024: Cases of Conciliation of Domestic Relations by Kind."
+type TokyoCasesOfConciliationOfDomesticRelationsByKind {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"区分階層"
+	level: Int
+	"種類"
+	kindJapanese: String
+	"Kind"
+	kind: String
+	"受理 Received／総数 Total"
+	receivedTotal: Int
+	"受理 Received／旧受 Previously received"
+	receivedPreviouslyReceived: Int
+	"受理 Received／新受 Newly received"
+	receivedNewlyReceived: Int
+	"既済 Disposed／総数 Total"
+	disposedTotal: Int
+	"既済 Disposed／調停成立 Successful conciliation"
+	disposedSuccessfulConciliation: Int
+	"既済 Disposed／調停不成立 Unsuccessful conciliation"
+	disposedUnsuccessfulConciliation: Int
+	"既済 Disposed／取下 Withdrawal"
+	disposedWithdrawal: Int
+	"既済 Disposed／合意に相当する審判 Adjudication equivalent to agreement"
+	disposedAdjudicationEquivalentToAgreement: Int
+	"既済 Disposed／調停に代わる審判 Adjudication in lieu of conciliation"
+	disposedAdjudicationInLieuOfConciliation: Int
+	"既済 Disposed／調停をしないもの Non-conciliation"
+	disposedNonConciliation: Int
+	"既済 Disposed／その他 Others"
+	disposedOthers: Int
+	"未済 Pending"
+	pending: Int
+	"異議 Objection／合意に相当する審判 Adjudication equivalent to agreement"
+	objectionAdjudicationEquivalentToAgreement: Int
+	"異議 Objection／調停に代わる審判 Adjudication in lieu of conciliation"
+	objectionAdjudicationInLieuOfConciliation: Int
+}
+
+"One row of table 20-7 of the Tokyo Statistical Yearbook of 2024: Cases of Infringement on Human Rights by Type."
+type TokyoCasesOfInfringementOnHumanRightsByType {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"区分階層"
+	level: Int
+	"種類"
+	typeJapanese: String
+	"Type"
+	type: String
+	"種類1"
+	type1Japanese: String
+	"Type1"
+	type1: String
+	"種類2"
+	type2Japanese: String
+	"Type2"
+	type2: String
+	"取扱総数 Total number of cases handled"
+	totalNumberOfCasesHandled: Int
+	"旧受 Previously received"
+	previouslyReceived: Int
+	"新受計 Newly received total"
+	newlyReceivedTotal: Int
+	"手続開始内訳 Breakdown of case proceedings commenced／申告 Stated／職員受 Received by officials"
+	breakdownOfCaseProceedingsCommencedStatedReceivedByOfficials: Int
+	"手続開始内訳 Breakdown of case proceedings commenced／申告 Stated／委員受 Received by commissioners"
+	breakdownOfCaseProceedingsCommencedStatedReceivedByCommissioners: Int
+	"手続開始内訳 Breakdown of case proceedings commenced／委員通報 Notified by commissioners"
+	breakdownOfCaseProceedingsCommencedNotifiedByCommissioners: Int
+	"手続開始内訳 Breakdown of case proceedings commenced／関係官公署の通報 Reported by relevant public authorities"
+	breakdownOfCaseProceedingsCommencedReportedByRelevantPublicAuthorities: Int
+	"手続開始内訳 Breakdown of case proceedings commenced／情報 Information"
+	breakdownOfCaseProceedingsCommencedInformation: Int
+	"手続開始内訳 Breakdown of case proceedings commenced／移送 Transferred"
+	breakdownOfCaseProceedingsCommencedTransferred: Int
+	"処理件数 Total number of cases disposed"
+	totalNumberOfCasesDisposed: Int
+	"処理内訳 Breakdown of cases processed／措置 Measures／援助 Assisted"
+	breakdownOfCasesProcessedMeasuresAssisted: Int
+	"処理内訳 Breakdown of cases processed／措置 Measures／調整 Adjusted"
+	breakdownOfCasesProcessedMeasuresAdjusted: Int
+	"処理内訳 Breakdown of cases processed／措置 Measures／要請 Requested"
+	breakdownOfCasesProcessedMeasuresRequested: Int
+	"処理内訳 Breakdown of cases processed／措置 Measures／説示 Instructed"
+	breakdownOfCasesProcessedMeasuresInstructed: Int
+	"処理内訳 Breakdown of cases processed／措置 Measures／勧告 Advised"
+	breakdownOfCasesProcessedMeasuresAdvised: Int
+	"処理内訳 Breakdown of cases processed／措置 Measures／通告 Informed"
+	breakdownOfCasesProcessedMeasuresInformed: Int
+	"処理内訳 Breakdown of cases processed／措置 Measures／告発 Indicted"
+	breakdownOfCasesProcessedMeasuresIndicted: Int
+	"処理内訳 Breakdown of cases processed／措置猶予 Suspension of sentence"
+	breakdownOfCasesProcessedSuspensionOfSentence: Int
+	"処理内訳 Breakdown of cases processed／侵犯事実不存在 Non-existence of facts about infringement"
+	breakdownOfCasesProcessedNonExistenceOfFactsAboutInfringement: Int
+	"処理内訳 Breakdown of cases processed／侵犯事実不明確 Uncertainty of facts about infringement"
+	breakdownOfCasesProcessedUncertaintyOfFactsAboutInfringement: Int
+	"処理内訳 Breakdown of cases processed／打切り Closed"
+	breakdownOfCasesProcessedClosed: Int
+	"処理内訳 Breakdown of cases processed／中止 Discontinued"
+	breakdownOfCasesProcessedDiscontinued: Int
+	"処理内訳 Breakdown of cases processed／移送 Transferred"
+	breakdownOfCasesProcessedTransferred: Int
+	"処理内訳 Breakdown of cases processed／啓発 Admonished"
+	breakdownOfCasesProcessedAdmonished: Int
+	"未済 Pending"
+	pending: Int
+}
+
+"One row of table 20-8 of the Tokyo Statistical Yearbook of 2024: Defendants by Type of Criminal Case, Court Proceeding, and Court."
+type TokyoDefendantsByTypeOfCriminalCaseCourtProceedingAndCourt {
+	"The number of the row in the table, from 1."
+	row: Int
+	"区分階層"
+	level: Int
+	"裁判所"
+	courtJapanese: String
+	"Court"
+	court: String
+	"略号"
+	abbreviationJapanese: String
+	"Abbreviation"
+	abbreviation: String
+	"新受 Newly received (A)／総数 Total"
+	newlyReceivedATotal: Int
+	"新受 Newly received (A)／検察官の起訴 Prosecuted by public prosecutors"
+	newlyReceivedAProsecutedByPublicProsecutors: Int
+	"新受 Newly received (A)／その他 Others"
+	newlyReceivedAOthers: Int
+	"既済 Disposed／総数 (B) Total"
+	disposedBTotal: Int
+	"既済 Disposed／有罪 (C) Guilty"
+	disposedCGuilty: Int
+	"既済 Disposed／有罪 (C) Guilty／執行猶予を付したもの With suspension of sentence"
+	disposedCGuiltyWithSuspensionOfSentence: String
+	"既済 Disposed／有罪 (C) Guilty／執行猶予を付したもの With suspension of sentence／執行猶予のうちの保護観察 Under probation"
+	disposedCGuiltyWithSuspensionOfSentenceUnderProbation: String
+	"既済 Disposed／無罪 (D) Not guilty"
+	disposedDNotGuilty: Int
+	"既済 Disposed／その他 (E) Others"
+	disposedEOthers: Int
+	"既済 Disposed／同一被告人に関する事件の併合 Joinder of actions against the same defendant"
+	disposedJoinderOfActionsAgainstTheSameDefendant: Int
+	"未済 (F) Pending"
+	fPending: Int
+}
+
+"One row of table 20-9 (1) of the Tokyo Statistical Yearbook of 2024: Juvenile Protection Cases, (1) Juveniles by Kind."
+type TokyoJuvenileProtectionCasesJuvenilesByKind {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"種類"
+	kindJapanese: String
+	"Kind"
+	kind: String
+	"受理 Received／総数 Total"
+	receivedTotal: Int
+	"受理 Received／旧受 Previously received"
+	receivedPreviouslyReceived: Int
+	"受理 Received／新受 Newly received／計 Total"
+	receivedNewlyReceivedTotal: Int
+	"受理 Received／新受 Newly received／検察官からの送致 Referred by public prosecutors"
+	receivedNewlyReceivedReferredByPublicProsecutors: Int
+	"受理 Received／新受 Newly received／司法警察員からの送致 Referred by judicial police officers"
+	receivedNewlyReceivedReferredByJudicialPoliceOfficers: Int
+	"受理 Received／新受 Newly received／知事又は児童相談所長からの送致 Referred by governors or chiefs of child guidance offices／強制措置を要するもの Requires enforcement measures"
+	receivedNewlyReceivedReferredByGovernorsOrChiefsOfChildGuidanceOfficesRequiresEnforcementMeasures: Int
+	"受理 Received／新受 Newly received／知事又は児童相談所長からの送致 Referred by governors or chiefs of child guidance offices／強制措置を要しないもの Enforcement measures not required"
+	receivedNewlyReceivedReferredByGovernorsOrChiefsOfChildGuidanceOfficesEnforcementMeasuresNotRequired: Int
+	"受理 Received／新受 Newly received／少年調査官の報告 Reported by juvenile examiners"
+	receivedNewlyReceivedReportedByJuvenileExaminers: Int
+	"受理 Received／新受 Newly received／通告 Notification／一般人から From civilians"
+	receivedNewlyReceivedNotificationFromCivilians: Int
+	"受理 Received／新受 Newly received／通告 Notification／保護観察所長から From chiefs of probation offices"
+	receivedNewlyReceivedNotificationFromChiefsOfProbationOffices: Int
+	"受理 Received／新受 Newly received／抗告審からの移送差もどし Remanded from second instance"
+	receivedNewlyReceivedRemandedFromSecondInstance: Int
+	"受理 Received／新受 Newly received／法第55条による移送 Transferred under Art. 55 of Juvenile Act"
+	receivedNewlyReceivedTransferredUnderArt55OfJuvenileAct: Int
+	"受理 Received／新受 Newly received／他の家庭裁判所からの移送回付 Referred by other family courts"
+	receivedNewlyReceivedReferredByOtherFamilyCourts: Int
+	"既済 Disposed／総数 Total"
+	disposedTotal: Int
+	"既済 Disposed／検察官へ送致 Referred to public prosecutors／法20条、23条1項 Under Art. 20， Art. 23 (1) of Juvenile Act"
+	disposedReferredToPublicProsecutorsUnderArt20Art23_1OfJuvenileAct: Int
+	"既済 Disposed／検察官へ送致 Referred to public prosecutors／法19条 2項、23条 3項 Under Art. 19 (2)， Art. 23 (3) of Juvenile Act"
+	disposedReferredToPublicProsecutorsUnderArt19_2Art23_3OfJuvenileAct: Int
+	"既済 Disposed／保護処分 Protective measures／保護観察所の保護観察 Probation (Probation Office)"
+	disposedProtectiveMeasuresProbationProbationOffice: Int
+	"既済 Disposed／保護処分 Protective measures／児童自立支援施設又は児童養護施設送致 Referral to a children's self-reliance support facility or foster home"
+	disposedProtectiveMeasuresReferralToAChildrenSSelfRelianceSupportFacilityOrFosterHome: Int
+	"既済 Disposed／保護処分 Protective measures／少年院へ送致 Referred to a juvenile training school／第1種 Type 1"
+	disposedProtectiveMeasuresReferredToAJuvenileTrainingSchoolType1: Int
+	"既済 Disposed／保護処分 Protective measures／少年院へ送致 Referred to a juvenile training school／第2種 Type 2"
+	disposedProtectiveMeasuresReferredToAJuvenileTrainingSchoolType2: Int
+	"既済 Disposed／保護処分 Protective measures／少年院へ送致 Referred to a juvenile training school／第3種 Type 3"
+	disposedProtectiveMeasuresReferredToAJuvenileTrainingSchoolType3: Int
+	"既済 Disposed／知事又は児童相談所長へ送致 Referred to governors or chiefs of child guidance offices／強制措置を要するもの Enforcement measures required"
+	disposedReferredToGovernorsOrChiefsOfChildGuidanceOfficesEnforcementMeasuresRequired: Int
+	"既済 Disposed／知事又は児童相談所長へ送致 Referred to governors or chiefs of child guidance offices／強制措置を要しないもの Enforcement measures not required"
+	disposedReferredToGovernorsOrChiefsOfChildGuidanceOfficesEnforcementMeasuresNotRequired: Int
+	"既済 Disposed／不処分 Dismissal after hearing"
+	disposedDismissalAfterHearing: Int
+	"既済 Disposed／審判不開始 Dismissal without hearing"
+	disposedDismissalWithoutHearing: Int
+	"既済 Disposed／他の家庭裁判所へ送致回付 Referred to other family courts"
+	disposedReferredToOtherFamilyCourts: Int
+	"既済 Disposed／併合 Joinder"
+	disposedJoinder: Int
+	"未済 Pending"
+	pending: Int
+}
+
+"One row of table 20-9 (2) of the Tokyo Statistical Yearbook of 2024: Juvenile Protection Cases, (2) Newly Received Juveniles by Misconduct."
+type TokyoJuvenileProtectionCasesNewlyReceivedJuvenilesByMisconduct {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"総数 Total"
+	total: Int
+	"刑法犯 Criminal offenses"
+	criminalOffenses: Int
+	"刑法犯 Criminal offenses／公務の執行を妨害する罪 Obstructing the performance of public duty"
+	criminalOffensesObstructingThePerformanceOfPublicDuty: Int
+	"刑法犯 Criminal offenses／犯人蔵匿及び証拠隠滅の罪 Harboring criminals and suppressing evidence"
+	criminalOffensesHarboringCriminalsAndSuppressingEvidence: Int
+	"刑法犯 Criminal offenses／放火の罪 Arson"
+	criminalOffensesArson: Int
+	"刑法犯 Criminal offenses／失火の罪 Fire caused through negligence"
+	criminalOffensesFireCausedThroughNegligence: Int
+	"刑法犯 Criminal offenses／住居を侵す罪 Breaking into a residence"
+	criminalOffensesBreakingIntoAResidence: Int
+	"刑法犯 Criminal offenses／公文書偽造・同行使の罪 Counterfeiting or uttering counterfeit official documents"
+	criminalOffensesCounterfeitingOrUtteringCounterfeitOfficialDocuments: Int
+	"刑法犯 Criminal offenses／私文書偽造の罪 Counterfeiting of private documents"
+	criminalOffensesCounterfeitingOfPrivateDocuments: Int
+	"刑法犯 Criminal offenses／わいせつ・不同意性交等・重婚の罪 Obscenity， Penetrative sexual assault， etc.， Bigamy 2)"
+	criminalOffensesObscenityPenetrativeSexualAssaultEtcBigamy: Int
+	"刑法犯 Criminal offenses／殺人の罪 Homicide"
+	criminalOffensesHomicide: Int
+	"刑法犯 Criminal offenses／傷害の罪 Criminal injury"
+	criminalOffensesCriminalInjury: Int
+	"刑法犯 Criminal offenses／過失傷害の罪 Causing injury due to negligence"
+	criminalOffensesCausingInjuryDueToNegligence: Int
+	"刑法犯 Criminal offenses／業務上（重）過失致死傷の罪 Causing death or injury due to negligence in the pursuit of social activities"
+	criminalOffensesCausingDeathOrInjuryDueToNegligenceInThePursuitOfSocialActivities: Int
+	"刑法犯 Criminal offenses／逮捕及び監禁の罪 Unlawful capture and confinement"
+	criminalOffensesUnlawfulCaptureAndConfinement: Int
+	"刑法犯 Criminal offenses／脅迫の罪 Intimidation"
+	criminalOffensesIntimidation: Int
+	"刑法犯 Criminal offenses／信用及び業務に対する罪 Crimes against credibility and business"
+	criminalOffensesCrimesAgainstCredibilityAndBusiness: Int
+	"刑法犯 Criminal offenses／窃盗の罪 Theft"
+	criminalOffensesTheft: Int
+	"刑法犯 Criminal offenses／強盗の罪 Robbery"
+	criminalOffensesRobbery: Int
+	"刑法犯 Criminal offenses／強盗致死傷の罪 Robbery causing death or injury"
+	criminalOffensesRobberyCausingDeathOrInjury: Int
+	"刑法犯 Criminal offenses／詐欺の罪 Fraud"
+	criminalOffensesFraud: Int
+	"刑法犯 Criminal offenses／恐喝の罪 Extortion"
+	criminalOffensesExtortion: Int
+	"刑法犯 Criminal offenses／横領の罪 Embezzlement"
+	criminalOffensesEmbezzlement: Int
+	"刑法犯 Criminal offenses／盗品等に関する罪 Crimes related to stolen property"
+	criminalOffensesCrimesRelatedToStolenProperty: Int
+	"刑法犯 Criminal offenses／毀棄及び隠匿の罪 Destruction and concealment"
+	criminalOffensesDestructionAndConcealment: Int
+	"刑法犯 Criminal offenses／その他の刑法犯 Other criminal offenses"
+	criminalOffensesOtherCriminalOffenses: Int
+	"特別法犯総数 Crimes other than penal offenses total"
+	crimesOtherThanPenalOffensesTotal: Int
+	"特別法犯 Crimes other than penal offenses／道路交通法 Road Traffic Act"
+	crimesOtherThanPenalOffensesRoadTrafficAct: Int
+	"特別法犯 Crimes other than penal offenses／過失運転致傷 Negligent driving causing injury"
+	crimesOtherThanPenalOffensesNegligentDrivingCausingInjury: Int
+	"特別法犯 Crimes other than penal offenses／過失運転致死 Negligent driving causing death"
+	crimesOtherThanPenalOffensesNegligentDrivingCausingDeath: Int
+	"特別法犯 Crimes other than penal offenses／危険運転致傷 Dangerous driving causing injury"
+	crimesOtherThanPenalOffensesDangerousDrivingCausingInjury: Int
+	"特別法犯 Crimes other than penal offenses／危険運転致死 Dangerous driving causing death"
+	crimesOtherThanPenalOffensesDangerousDrivingCausingDeath: Int
+	"特別法犯 Crimes other than penal offenses／その他の特別法犯 Other crimes excluding penal offenses"
+	crimesOtherThanPenalOffensesOtherCrimesExcludingPenalOffenses: Int
+	"ぐ犯 Pre-delinquency"
+	preDelinquency: Int
+	"その他 Others"
+	others: Int
+}
+
+"One row of table 20-10 of the Tokyo Statistical Yearbook of 2024: Criminal Offenses Known to the Police by Type of Crime and Police Station."
+type TokyoCriminalOffensesKnownToThePoliceByTypeOfCrimeAndPoliceStation {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"管轄警察署"
+	policeStationWithJurisdictionJapanese: String
+	"Police station with jurisdiction"
+	policeStationWithJurisdiction: String
+	"総数 Total"
+	total: Int
+	"凶悪犯 Felonious offenses／殺人 Homicide"
+	feloniousOffensesHomicide: Int
+	"凶悪犯 Felonious offenses／侵入強盗 Breaking & entering／Robbery／殺人 Homicide"
+	feloniousOffensesBreakingEnteringRobberyHomicide: Int
+	"凶悪犯 Felonious offenses／侵入強盗 Breaking & entering／Robbery／傷人 Bodily injury"
+	feloniousOffensesBreakingEnteringRobberyBodilyInjury: Int
+	"凶悪犯 Felonious offenses／侵入強盗 Breaking & entering／Robbery／不同意性交等 Penetrative sexual assault， etc. 3)"
+	feloniousOffensesBreakingEnteringRobberyPenetrativeSexualAssaultEtc: Int
+	"凶悪犯 Felonious offenses／侵入強盗 Breaking & entering／Robbery／普通 Others"
+	feloniousOffensesBreakingEnteringRobberyOthers: Int
+	"凶悪犯 Felonious offenses／非侵入強盗 Robbery without breaking and entering／殺人 Homicide"
+	feloniousOffensesRobberyWithoutBreakingAndEnteringHomicide: Int
+	"凶悪犯 Felonious offenses／非侵入強盗 Robbery without breaking and entering／傷人 Bodily injury"
+	feloniousOffensesRobberyWithoutBreakingAndEnteringBodilyInjury: Int
+	"凶悪犯 Felonious offenses／非侵入強盗 Robbery without breaking and entering／不同意性交等 Penetrative sexual assault， etc. 3)"
+	feloniousOffensesRobberyWithoutBreakingAndEnteringPenetrativeSexualAssaultEtc: Int
+	"凶悪犯 Felonious offenses／非侵入強盗 Robbery without breaking and entering／普通 Others"
+	feloniousOffensesRobberyWithoutBreakingAndEnteringOthers: Int
+	"凶悪犯 Felonious offenses／放火 Arson"
+	feloniousOffensesArson: Int
+	"凶悪犯 Felonious offenses／不同意性交等 Penetrative sexual assault， etc. 3)"
+	feloniousOffensesPenetrativeSexualAssaultEtc: Int
+	"粗暴犯 Violent offenses／凶器準備集合 Unlawful assembly with dangerous weapons"
+	violentOffensesUnlawfulAssemblyWithDangerousWeapons: Int
+	"粗暴犯 Violent offenses／暴行 Violence"
+	violentOffensesViolence: Int
+	"粗暴犯 Violent offenses／傷害 Bodily injury"
+	violentOffensesBodilyInjury: Int
+	"粗暴犯 Violent offenses／傷害致死 Bodily injury resulting in death"
+	violentOffensesBodilyInjuryResultingInDeath: Int
+	"粗暴犯 Violent offenses／脅迫 Intimidation"
+	violentOffensesIntimidation: Int
+	"粗暴犯 Violent offenses／恐喝 Extortion"
+	violentOffensesExtortion: Int
+	"窃盗犯 Larcenous offenses／侵入窃盗 Breaking & entering／theft"
+	larcenousOffensesBreakingEnteringTheft: Int
+	"窃盗犯 Larcenous offenses／非侵入窃盗 Theft without breaking and entering"
+	larcenousOffensesTheftWithoutBreakingAndEntering: Int
+	"知能犯 Intellectual offenses／詐欺 Fraud"
+	intellectualOffensesFraud: Int
+	"知能犯 Intellectual offenses／横領 Embezzlement"
+	intellectualOffensesEmbezzlement: Int
+	"知能犯 Intellectual offenses／偽造 Counterfeiting"
+	intellectualOffensesCounterfeiting: Int
+	"知能犯 Intellectual offenses／汚職 Corruption"
+	intellectualOffensesCorruption: Int
+	"知能犯 Intellectual offenses／背任 Breach of trust"
+	intellectualOffensesBreachOfTrust: Int
+	"風俗犯 Moral offenses／賭博 Gambling"
+	moralOffensesGambling: Int
+	"風俗犯 Moral offenses／わいせつ Indecency"
+	moralOffensesIndecency: Int
+	"風俗犯 Moral offenses／性的姿態撮影等処罰法 Act for the Punishment of Photographing or Filming Sexually Explicit Images"
+	moralOffensesActForThePunishmentOfPhotographingOrFilmingSexuallyExplicitImages: Int
+	"その他 Others／占有離脱物横領 Embezzlement of lost properties"
+	othersEmbezzlementOfLostProperties: Int
+	"その他 Others／公務執行妨害 Obstructing the execution of official duties"
+	othersObstructingTheExecutionOfOfficialDuties: Int
+	"その他 Others／住居侵入 Trespassing"
+	othersTrespassing: Int
+	"その他 Others／盗品等 Stolen properties， etc."
+	othersStolenPropertiesEtc: Int
+	"その他 Others／器物損壊等 Damage or destruction of structure， etc."
+	othersDamageOrDestructionOfStructureEtc: Int
+	"その他 Others／その他 Others"
+	othersOthers: Int
+}
+
+"One row of table 20-11 of the Tokyo Statistical Yearbook of 2024: Criminal Offense Arrests by Kind."
+type TokyoCriminalOffenseArrestsByKind {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"総数 Total"
+	total: Int
+	"凶悪犯 Felonious offenses／殺人 Homicide"
+	feloniousOffensesHomicide: Int
+	"凶悪犯 Felonious offenses／侵入強盗 Breaking & entering／Robbery／殺人 Homicide"
+	feloniousOffensesBreakingEnteringRobberyHomicide: Int
+	"凶悪犯 Felonious offenses／侵入強盗 Breaking & entering／Robbery／傷人 Bodily injury"
+	feloniousOffensesBreakingEnteringRobberyBodilyInjury: Int
+	"凶悪犯 Felonious offenses／侵入強盗 Breaking & entering／Robbery／不同意性交等 Penetrative sexual assault， etc. 2)"
+	feloniousOffensesBreakingEnteringRobberyPenetrativeSexualAssaultEtc: Int
+	"凶悪犯 Felonious offenses／侵入強盗 Breaking & entering／Robbery／普通 Others"
+	feloniousOffensesBreakingEnteringRobberyOthers: Int
+	"凶悪犯 Felonious offenses／非侵入強盗 Robbery without breaking and entering／殺人 Homicide"
+	feloniousOffensesRobberyWithoutBreakingAndEnteringHomicide: Int
+	"凶悪犯 Felonious offenses／非侵入強盗 Robbery without breaking and entering／傷人 Bodily injury"
+	feloniousOffensesRobberyWithoutBreakingAndEnteringBodilyInjury: Int
+	"凶悪犯 Felonious offenses／非侵入強盗 Robbery without breaking and entering／不同意性交等 Penetrative sexual assault， etc. 2)"
+	feloniousOffensesRobberyWithoutBreakingAndEnteringPenetrativeSexualAssaultEtc: Int
+	"凶悪犯 Felonious offenses／非侵入強盗 Robbery without breaking and entering／普通 Others"
+	feloniousOffensesRobberyWithoutBreakingAndEnteringOthers: Int
+	"凶悪犯 Felonious offenses／放火 Arson"
+	feloniousOffensesArson: Int
+	"凶悪犯 Felonious offenses／不同意性交等 Penetrative sexual assault， etc. 2)"
+	feloniousOffensesPenetrativeSexualAssaultEtc: Int
+	"粗暴犯 Violent offenses／凶器準備集合 Unlawful assembly with dangerous weapons"
+	violentOffensesUnlawfulAssemblyWithDangerousWeapons: Int
+	"粗暴犯 Violent offenses／暴行 Violence"
+	violentOffensesViolence: Int
+	"粗暴犯 Violent offenses／傷害 Bodily injury"
+	violentOffensesBodilyInjury: Int
+	"粗暴犯 Violent offenses／傷害致死 Bodily injury resulting in death"
+	violentOffensesBodilyInjuryResultingInDeath: Int
+	"粗暴犯 Violent offenses／脅迫 Intimidation"
+	violentOffensesIntimidation: Int
+	"粗暴犯 Violent offenses／恐喝 Extortion"
+	violentOffensesExtortion: Int
+	"窃盗犯 Larcenous offenses／侵入窃盗 Breaking & entering／theft"
+	larcenousOffensesBreakingEnteringTheft: Int
+	"窃盗犯 Larcenous offenses／非侵入窃盗 Theft without breaking & entering"
+	larcenousOffensesTheftWithoutBreakingEntering: Int
+	"知能犯 Intellectual offenses／詐欺 Fraud"
+	intellectualOffensesFraud: Int
+	"知能犯 Intellectual offenses／横領 Embezzlement"
+	intellectualOffensesEmbezzlement: Int
+	"知能犯 Intellectual offenses／偽造 Counterfeiting"
+	intellectualOffensesCounterfeiting: Int
+	"知能犯 Intellectual offenses／汚職 Corruption"
+	intellectualOffensesCorruption: Int
+	"知能犯 Intellectual offenses／背任 Breach of trust"
+	intellectualOffensesBreachOfTrust: Int
+	"風俗犯 Moral offense／賭博 Gambling"
+	moralOffenseGambling: Int
+	"風俗犯 Moral offense／わいせつ Indecency"
+	moralOffenseIndecency: Int
+	"風俗犯 Moral offense／性的姿態撮影等処罰法 Act for the Punishment of Photographing or Filming Sexually Explicit Images"
+	moralOffenseActForThePunishmentOfPhotographingOrFilmingSexuallyExplicitImages: Int
+	"その他 Others"
+	others: Int
+}
+
+"One row of table 20-12 of the Tokyo Statistical Yearbook of 2024: Juvenile Offenders Arrested or Taken into Custody by Type of Criminal Offense, Education, and Age."
+type TokyoJuvenileOffendersByOffenseEducationAndAge {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"総数 Total"
+	total: Int
+	"包括罪種別 Comprehensive crime type／凶悪犯 Felonious offenses"
+	comprehensiveCrimeTypeFeloniousOffenses: Int
+	"包括罪種別 Comprehensive crime type／粗暴犯 Violent offenses"
+	comprehensiveCrimeTypeViolentOffenses: Int
+	"包括罪種別 Comprehensive crime type／窃盗犯 Larcenous offenses"
+	comprehensiveCrimeTypeLarcenousOffenses: Int
+	"包括罪種別 Comprehensive crime type／知能犯 Intellectual offenses"
+	comprehensiveCrimeTypeIntellectualOffenses: Int
+	"包括罪種別 Comprehensive crime type／風俗犯 Moral offenses"
+	comprehensiveCrimeTypeMoralOffenses: Int
+	"包括罪種別 Comprehensive crime type／その他 Others"
+	comprehensiveCrimeTypeOthers: Int
+	"学職別 Education／小学生 Elementary school students"
+	educationElementarySchoolStudents: Int
+	"学職別 Education／中学生 Junior high school students"
+	educationJuniorHighSchoolStudents: Int
+	"学職別 Education／高校生 High school students"
+	educationHighSchoolStudents: Int
+	"学職別 Education／その他の少年 Others"
+	educationOthers: Int
+	"年齢別 Age／14歳未満 Under 14 years 1)"
+	ageUnder14Years: Int
+	"年齢別 Age／14歳 14 years"
+	age14Years: Int
+	"年齢別 Age／15歳 15 years"
+	age15Years: Int
+	"年齢別 Age／16歳 16 years"
+	age16Years: Int
+	"年齢別 Age／17歳 17 years"
+	age17Years: Int
+	"年齢別 Age／18歳 18 years"
+	age18Years: Int
+	"年齢別 Age／19歳 19 years"
+	age19Years: Int
+}
+
+"One row of table 20-13 of the Tokyo Statistical Yearbook of 2024: Traffic Accidents Caused by Vehicles Resulting in Injury or Death and Persons Killed or Injured in the Accidents."
+type TokyoTrafficAccidentsCausedByVehicles {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"原因"
+	causeJapanese: String
+	"Cause"
+	cause: String
+	"発生件数 Accidents total"
+	accidentsTotal: Int
+	"死傷者数 Killed or injured／総数 Total"
+	killedOrInjuredTotal: Int
+	"死傷者数 Killed or injured／死者 Killed"
+	killedOrInjuredKilled: Int
+	"死傷者数 Killed or injured／重傷者 Serious injury"
+	killedOrInjuredSeriousInjury: Int
+	"死傷者数 Killed or injured／軽傷者 Minor injury"
+	killedOrInjuredMinorInjury: Int
+}
+
+"One row of table 20-14 of the Tokyo Statistical Yearbook of 2024: Traffic Accidents Caused by Pedestrians Resulting in Injury or Death and Persons Killed or Injured in the Accidents."
+type TokyoTrafficAccidentsCausedByPedestrians {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"原因"
+	causeJapanese: String
+	"Cause"
+	cause: String
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"発生件数 Accidents／総数 Total"
+	accidentsTotal: Int
+	"発生件数 Accidents／死亡事故 Killed"
+	accidentsKilled: Int
+	"発生件数 Accidents／重傷事故 Serious injury"
+	accidentsSeriousInjury: Int
+	"発生件数 Accidents／軽傷事故 Minor injury"
+	accidentsMinorInjury: Int
+	"死傷者数 Killed or injured／総数 Total"
+	killedOrInjuredTotal: Int
+	"死傷者数 Killed or injured／死者 Killed"
+	killedOrInjuredKilled: Int
+	"死傷者数 Killed or injured／重傷者 Serious injury"
+	killedOrInjuredSeriousInjury: Int
+	"死傷者数 Killed or injured／軽傷者 Minor injury"
+	killedOrInjuredMinorInjury: Int
+}
+
+"One row of table 20-16 of the Tokyo Statistical Yearbook of 2024: Rescue Operations by Fire Station."
+type TokyoRescueOperationsByFireStation {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Year"
+	year: Int
+	"管轄消防署"
+	fireStationWithJurisdictionJapanese: String
+	"Fire station with jurisdiction"
+	fireStationWithJurisdiction: String
+	"出場件数 Number of dispatches"
+	numberOfDispatches: Int
+	"出場件数 Number of dispatches／うち従事 of which engaged"
+	numberOfDispatchesOfWhichEngaged: Int
+	"救助人員 Persons rescued／総数 Total"
+	personsRescuedTotal: Int
+	"救助人員 Persons rescued／重症 Severe injury"
+	personsRescuedSevereInjury: Int
+	"救助人員 Persons rescued／中等症 Moderate injury"
+	personsRescuedModerateInjury: Int
+	"救助人員 Persons rescued／軽症 Minor injury"
+	personsRescuedMinorInjury: Int
+	"救助人員 Persons rescued／無症 No injury"
+	personsRescuedNoInjury: Int
+	"救助人員 Persons rescued／死亡 Death"
+	personsRescuedDeath: Int
+	"誘導人員 Persons guided to safety"
+	personsGuidedToSafety: Int
+	"出場車両数 Vehicles deployed／総数 Total"
+	vehiclesDeployedTotal: Int
+	"出場車両数 Vehicles deployed／ポンプ車 Pumpers"
+	vehiclesDeployedPumpers: Int
+	"出場車両数 Vehicles deployed／救助車 Rescue trucks"
+	vehiclesDeployedRescueTrucks: Int
+	"出場車両数 Vehicles deployed／化学車 Foam pumpers"
+	vehiclesDeployedFoamPumpers: Int
+	"出場車両数 Vehicles deployed／はしご車 Aerial ladders"
+	vehiclesDeployedAerialLadders: Int
+	"出場車両数 Vehicles deployed／救急車 Ambulances"
+	vehiclesDeployedAmbulances: Int
+	"出場車両数 Vehicles deployed／指揮隊車 Command vans"
+	vehiclesDeployedCommandVans: Int
+	"出場車両数 Vehicles deployed／その他 Others 1)"
+	vehiclesDeployedOthers: Int
+	"従事台数 Vehicles engaged"
+	vehiclesEngaged: Int
+	"出場人員 Persons deployed"
+	personsDeployed: Int
+	"従事人員 Persons engaged"
+	personsEngaged: Int
+}
+
+"One row of table 20-17 of the Tokyo Statistical Yearbook of 2024: Number of Fires by District."
+type TokyoFiresByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Year"
+	year: Int
+	"発生件数 Number of fires／総数 Total"
+	numberOfFiresTotal: Int
+	"発生件数 Number of fires／建物 Buildings"
+	numberOfFiresBuildings: Int
+	"発生件数 Number of fires／車両 Vehicles"
+	numberOfFiresVehicles: Int
+	"発生件数 Number of fires／船舶 Vessels"
+	numberOfFiresVessels: Int
+	"発生件数 Number of fires／林野 Forests"
+	numberOfFiresForests: Int
+	"発生件数 Number of fires／その他 Others"
+	numberOfFiresOthers: Int
+	"被災世帯数 Households damaged／全損 Total destruction"
+	householdsDamagedTotalDestruction: Int
+	"被災世帯数 Households damaged／半損 Significant partial destruction"
+	householdsDamagedSignificantPartialDestruction: Int
+	"被災世帯数 Households damaged／小損 Partial destruction"
+	householdsDamagedPartialDestruction: Int
+	"被災延面積 Total area damaged／建物 Buildings (m2)"
+	totalAreaDamagedBuildingsM2: Int
+	"被災延面積 Total area damaged／林野 Forests (m2)"
+	totalAreaDamagedForestsM2: Int
+	"死傷者 Killed or injured／死者 Killed 1)"
+	killedOrInjuredKilled: Int
+	"死傷者 Killed or injured／傷者 Injured 1)"
+	killedOrInjuredInjured: Int
+	"損害見積額 Estimated amount of loss (千円 in thousands yen)"
+	estimatedAmountOfLossInThousandsYen: Int
+}
+
+"One row of table 20-18 of the Tokyo Statistical Yearbook of 2024: Number of Fires by Cause and Area Burned."
+type TokyoNumberOfFiresByCauseAndAreaBurned {
+	"The number of the row in the table, from 1."
+	row: Int
+	"出火原因"
+	causesOfFireJapanese: String
+	"Causes of fire"
+	causesOfFire: String
+	"出火件数 Number of fires"
+	numberOfFires: Int
+	"焼損面積 Area burned (m2)"
+	areaBurnedM2: Int
+	"焼損棟数 Buildings burned"
+	buildingsBurned: Int
+	"り災世帯数 Households affected"
+	householdsAffected: Int
+}
+
+"One row of table 20-19 of the Tokyo Statistical Yearbook of 2024: Emergency cases by District and Kind."
+type TokyoAmbulanceCallsByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"A mark the yearbook puts on a row to point to a note."
+	mark: String
+	"総数 Total"
+	total: Int
+	"交通事故 Traffic accidents"
+	trafficAccidents: Int
+	"火災事故 Fire accidents"
+	fireAccidents: Int
+	"運動競技事故 Sports accidents"
+	sportsAccidents: Int
+	"自然災害事故 Natural disasters accidents"
+	naturalDisastersAccidents: Int
+	"水難事故 Drowning accidents"
+	drowningAccidents: Int
+	"労働災害事故 Labor accidents"
+	laborAccidents: Int
+	"一般負傷 General injuries"
+	generalInjuries: Int
+	"自損行為 Self-inflicted injuries"
+	selfInflictedInjuries: Int
+	"加害 Assault"
+	assault: Int
+	"急病 Acute illness"
+	acuteIllness: Int
+	"転院搬送 Transported to a different hospital"
+	transportedToADifferentHospital: Int
+	"医師搬送 Doctor transport"
+	doctorTransport: Int
+	"資器材等輸送 Transport of equipment， etc."
+	transportOfEquipmentEtc: Int
+	"その他 Other responses"
+	otherResponses: Int
+}

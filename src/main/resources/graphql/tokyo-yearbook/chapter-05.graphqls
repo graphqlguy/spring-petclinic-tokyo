@@ -1,0 +1,233 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 5. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Post Offices by District. Table 5-1 of the Tokyo Statistical Yearbook of 2024, 5-1 地域別郵便局数等, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as endOfFiscalYear, postOfficesTotal, postOfficesPostOfficesDirectManagement, postOfficesPostalAgencies, mailboxes, stampAndRevenueStampShops.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three wards with the highest
+	endOfFiscalYear. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoPostOfficesByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoPostOfficesByDistrict!]
+
+	"""
+	Acceptance of Ordinary Mail. Table 5-2 of the Tokyo Statistical Yearbook of 2024, 5-2 引受郵便物数, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, total.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoAcceptanceOfOrdinaryMail(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoAcceptanceOfOrdinaryMail!]
+
+	"""
+	Landline, Payphone, and Internet Subscriptions. Table 5-3 of the Tokyo Statistical Yearbook of 2024, 5-3 一般加入電話、公衆電話及びインターネット契約数等, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, numberOfLandlinePhonesTotal, numberOfLandlinePhonesIndividual, numberOfLandlinePhonesEstablishments, percentageOfTelephonesForResidentialUse, payphonesTotal and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoLandlinePayphoneAndInternetSubscriptions(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLandlinePayphoneAndInternetSubscriptions!]
+
+	"""
+	Cable Broadcasting Facilities (TV). Table 5-4 of the Tokyo Statistical Yearbook of 2024, 5-4 有線放送施設数（テレビ）, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, tvBroadcastingFacilitiesTotal, tvBroadcastingFacilitiesRegistered, tvBroadcastingFacilitiesFiled, tvBroadcastingFacilitiesFiledOfWhichGeneralBroadcastsViaCableTransmittedBySmallScaleFacilities.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCableBroadcastingFacilities(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCableBroadcastingFacilities!]
+
+	"""
+	Internet Use. Table 5-5 of the Tokyo Statistical Yearbook of 2024, 5-5 インターネットの利用状況, which has
+	1 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, numberOfRespondentsWeightedAdjusted, internetUseRateSendingAndReceivingEmail, internetUseRateBrowsingPostingOrCreatingUpdatingWebsitesOrBlogs, internetUseRateUsingSocialNetworkingServicesIncludingSnsWithFreeCallingFeatures, internetUseRateUsingOnlineMeetingSystemsForWorkPurpose and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoInternetUse(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoInternetUse!]
+
+}
+
+"One row of table 5-1 of the Tokyo Statistical Yearbook of 2024: Post Offices by District."
+type TokyoPostOfficesByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"郵便局 Post offices／総数 Total"
+	postOfficesTotal: Int
+	"郵便局 Post offices／郵便局(直営) Post offices(direct management)"
+	postOfficesPostOfficesDirectManagement: Int
+	"郵便局 Post offices／簡易郵便局 Postal agencies"
+	postOfficesPostalAgencies: Int
+	"郵便差出箱 Mailboxes"
+	mailboxes: Int
+	"郵便切手類販売所 Stamp and revenue stamp shops"
+	stampAndRevenueStampShops: Int
+}
+
+"One row of table 5-2 of the Tokyo Statistical Yearbook of 2024: Acceptance of Ordinary Mail."
+type TokyoAcceptanceOfOrdinaryMail {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"総数 Total"
+	total: Int
+}
+
+"One row of table 5-3 of the Tokyo Statistical Yearbook of 2024: Landline, Payphone, and Internet Subscriptions."
+type TokyoLandlinePayphoneAndInternetSubscriptions {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"一般加入電話 Number of landline phones／総数 Total"
+	numberOfLandlinePhonesTotal: Int
+	"一般加入電話 Number of landline phones／単独 Individual 1)"
+	numberOfLandlinePhonesIndividual: Int
+	"一般加入電話 Number of landline phones／事業所集団 Establishments"
+	numberOfLandlinePhonesEstablishments: Int
+	"一般加入電話住宅用比率 Percentage of telephones for residential use (%)"
+	percentageOfTelephonesForResidentialUse: Float
+	"公衆電話 Payphones／総数 Total"
+	payphonesTotal: Int
+	"移動体通信サービス加入数 Number of mobile communication service subscriptions／携帯電話 Cellular phones"
+	numberOfMobileCommunicationServiceSubscriptionsCellularPhones: Int
+	"ブロードバンド契約数 Broadband subscriptions／CATV Cable television"
+	broadbandSubscriptionsCatvCableTelevision: Int
+	"ブロードバンド契約数 Broadband subscriptions／DSL Digital subscriber line"
+	broadbandSubscriptionsDslDigitalSubscriberLine: Int
+	"ブロードバンド契約数 Broadband subscriptions／FTTH Fiber to the home"
+	broadbandSubscriptionsFtthFiberToTheHome: Int
+	"ブロードバンド契約数 Broadband subscriptions／BWA Broadband wireless access"
+	broadbandSubscriptionsBwaBroadbandWirelessAccess: Int
+	"ブロードバンド契約数 Broadband subscriptions／3.9-4世代 3.9G／4G LTE(Long-term evolution)"
+	broadbandSubscriptions3_9g4gLteLongTermEvolution: Int
+	"ブロードバンド契約数 Broadband subscriptions／5世代 5G"
+	broadbandSubscriptions5g: Int
+}
+
+"One row of table 5-4 of the Tokyo Statistical Yearbook of 2024: Cable Broadcasting Facilities (TV)."
+type TokyoCableBroadcastingFacilities {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"テレビTV broadcasting facilities／総数 Total"
+	tvBroadcastingFacilitiesTotal: Int
+	"テレビTV broadcasting facilities／登録設備 Registered"
+	tvBroadcastingFacilitiesRegistered: Int
+	"テレビTV broadcasting facilities／届出設備 Filed"
+	tvBroadcastingFacilitiesFiled: Int
+	"テレビTV broadcasting facilities／届出設備 Filed／うち小規模施設特定有線一般放送 of which general broadcasts via cable transmitted by small-scale facilities 1)"
+	tvBroadcastingFacilitiesFiledOfWhichGeneralBroadcastsViaCableTransmittedBySmallScaleFacilities: Int
+}
+
+"One row of table 5-5 of the Tokyo Statistical Yearbook of 2024: Internet Use."
+type TokyoInternetUse {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"集計人数(比重調整後) Number of respondents (Weighted adjusted ) 1)"
+	numberOfRespondentsWeightedAdjusted: Int
+	"インターネット利用率 Internet use rate／電子メールの送受信 Sending and receiving email"
+	internetUseRateSendingAndReceivingEmail: Float
+	"インターネット利用率 Internet use rate／ホームページやブログの閲覧、書き込み、または開設・更新 Browsing／posting， or creating／updating websites or blogs"
+	internetUseRateBrowsingPostingOrCreatingUpdatingWebsitesOrBlogs: Int
+	"インターネット利用率 Internet use rate／ＳＮＳ（無料通話機能を含む）の利用 Using social networking services (Including SNS with free calling features)"
+	internetUseRateUsingSocialNetworkingServicesIncludingSnsWithFreeCallingFeatures: Float
+	"インターネット利用率 Internet use rate／業務目的でのオンライン会議システムの利用 Using online meeting systems for work purpose"
+	internetUseRateUsingOnlineMeetingSystemsForWorkPurpose: Float
+	"インターネット利用率 Internet use rate／動画投稿・共有サイトの利用（ＹｏｕＴｕｂｅ、ニコニコ動画など） Using sites to upload and share videos（YouTube， Niconico， etc.）"
+	internetUseRateYoutubeUsingSitesToUploadAndShareVideosYoutubeNiconicoEtc: Float
+	"インターネット利用率 Internet use rate／オンラインゲームの利用 Using online games"
+	internetUseRateUsingOnlineGames: Int
+	"インターネット利用率 Internet use rate／検索サービスの利用（Google検索、Yahoo!検索など） Using search engines (Google， Yahoo!， etc.)"
+	internetUseRateGoogleYahooUsingSearchEnginesGoogleYahooEtc: Float
+	"インターネット利用率 Internet use rate／新聞社やテレビ局のニュースサイトの閲覧 Browsing newspaper and TV news websites"
+	internetUseRateBrowsingNewspaperAndTvNewsWebsites: Int
+	"インターネット利用率 Internet use rate／ニュース系アプリ・サイトの閲覧 Browsing news applications and websites"
+	internetUseRateBrowsingNewsApplicationsAndWebsites: Float
+	"インターネット利用率 Internet use rate／ファクトチェック団体・関連組織のサイトの閲覧 Browsing websites of fact-checking groups and related organizations"
+	internetUseRateBrowsingWebsitesOfFactCheckingGroupsAndRelatedOrganizations: Float
+	"インターネット利用率 Internet use rate／eラーニング（オンライン授業・学校の補講や演習の課題実施、語学レッスンなど） e-learning (Online classes， supplementary classes， exercise assignments， language lessons， etc.)"
+	internetUseRateELearningOnlineClassesSupplementaryClassesExerciseAssignmentsLanguageLessonsEtc: Float
+	"インターネット利用率 Internet use rate／商品・サービスの購入・取引（計） Purchasing／selling goods or services(Total)"
+	internetUseRatePurchasingSellingGoodsOrServicesTotal: Float
+	"インターネット利用率 Internet use rate／電子政府・電子自治体の利用（電子申請、電子申告、電子届出） Using e-Gov and local e-government systems (Electronic application， filing， and notification)"
+	internetUseRateUsingEGovAndLocalEGovernmentSystemsElectronicApplicationFilingAndNotification: Float
+}

@@ -1,0 +1,779 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 21. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Budget and Settlement by Account (Expenditure). Table 21-1 of the Tokyo Statistical Yearbook of 2024, 21-1 会計別予算、決算額 （歳出）, which has
+	35 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, level, accountJapanese, account, mark, originalBudget and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoBudgetAndSettlementByAccount(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoBudgetAndSettlementByAccount!]
+
+	"""
+	Budget and Settlement by General Account Item. Table 21-2 of the Tokyo Statistical Yearbook of 2024, 21-2 一般会計款別予算、決算額, which has
+	42 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, classificationJapanese, classification, itemJapanese, item, originalBudget and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoBudgetAndSettlementByGeneralAccountItem(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoBudgetAndSettlementByGeneralAccountItem!]
+
+	"""
+	Budgets and Settlements of the Special Accounts. Table 21-3 of the Tokyo Statistical Yearbook of 2024, 21-3 特別会計予算、決算額, which has
+	137 rows. Each row has row, its number in the table, and the columns of the table, such as
+	accountJapanese, account, level, classificationJapanese, classification, originalBudget and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "accountJapanese", order: DESC, limit: 3 returns the three rows with the highest accountJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoBudgetsAndSettlementsOfTheSpecialAccounts(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoBudgetsAndSettlementsOfTheSpecialAccounts!]
+
+	"""
+	Budgets and Settlements of the Public Enterprise Accounts. Table 21-4 of the Tokyo Statistical Yearbook of 2024, 21-4 公営企業会計予算、決算額, which has
+	84 rows. Each row has row, its number in the table, and the columns of the table, such as
+	accountJapanese, account, classification1Japanese, classification1, classification2Japanese, classification2 and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "accountJapanese", order: DESC, limit: 3 returns the three rows with the highest accountJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoBudgetsAndSettlementsOfThePublicEnterpriseAccounts(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoBudgetsAndSettlementsOfThePublicEnterpriseAccounts!]
+
+	"""
+	Settlement of the Ordinary Accounts of Ku, (1) Revenue. Table 21-5 (1) of the Tokyo Statistical Yearbook of 2024, 21-5 区普通会計決算額 (1) 歳入, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as fiscalYear, total, kuTaxes, localTransferTax, interestGrants, dividendGrants and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "fiscalYear", order: DESC, limit: 3 returns the three wards with the highest
+	fiscalYear. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoSettlementOfTheOrdinaryAccountsOfKuRevenue(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoSettlementOfTheOrdinaryAccountsOfKuRevenue!]
+
+	"""
+	Settlement of the Ordinary Accounts of Ku, (2) Expenditure. Table 21-5 (2) of the Tokyo Statistical Yearbook of 2024, 21-5 区普通会計決算額 (2) 歳出, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as fiscalYear, total, kuAssemblies, generalServices, socialWelfare, sanitation and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "fiscalYear", order: DESC, limit: 3 returns the three wards with the highest
+	fiscalYear. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoSettlementOfTheOrdinaryAccountsOfKuExpenditure(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoSettlementOfTheOrdinaryAccountsOfKuExpenditure!]
+
+	"""
+	Settlements of the Ordinary Accounts of Shi, Machi, and Mura, (1) Revenue. Table 21-6 (1) of the Tokyo Statistical Yearbook of 2024, 21-6 市町村普通会計決算額 (1) 歳入, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as fiscalYear, total, localTaxes, localTransferTax, interestGrants, dividendGrants and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "fiscalYear", order: DESC, limit: 3 returns the three wards with the highest
+	fiscalYear. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoSettlementsOfTheOrdinaryAccountsOfShiMachiAndMuraRevenue(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoSettlementsOfTheOrdinaryAccountsOfShiMachiAndMuraRevenue!]
+
+	"""
+	Settlements of the Ordinary Accounts of Shi, Machi, and Mura, (2) Expenditure. Table 21-6 (2) of the Tokyo Statistical Yearbook of 2024, 21-6 市町村普通会計決算額 (2) 歳出, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as fiscalYear, total, assemblies, generalServices, socialWelfare, sanitation and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "fiscalYear", order: DESC, limit: 3 returns the three wards with the highest
+	fiscalYear. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoSettlementsOfTheOrdinaryAccountsOfShiMachiAndMuraExpenditure(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoSettlementsOfTheOrdinaryAccountsOfShiMachiAndMuraExpenditure!]
+
+	"""
+	Metropolitan Taxes Collected, (1) By Tax Item. Table 21-7 (1) of the Tokyo Statistical Yearbook of 2024, 21-7 都税収入済額 (1) 税目別, which has
+	25 rows. Each row has row, its number in the table, and the columns of the table, such as
+	level, taxItemJapanese, taxItem, fy2020, fy2021, fy2022 and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "level", order: DESC, limit: 3 returns the three rows with the highest level.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoMetropolitanTaxesCollectedByTaxItem(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoMetropolitanTaxesCollectedByTaxItem!]
+
+	"""
+	Metropolitan Taxes Collected, (2) By District. Table 21-7 (2) of the Tokyo Statistical Yearbook of 2024, 21-7 都税収入済額 (2) 地域別, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as fy2020, fy2021, fy2022, fy2023, fy2024.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "fy2020", order: DESC, limit: 3 returns the three wards with the highest
+	fy2020. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoMetropolitanTaxRevenueByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoMetropolitanTaxRevenueByDistrict!]
+
+	"""
+	Inhabitant Tax on Individuals Levied by District. Table 21-8 of the Tokyo Statistical Yearbook of 2024, 21-8 地域別個人住民税負担額, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as fiscalYear, inhabitantTaxTotalMillionsYen, inhabitantTaxPrefecturalMillionsYen, inhabitantTaxMunicipalMillionsYen, taxLeviedPerCapitaTotalYen, taxLeviedPerCapitaPrefecturalYen and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "fiscalYear", order: DESC, limit: 3 returns the three wards with the highest
+	fiscalYear. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoInhabitantTaxByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoInhabitantTaxByDistrict!]
+
+	"""
+	Public Assets, (1) Assets Owned by the Tokyo Metropolitan Government. Table 21-9 (1) of the Tokyo Statistical Yearbook of 2024, 21-9 公有財産 (1) 都有, which has
+	7 rows. Each row has row, its number in the table, and the columns of the table, such as
+	typeJapanese, type, classificationJapanese, classification, mark, totalValue and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "typeJapanese", order: DESC, limit: 3 returns the three rows with the highest typeJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoPublicAssetsAssetsOwnedByTheTokyoMetropolitanGovernment(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoPublicAssetsAssetsOwnedByTheTokyoMetropolitanGovernment!]
+
+	"""
+	Public Assets, (2) Assets Owned by Ku. Table 21-9 (2) of the Tokyo Statistical Yearbook of 2024, 21-9 公有財産 (2) 区有, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as endOfFiscalYear, totalValue, administrativeAssetsTotalValue, administrativeAssetsLandAreaM2, administrativeAssetsLandValue, administrativeAssetsBuildingsTotalFloorSpaceM2 and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three wards with the highest
+	endOfFiscalYear. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoPublicAssetsAssetsOwnedByKu(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoPublicAssetsAssetsOwnedByKu!]
+
+}
+
+"One row of table 21-1 of the Tokyo Statistical Yearbook of 2024: Budget and Settlement by Account (Expenditure)."
+type TokyoBudgetAndSettlementByAccount {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"会計階層"
+	level: Int
+	"会計"
+	accountJapanese: String
+	"Account"
+	account: String
+	"マーク Mark"
+	mark: String
+	"当初予算額 Original budget"
+	originalBudget: Int
+	"最終予算額 Final budget 1)"
+	finalBudget: Int
+	"決算額 Settlement"
+	settlement: Int
+}
+
+"One row of table 21-2 of the Tokyo Statistical Yearbook of 2024: Budget and Settlement by General Account Item."
+type TokyoBudgetAndSettlementByGeneralAccountItem {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"款"
+	itemJapanese: String
+	"Item"
+	item: String
+	"当初予算額 Original budget"
+	originalBudget: Int
+	"最終予算額 Final budget 1)"
+	finalBudget: Int
+	"決算額 Settlement"
+	settlement: Int
+}
+
+"One row of table 21-3 of the Tokyo Statistical Yearbook of 2024: Budgets and Settlements of the Special Accounts."
+type TokyoBudgetsAndSettlementsOfTheSpecialAccounts {
+	"The number of the row in the table, from 1."
+	row: Int
+	"会計"
+	accountJapanese: String
+	"Account"
+	account: String
+	"会計階層"
+	level: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"当初予算額 Original budget"
+	originalBudget: Int
+	"最終予算額 Final budget 1)"
+	finalBudget: Int
+	"決算額 Settlement"
+	settlement: Int
+}
+
+"One row of table 21-4 of the Tokyo Statistical Yearbook of 2024: Budgets and Settlements of the Public Enterprise Accounts."
+type TokyoBudgetsAndSettlementsOfThePublicEnterpriseAccounts {
+	"The number of the row in the table, from 1."
+	row: Int
+	"会計"
+	accountJapanese: String
+	"Account"
+	account: String
+	"区分 1"
+	classification1Japanese: String
+	"Classification 1"
+	classification1: String
+	"区分 2"
+	classification2Japanese: String
+	"Classification 2"
+	classification2: String
+	"区分 3"
+	classification3Japanese: String
+	"Classification 3"
+	classification3: String
+	"当初予算額 Original budget"
+	originalBudget: Int
+	"最終予算額 Final budget 1)"
+	finalBudget: Int
+	"決算額 Settlement"
+	settlement: Int
+}
+
+"One row of table 21-5 (1) of the Tokyo Statistical Yearbook of 2024: Settlement of the Ordinary Accounts of Ku, (1) Revenue."
+type TokyoSettlementOfTheOrdinaryAccountsOfKuRevenue {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Fiscal year"
+	fiscalYear: Int
+	"総額 Total"
+	total: Int
+	"特別区税 Ku taxes"
+	kuTaxes: Int
+	"地方譲与税 Local transfer tax"
+	localTransferTax: Int
+	"利子割交付金 Interest grants"
+	interestGrants: Int
+	"配当割交付金等 Dividend grants 1)"
+	dividendGrants: Int
+	"地方消費税交付金 Local consumption tax allocations"
+	localConsumptionTaxAllocations: Int
+	"ゴルフ場利用税交付金 Golf facilities tax allocations"
+	golfFacilitiesTaxAllocations: Int
+	"自動車取得税交付金 Automobile acquisition tax allocations"
+	automobileAcquisitionTaxAllocations: Int
+	"自動車税環境性能割交付金 Motor vehicle tax (environmental excite)"
+	motorVehicleTaxEnvironmentalExcite: Int
+	"地方特例交付金等 Special local grants"
+	specialLocalGrants: Int
+	"特別区財政調整交付金 Finance adjustment grants for ku"
+	financeAdjustmentGrantsForKu: Int
+	"交通安全対策特別交付金 Special grants for traffic safety measures"
+	specialGrantsForTrafficSafetyMeasures: Int
+	"分担金及び負担金 Beneficiary contribution"
+	beneficiaryContribution: Int
+	"使用料 Facility use charges"
+	facilityUseCharges: Int
+	"手数料 Fees"
+	fees: Int
+	"国庫支出金 National treasury disbursements"
+	nationalTreasuryDisbursements: Int
+	"都支出金 Metropolitan disbursements"
+	metropolitanDisbursements: Int
+	"財産収入 Revenue from property"
+	revenueFromProperty: Int
+	"寄附金 Contributions"
+	contributions: Int
+	"繰入金 Funds transferred"
+	fundsTransferred: Int
+	"繰越金 Balance brought forward"
+	balanceBroughtForward: Int
+	"諸収入 Miscellaneous"
+	miscellaneous: Int
+	"地方債 Municipal bonds"
+	municipalBonds: Int
+}
+
+"One row of table 21-5 (2) of the Tokyo Statistical Yearbook of 2024: Settlement of the Ordinary Accounts of Ku, (2) Expenditure."
+type TokyoSettlementOfTheOrdinaryAccountsOfKuExpenditure {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Fiscal year"
+	fiscalYear: Int
+	"総額 Total"
+	total: Int
+	"議会費 Ku assemblies"
+	kuAssemblies: Int
+	"総務費 General services"
+	generalServices: Int
+	"民生費 Social welfare"
+	socialWelfare: Int
+	"衛生費 Sanitation"
+	sanitation: Int
+	"労働費 Labor"
+	labor: Int
+	"農林水産業費 Agriculture， forestry and fisheries"
+	agricultureForestryAndFisheries: Int
+	"商工費 Commerce and industry"
+	commerceAndIndustry: Int
+	"土木費 Civil engineering works"
+	civilEngineeringWorks: Int
+	"消防費 Fire fighting"
+	fireFighting: Int
+	"教育費 Education"
+	education: Int
+	"災害復旧費 Disaster restoration"
+	disasterRestoration: Int
+	"公債費 Debt services"
+	debtServices: Int
+	"諸支出金 Miscellaneous"
+	miscellaneous: Int
+}
+
+"One row of table 21-6 (1) of the Tokyo Statistical Yearbook of 2024: Settlements of the Ordinary Accounts of Shi, Machi, and Mura, (1) Revenue."
+type TokyoSettlementsOfTheOrdinaryAccountsOfShiMachiAndMuraRevenue {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Fiscal year"
+	fiscalYear: Int
+	"総額 Total"
+	total: Int
+	"地方税 Local taxes"
+	localTaxes: Int
+	"地方譲与税 Local transfer tax"
+	localTransferTax: Int
+	"利子割交付金 Interest grants"
+	interestGrants: Int
+	"配当割交付金等 Dividend grants 1)"
+	dividendGrants: Int
+	"地方消費税交付金 Local consumption tax allocations"
+	localConsumptionTaxAllocations: Int
+	"ゴルフ場利用税交付金 Golf facilities tax allocations"
+	golfFacilitiesTaxAllocations: Int
+	"自動車取得税交付金 Automobile acquisition tax allocations"
+	automobileAcquisitionTaxAllocations: Int
+	"自動車税環境性能割交付金 Motor vehicle tax (environmental excite)"
+	motorVehicleTaxEnvironmentalExcite: Int
+	"法人事業税交付金 Corporate business tax allocations"
+	corporateBusinessTaxAllocations: Int
+	"地方特例交付金等 Special local grants"
+	specialLocalGrants: Int
+	"地方交付税 Local allocation tax"
+	localAllocationTax: Int
+	"交通安全対策特別交付金 Special grants for traffic safety measures"
+	specialGrantsForTrafficSafetyMeasures: Int
+	"分担金及び負担金 Beneficiary contribution"
+	beneficiaryContribution: Int
+	"使用料 Facility use charges"
+	facilityUseCharges: Int
+	"手数料 Fees"
+	fees: Int
+	"国庫支出金 National treasury disbursements"
+	nationalTreasuryDisbursements: Int
+	"国有提供施設等所在市町村助成交付金 Subsidies to municipalities where national facilities are located"
+	subsidiesToMunicipalitiesWhereNationalFacilitiesAreLocated: Int
+	"都支出金 Metropolitan disbursements"
+	metropolitanDisbursements: Int
+	"財産収入 Revenue from property"
+	revenueFromProperty: Int
+	"寄附金 Contributions"
+	contributions: Int
+	"繰入金 Funds transferred"
+	fundsTransferred: Int
+	"繰越金 Balance brought forward"
+	balanceBroughtForward: Int
+	"諸収入 Miscellaneous"
+	miscellaneous: Int
+	"地方債 Municipal bonds"
+	municipalBonds: Int
+}
+
+"One row of table 21-6 (2) of the Tokyo Statistical Yearbook of 2024: Settlements of the Ordinary Accounts of Shi, Machi, and Mura, (2) Expenditure."
+type TokyoSettlementsOfTheOrdinaryAccountsOfShiMachiAndMuraExpenditure {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Fiscal year"
+	fiscalYear: Int
+	"総額 Total"
+	total: Int
+	"議会費 Assemblies"
+	assemblies: Int
+	"総務費 General services"
+	generalServices: Int
+	"民生費 Social welfare"
+	socialWelfare: Int
+	"衛生費 Sanitation"
+	sanitation: Int
+	"労働費 Labor"
+	labor: Int
+	"農林水産業費 Agriculture， forestry and fisheries"
+	agricultureForestryAndFisheries: Int
+	"商工費 Commerce and industry"
+	commerceAndIndustry: Int
+	"土木費 Civil engineering works"
+	civilEngineeringWorks: Int
+	"消防費 Fire fighting"
+	fireFighting: Int
+	"教育費 Education"
+	education: Int
+	"災害復旧費 Disaster restoration"
+	disasterRestoration: Int
+	"公債費 Debt services"
+	debtServices: Int
+	"諸支出金 Miscellaneous"
+	miscellaneous: Int
+}
+
+"One row of table 21-7 (1) of the Tokyo Statistical Yearbook of 2024: Metropolitan Taxes Collected, (1) By Tax Item."
+type TokyoMetropolitanTaxesCollectedByTaxItem {
+	"The number of the row in the table, from 1."
+	row: Int
+	"税目階層"
+	level: Int
+	"税目"
+	taxItemJapanese: String
+	"Tax item"
+	taxItem: String
+	"令和2年度 FY 2020"
+	fy2020: Int
+	"令和3年度 FY 2021"
+	fy2021: Int
+	"令和4年度 FY 2022"
+	fy2022: Int
+	"令和5年度 FY 2023"
+	fy2023: Int
+	"令和6年度 FY 2024"
+	fy2024: Int
+}
+
+"One row of table 21-7 (2) of the Tokyo Statistical Yearbook of 2024: Metropolitan Taxes Collected, (2) By District."
+type TokyoMetropolitanTaxRevenueByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"A mark the yearbook puts on a row to point to a note."
+	mark: String
+	"令和2年度 FY 2020"
+	fy2020: Int
+	"令和3年度 FY 2021"
+	fy2021: Int
+	"令和4年度 FY 2022"
+	fy2022: Int
+	"令和5年度 FY 2023"
+	fy2023: Int
+	"令和6年度 FY 2024"
+	fy2024: Int
+}
+
+"One row of table 21-8 of the Tokyo Statistical Yearbook of 2024: Inhabitant Tax on Individuals Levied by District."
+type TokyoInhabitantTaxByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Fiscal year"
+	fiscalYear: Int
+	"住民税負担額 (百万円) Inhabitant tax／計 Total (millions yen)"
+	inhabitantTaxTotalMillionsYen: Int
+	"住民税負担額 (百万円) Inhabitant tax／道府県民税分 Prefectural (millions yen)"
+	inhabitantTaxPrefecturalMillionsYen: Int
+	"住民税負担額 (百万円) Inhabitant tax／市町村民税分 Municipal (millions yen)"
+	inhabitantTaxMunicipalMillionsYen: Int
+	"1人当たり負担額 (円) Tax levied per capita／計 Total (yen)"
+	taxLeviedPerCapitaTotalYen: Int
+	"1人当たり負担額 (円) Tax levied per capita／道府県民税分 Prefectural (yen)"
+	taxLeviedPerCapitaPrefecturalYen: Int
+	"1人当たり負担額 (円) Tax levied per capita／市町村民税分 Municipal (yen)"
+	taxLeviedPerCapitaMunicipalYen: Int
+	"1世帯当たり負担額 (円) Tax levied per household／計 Total (yen)"
+	taxLeviedPerHouseholdTotalYen: Int
+	"1世帯当たり負担額 (円) Tax levied per household／道府県民税分 Prefectural (yen)"
+	taxLeviedPerHouseholdPrefecturalYen: Int
+	"1世帯当たり負担額 (円) Tax levied per household／市町村民税分 Municipal (yen)"
+	taxLeviedPerHouseholdMunicipalYen: Int
+}
+
+"One row of table 21-9 (1) of the Tokyo Statistical Yearbook of 2024: Public Assets, (1) Assets Owned by the Tokyo Metropolitan Government."
+type TokyoPublicAssetsAssetsOwnedByTheTokyoMetropolitanGovernment {
+	"The number of the row in the table, from 1."
+	row: Int
+	"種類"
+	typeJapanese: String
+	"Type"
+	type: String
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"マーク Mark"
+	mark: String
+	"総額 Total value"
+	totalValue: Int
+	"土地 Land／面積 Area(m2)"
+	landAreaM2: Int
+	"土地 Land／価格 Value"
+	landValue: Int
+	"建物 Buildings／延面積 Total floor space(m2)"
+	buildingsTotalFloorSpaceM2: Int
+	"建物 Buildings／価格 Value"
+	buildingsValue: Int
+	"工作物 Structures"
+	structures: Int
+	"立木 Timber"
+	timber: Int
+	"船舶 Ships"
+	ships: Int
+	"航空機 Aircraft"
+	aircraft: Int
+	"浮標、浮さん橋、浮ドック Buoys， floating piers and docks"
+	buoysFloatingPiersAndDocks: Int
+	"地上権等 Surface rights， etc."
+	surfaceRightsEtc: Int
+	"特許権等 Patent rights， etc."
+	patentRightsEtc: Int
+	"株式等 Securities， etc."
+	securitiesEtc: Int
+	"出資による権利 Rights based on investments"
+	rightsBasedOnInvestments: Int
+	"不動産の信託の受益権 Real estate trust beneficiary rights"
+	realEstateTrustBeneficiaryRights: Int
+}
+
+"One row of table 21-9 (2) of the Tokyo Statistical Yearbook of 2024: Public Assets, (2) Assets Owned by Ku."
+type TokyoPublicAssetsAssetsOwnedByKu {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"A mark the yearbook puts on a row to point to a note."
+	mark: String
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"総額 Total value"
+	totalValue: Int
+	"行政財産 Administrative assets／総額 Total value"
+	administrativeAssetsTotalValue: Int
+	"行政財産 Administrative assets／土地 Land／面積 Area(m2)"
+	administrativeAssetsLandAreaM2: Int
+	"行政財産 Administrative assets／土地 Land／価格 Value"
+	administrativeAssetsLandValue: Int
+	"行政財産 Administrative assets／建物 Buildings／延面積 Total floor space(m2)"
+	administrativeAssetsBuildingsTotalFloorSpaceM2: Int
+	"行政財産 Administrative assets／建物 Buildings／価格 Value"
+	administrativeAssetsBuildingsValue: Int
+	"行政財産 Administrative assets／工作物 Structures"
+	administrativeAssetsStructures: Int
+	"行政財産 Administrative assets／有価証券、出資金等 Securities and investments， etc."
+	administrativeAssetsSecuritiesAndInvestmentsEtc: Int
+	"普通財産 Non-administrative assets／総額 Total value"
+	nonAdministrativeAssetsTotalValue: Int
+	"普通財産 Non-administrative assets／土地 Land／面積 Area(m2)"
+	nonAdministrativeAssetsLandAreaM2: Int
+	"普通財産 Non-administrative assets／土地 Land／価格 Value"
+	nonAdministrativeAssetsLandValue: Int
+	"普通財産 Non-administrative assets／建物 Buildings／延面積 Total floor space (m2)"
+	nonAdministrativeAssetsBuildingsTotalFloorSpaceM2: Int
+	"普通財産 Non-administrative assets／建物 Buildings／価格 Value"
+	nonAdministrativeAssetsBuildingsValue: Int
+	"普通財産 Non-administrative assets／工作物 Structures"
+	nonAdministrativeAssetsStructures: Int
+	"普通財産 Non-administrative assets／有価証券、出資金等 Securities and investments， etc."
+	nonAdministrativeAssetsSecuritiesAndInvestmentsEtc: Int
+}

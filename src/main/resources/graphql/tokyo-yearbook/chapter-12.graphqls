@@ -1,0 +1,660 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 12. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Wholesale and Retail Trade Establishments, Employees, Annual Sales of Goods, and Sales Floor Spaces by District. Table 12-1 of the Tokyo Statistical Yearbook of 2024, 12-1 卸売業、小売業の地域別事業所数、従業者数、年間商品販売額及び売場面積, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as totalNumberOfEstablishments, totalNumberOfEmployees, totalAnnualSalesOfGoods, wholesaleTradeNumberOfEstablishments, wholesaleTradeNumberOfEmployees, wholesaleTradeAnnualSalesOfGoods and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "totalNumberOfEstablishments", order: DESC, limit: 3 returns the three wards with the highest
+	totalNumberOfEstablishments. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoWholesaleAndRetailByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoWholesaleAndRetailByDistrict!]
+
+	"""
+	Wholesale and Retail Trade Establishments by District and Industry Group. Table 12-2 of the Tokyo Statistical Yearbook of 2024, 12-2 卸売業、小売業の地域、産業小分類別事業所数, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as numberOfEstablishmentsTotal, wholesaleTradeTotal, wholesaleTradeWholesaleTradeGeneralMerchandise, wholesaleTradeTextileProductsExceptApparelAccessoriesAndNotions, wholesaleTradeApparel, wholesaleTradeApparelAccessoriesAndNotions and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "numberOfEstablishmentsTotal", order: DESC, limit: 3 returns the three wards with the highest
+	numberOfEstablishmentsTotal. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoShopsByKindAndDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoShopsByKindAndDistrict!]
+
+	"""
+	Large-scale Retail Store Sales, (1) Department Stores. Table 12-3 (1) of the Tokyo Statistical Yearbook of 2024, 12-3 大型小売店販売額 (1) 百貨店, which has
+	17 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, numberOfEstablishmentsStores, businessDaysDays, numberOfEmployeesPersons and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoLargeScaleRetailStoreSalesDepartmentStores(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLargeScaleRetailStoreSalesDepartmentStores!]
+
+	"""
+	Large-scale Retail Store Sales, (2) Supermarkets. Table 12-3 (2) of the Tokyo Statistical Yearbook of 2024, 12-3 大型小売店販売額 (2) ス－パ－, which has
+	17 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, numberOfEstablishmentsStores, businessDaysDays, numberOfEmployeesPersons and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoLargeScaleRetailStoreSalesSupermarkets(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLargeScaleRetailStoreSalesSupermarkets!]
+
+	"""
+	Indices of Tertiary Industry Activity. Table 12-4 of the Tokyo Statistical Yearbook of 2024, 12-4 第３次産業活動指数, which has
+	18 rows. Each row has row, its number in the table, and the columns of the table, such as
+	yearAndKindJapanese, yearAndKind, monthJapanese, month, tertiaryIndustry, tertiaryIndustryElectricityGasHeatSupplyAndWater and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "yearAndKindJapanese", order: DESC, limit: 3 returns the three rows with the highest yearAndKindJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoIndicesOfTertiaryIndustryActivity(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoIndicesOfTertiaryIndustryActivity!]
+
+	"""
+	Value of Foreign Trade. Table 12-5 of the Tokyo Statistical Yearbook of 2024, 12-5 輸出入額, which has
+	17 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, tokyoSeaportExports, tokyoSeaportImports, hanedaAirportExports and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoValueOfForeignTrade(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoValueOfForeignTrade!]
+
+	"""
+	Value of Imports and Exports by Selected Country. Table 12-6 of the Tokyo Statistical Yearbook of 2024, 12-6 国別輸出入額, which has
+	55 rows. Each row has row, its number in the table, and the columns of the table, such as
+	level, countryJapanese, country, mark, tokyoSeaportExports, tokyoSeaportImports and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "level", order: DESC, limit: 3 returns the three rows with the highest level.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoValueOfImportsAndExportsBySelectedCountry(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoValueOfImportsAndExportsBySelectedCountry!]
+
+	"""
+	Value of Imports and Exports by Selected Commodity, (1) Exports. Table 12-7 (1) of the Tokyo Statistical Yearbook of 2024, 12-7 主要品目別輸出入額 (1) 輸出, which has
+	48 rows. Each row has row, its number in the table, and the columns of the table, such as
+	item1Japanese, item1, item2Japanese, item2, item3Japanese, item3 and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "item1Japanese", order: DESC, limit: 3 returns the three rows with the highest item1Japanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoValueOfImportsAndExportsBySelectedCommodityExports(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoValueOfImportsAndExportsBySelectedCommodityExports!]
+
+	"""
+	Value of Imports and Exports by Selected Commodity, (2) Imports. Table 12-7 (2) of the Tokyo Statistical Yearbook of 2024, 12-7 主要品目別輸出入額 (2) 輸入, which has
+	46 rows. Each row has row, its number in the table, and the columns of the table, such as
+	item1Japanese, item1, item2Japanese, item2, item3Japanese, item3 and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "item1Japanese", order: DESC, limit: 3 returns the three rows with the highest item1Japanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoValueOfImportsAndExportsBySelectedCommodityImports(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoValueOfImportsAndExportsBySelectedCommodityImports!]
+
+	"""
+	Volume of Entering and Leaving Cargoes by Kind of Goods (Harbors of Tokyo Islands). Table 12-8 of the Tokyo Statistical Yearbook of 2024, 12-8 品種別出入貨物量（島しょ港湾）, which has
+	28 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, classificationJapanese, classification, goodsJapanese, goods, total and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoVolumeOfEnteringAndLeavingCargoesByKindOfGoods(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoVolumeOfEnteringAndLeavingCargoesByKindOfGoods!]
+
+}
+
+"One row of table 12-1 of the Tokyo Statistical Yearbook of 2024: Wholesale and Retail Trade Establishments, Employees, Annual Sales of Goods, and Sales Floor Spaces by District."
+type TokyoWholesaleAndRetailByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"総数 Total／事業所数 Number of establishments"
+	totalNumberOfEstablishments: Int
+	"総数 Total／従業者数 Number of employees"
+	totalNumberOfEmployees: Int
+	"総数 Total／年間商品販売額 Annual sales of goods"
+	totalAnnualSalesOfGoods: Int
+	"卸売業 Wholesale trade／事業所数 Number of establishments"
+	wholesaleTradeNumberOfEstablishments: Int
+	"卸売業 Wholesale trade／従業者数 Number of employees"
+	wholesaleTradeNumberOfEmployees: Int
+	"卸売業 Wholesale trade／年間商品販売額 Annual sales of goods"
+	wholesaleTradeAnnualSalesOfGoods: Int
+	"小売業 Retail trade／事業所数 Number of establishments"
+	retailTradeNumberOfEstablishments: Int
+	"小売業 Retail trade／従業者数 Number of employees"
+	retailTradeNumberOfEmployees: Int
+	"小売業 Retail trade／年間商品販売額 Annual sales of goods"
+	retailTradeAnnualSalesOfGoods: Int
+	"小売業 Retail trade／売場面積 Sales floor space (m2)"
+	retailTradeSalesFloorSpaceM2: Int
+}
+
+"One row of table 12-2 of the Tokyo Statistical Yearbook of 2024: Wholesale and Retail Trade Establishments by District and Industry Group."
+type TokyoShopsByKindAndDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"事業所総数／Number of establishments Total"
+	numberOfEstablishmentsTotal: Int
+	"卸売業 Wholesale trade／計 Total"
+	wholesaleTradeTotal: Int
+	"卸売業 Wholesale trade／各種商品卸売業 Wholesale trade， general merchandise"
+	wholesaleTradeWholesaleTradeGeneralMerchandise: Int
+	"卸売業 Wholesale trade／繊維品卸売業 (衣服、身の回り品を除く) Textile products (except apparel， accessories and notions)"
+	wholesaleTradeTextileProductsExceptApparelAccessoriesAndNotions: Int
+	"卸売業 Wholesale trade／衣服卸売業 Apparel"
+	wholesaleTradeApparel: Int
+	"卸売業 Wholesale trade／身の回り品卸売業 Apparel accessories and notions"
+	wholesaleTradeApparelAccessoriesAndNotions: Int
+	"卸売業 Wholesale trade／農畜産物・水産物卸売業 Agricultural， animal and poultry farm and aquatic products"
+	wholesaleTradeAgriculturalAnimalAndPoultryFarmAndAquaticProducts: Int
+	"卸売業 Wholesale trade／食料・飲料卸売業 Food and beverages"
+	wholesaleTradeFoodAndBeverages: Int
+	"卸売業 Wholesale trade／建築材料卸売業 Building materials"
+	wholesaleTradeBuildingMaterials: Int
+	"卸売業 Wholesale trade／化学製品卸売業 Chemicals and related products"
+	wholesaleTradeChemicalsAndRelatedProducts: Int
+	"卸売業 Wholesale trade／石油・鉱物卸売業 Petroleum and minerals"
+	wholesaleTradePetroleumAndMinerals: Int
+	"卸売業 Wholesale trade／鉄鋼製品卸売業 Iron and steel products"
+	wholesaleTradeIronAndSteelProducts: Int
+	"卸売業 Wholesale trade／非鉄金属卸売業 Non-ferrous metals"
+	wholesaleTradeNonFerrousMetals: Int
+	"卸売業 Wholesale trade／再生資源卸売業 Recycled material"
+	wholesaleTradeRecycledMaterial: Int
+	"卸売業 Wholesale trade／産業機械器具卸売業 Industry machinery and equipment"
+	wholesaleTradeIndustryMachineryAndEquipment: Int
+	"卸売業 Wholesale trade／自動車卸売業 Motor vehicles"
+	wholesaleTradeMotorVehicles: Int
+	"卸売業 Wholesale trade／電気機械器具卸売業 Electrical machinery， equipment and supplies"
+	wholesaleTradeElectricalMachineryEquipmentAndSupplies: Int
+	"卸売業 Wholesale trade／その他の機械器具卸売業 Miscellaneous machinery and equipment"
+	wholesaleTradeMiscellaneousMachineryAndEquipment: Int
+	"卸売業 Wholesale trade／家具・建具・じゅう器等卸売業 Furniture， fixtures and house furnishings"
+	wholesaleTradeFurnitureFixturesAndHouseFurnishings: Int
+	"卸売業 Wholesale trade／医薬品・化粧品等卸売業 Drugs and toiletries"
+	wholesaleTradeDrugsAndToiletries: Int
+	"卸売業 Wholesale trade／紙・紙製品卸売業 Paper and paper products"
+	wholesaleTradePaperAndPaperProducts: Int
+	"卸売業 Wholesale trade／他に分類されない卸売業 Other products， n.e.c."
+	wholesaleTradeOtherProductsNEC: Int
+	"小売業 Retail trade／計 Total"
+	retailTradeTotal: Int
+	"小売業 Retail trade／百貨店、総合スーパー Department stores and general merchandise supermarkets"
+	retailTradeDepartmentStoresAndGeneralMerchandiseSupermarkets: Int
+	"小売業 Retail trade／その他の各種商品小売業 (従業者が常時50人未満のもの) Miscellaneous retail trade， general merchandise (with less than 50 employees)"
+	retailTrade50MiscellaneousRetailTradeGeneralMerchandiseWithLessThan50Employees: Int
+	"小売業 Retail trade／呉服・服地・寝具小売業 Dry goods， cloth and bedding stores"
+	retailTradeDryGoodsClothAndBeddingStores: Int
+	"小売業 Retail trade／男子服小売業 Men's clothing stores"
+	retailTradeMenSClothingStores: Int
+	"小売業 Retail trade／婦人・子供服小売業 Women's and children's clothing stores"
+	retailTradeWomenSAndChildrenSClothingStores: Int
+	"小売業 Retail trade／靴・履物小売業 Footwear stores"
+	retailTradeFootwearStores: Int
+	"小売業 Retail trade／その他の織物・衣服・身の回り品小売業 Miscellaneous dry goods， apparel and apparel accessories stores"
+	retailTradeMiscellaneousDryGoodsApparelAndApparelAccessoriesStores: Int
+	"小売業 Retail trade／各種食料品小売業 Grocery stores"
+	retailTradeGroceryStores: Int
+	"小売業 Retail trade／野菜・果実小売業 Vegetable and fruit stores"
+	retailTradeVegetableAndFruitStores: Int
+	"小売業 Retail trade／食肉小売業 Meat and poultry stores"
+	retailTradeMeatAndPoultryStores: Int
+	"小売業 Retail trade／鮮魚小売業 Fresh fish stores"
+	retailTradeFreshFishStores: Int
+	"小売業 Retail trade／酒小売業 Liquor stores"
+	retailTradeLiquorStores: Int
+	"小売業 Retail trade／菓子・パン小売業 Confectioneries and bakeries"
+	retailTradeConfectioneriesAndBakeries: Int
+	"小売業 Retail trade／その他の飲食料品小売業 Retail food and beverage stores， n.e.c."
+	retailTradeRetailFoodAndBeverageStoresNEC: Int
+	"小売業 Retail trade／自動車小売業 Motor vehicle stores"
+	retailTradeMotorVehicleStores: Int
+	"小売業 Retail trade／自転車小売業 Bicycle stores"
+	retailTradeBicycleStores: Int
+	"小売業 Retail trade／機械器具小売業 (自動車、自転車を除く) Appliance stores， except motorcycles and bicycles"
+	retailTradeApplianceStoresExceptMotorcyclesAndBicycles: Int
+	"小売業 Retail trade／家具・建具・畳小売業 Furniture， fixture and \"Tatami\" mat stores"
+	retailTradeFurnitureFixtureAndTatamiMatStores: Int
+	"小売業 Retail trade／じゅう器小売業 Household utensil stores"
+	retailTradeHouseholdUtensilStores: Int
+	"小売業 Retail trade／医薬品・化粧品小売業 Drug and toiletry stores"
+	retailTradeDrugAndToiletryStores: Int
+	"小売業 Retail trade／農耕用品小売業 Farming and gardening supply stores"
+	retailTradeFarmingAndGardeningSupplyStores: Int
+	"小売業 Retail trade／燃料小売業 Fuel stores"
+	retailTradeFuelStores: Int
+	"小売業 Retail trade／書籍・文房具小売業 Book and stationery stores"
+	retailTradeBookAndStationeryStores: Int
+	"小売業 Retail trade／スポーツ用品・がん具・娯楽用品・楽器小売業 Sporting goods， toy， amusement goods and musical instrument stores"
+	retailTradeSportingGoodsToyAmusementGoodsAndMusicalInstrumentStores: Int
+	"小売業 Retail trade／写真機・時計・眼鏡小売業 Camera， watch and spectacles stores"
+	retailTradeCameraWatchAndSpectaclesStores: Int
+	"小売業 Retail trade／他に分類されない小売業 Retail trade， n.e.c."
+	retailTradeRetailTradeNEC: Int
+	"小売業 Retail trade／通信販売・訪問販売小売業 Mail order houses and door-to-door sales"
+	retailTradeMailOrderHousesAndDoorToDoorSales: Int
+	"小売業 Retail trade／自動販売機による小売業 Vending machine sales"
+	retailTradeVendingMachineSales: Int
+	"小売業 Retail trade／その他の無店舗小売業 Miscellaneous nonstore retailers"
+	retailTradeMiscellaneousNonstoreRetailers: Int
+}
+
+"One row of table 12-3 (1) of the Tokyo Statistical Yearbook of 2024: Large-scale Retail Store Sales, (1) Department Stores."
+type TokyoLargeScaleRetailStoreSalesDepartmentStores {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"事業所数 (店) Number of Establishments (stores) 1)"
+	numberOfEstablishmentsStores: Int
+	"営業日数 (日) Business Days (days)"
+	businessDaysDays: Float
+	"従業者数 (人) Number of Employees (persons) 1)"
+	numberOfEmployeesPersons: Int
+	"売場面積 Sales Floor Area (1000m2) 1)"
+	salesFloorArea1000m2: Int
+	"販売額 Sales／総額 Total"
+	salesTotal: Int
+	"販売額 Sales／紳士服・洋品 Men's Clothes"
+	salesMenSClothes: Int
+	"販売額 Sales／婦人・子供服・洋品 Women's and Children's Clothes"
+	salesWomenSAndChildrenSClothes: Int
+	"販売額 Sales／その他の衣料品 Other Clothing"
+	salesOtherClothing: Int
+	"販売額 Sales／身の回り品 Accessories"
+	salesAccessories: Int
+	"販売額 Sales／飲食料品 Food and Beverages"
+	salesFoodAndBeverages: Int
+	"販売額 Sales／家具 Furniture"
+	salesFurniture: Int
+	"販売額 Sales／家庭用電気機械器具 Household Electric Appliances"
+	salesHouseholdElectricAppliances: Int
+	"販売額 Sales／家庭用品 Household Equipment"
+	salesHouseholdEquipment: Int
+	"販売額 Sales／その他の商品 Others"
+	salesOthers: Int
+	"販売額 Sales／食堂・喫茶 Restaurants and Cafe"
+	salesRestaurantsAndCafe: Int
+	"商品券 Gift Certificate"
+	giftCertificate: Int
+}
+
+"One row of table 12-3 (2) of the Tokyo Statistical Yearbook of 2024: Large-scale Retail Store Sales, (2) Supermarkets."
+type TokyoLargeScaleRetailStoreSalesSupermarkets {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"事業所数 (店) Number of Establishments (stores) 1)"
+	numberOfEstablishmentsStores: Int
+	"営業日数 (日) Business Days (days)"
+	businessDaysDays: Float
+	"従業者数 (人) Number of Employees (persons) 1)"
+	numberOfEmployeesPersons: Int
+	"売場面積 Sales Floor Area (1000m2) 1)"
+	salesFloorArea1000m2: Int
+	"販売額 Sales／総額 Total"
+	salesTotal: Int
+	"販売額 Sales／紳士服・洋品 Men's Clothes"
+	salesMenSClothes: Int
+	"販売額 Sales／婦人・子供服・洋品 Women's and Children's Clothes"
+	salesWomenSAndChildrenSClothes: Int
+	"販売額 Sales／その他の衣料品 Other Clothing"
+	salesOtherClothing: Int
+	"販売額 Sales／身の回り品 Accessories"
+	salesAccessories: Int
+	"販売額 Sales／飲食料品 Food and Beverages"
+	salesFoodAndBeverages: Int
+	"販売額 Sales／家具 Furniture"
+	salesFurniture: Int
+	"販売額 Sales／家庭用電気機械器具 Household Electric Appliances"
+	salesHouseholdElectricAppliances: Int
+	"販売額 Sales／家庭用品 Household Equipment"
+	salesHouseholdEquipment: Int
+	"販売額 Sales／その他の商品 Others"
+	salesOthers: Int
+	"販売額 Sales／食堂・喫茶 Restaurants and Cafe"
+	salesRestaurantsAndCafe: Int
+	"商品券 Gift Certificate"
+	giftCertificate: Int
+}
+
+"One row of table 12-4 of the Tokyo Statistical Yearbook of 2024: Indices of Tertiary Industry Activity."
+type TokyoIndicesOfTertiaryIndustryActivity {
+	"The number of the row in the table, from 1."
+	row: Int
+	"年次および種類"
+	yearAndKindJapanese: String
+	"Year and kind"
+	yearAndKind: String
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"第3次産業総合 Tertiary industry"
+	tertiaryIndustry: Float
+	"第3次産業総合 Tertiary industry／電気・ガス・熱供給・水道業 Electricity， gas， heat supply and water"
+	tertiaryIndustryElectricityGasHeatSupplyAndWater: Float
+	"第3次産業総合 Tertiary industry／情報通信業 Information and communications"
+	tertiaryIndustryInformationAndCommunications: Float
+	"第3次産業総合 Tertiary industry／運輸業、郵便業 Transport and postal activities"
+	tertiaryIndustryTransportAndPostalActivities: Float
+	"第3次産業総合 Tertiary industry／卸売業 Wholesale trade"
+	tertiaryIndustryWholesaleTrade: Float
+	"第3次産業総合 Tertiary industry／金融業、保険業 Finance and insurance"
+	tertiaryIndustryFinanceAndInsurance: Float
+	"第3次産業総合 Tertiary industry／物品賃貸業 (自動車賃貸業を含む) Goods rental and leasing (include automobile rental and leasing)"
+	tertiaryIndustryGoodsRentalAndLeasingIncludeAutomobileRentalAndLeasing: Float
+	"第3次産業総合 Tertiary industry／事業者向け関連サービス Business-related services"
+	tertiaryIndustryBusinessRelatedServices: Float
+	"第3次産業総合 Tertiary industry／小売業 Retail trade"
+	tertiaryIndustryRetailTrade: Float
+	"第3次産業総合 Tertiary industry／不動産業 Real estate"
+	tertiaryIndustryRealEstate: Float
+	"第3次産業総合 Tertiary industry／医療、福祉 Medical， health care and welfare"
+	tertiaryIndustryMedicalHealthCareAndWelfare: Float
+	"第3次産業総合 Tertiary industry／生活娯楽関連サービス Living and amusement-related services"
+	tertiaryIndustryLivingAndAmusementRelatedServices: Float
+}
+
+"One row of table 12-5 of the Tokyo Statistical Yearbook of 2024: Value of Foreign Trade."
+type TokyoValueOfForeignTrade {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"東京（港） Tokyo (Seaport)／輸出 Exports"
+	tokyoSeaportExports: Int
+	"東京（港） Tokyo (Seaport)／輸入 Imports"
+	tokyoSeaportImports: Int
+	"羽田（空港） Haneda (Airport)／輸出 Exports"
+	hanedaAirportExports: Int
+	"羽田（空港） Haneda (Airport)／輸入 Imports"
+	hanedaAirportImports: Int
+	"成田（空港） Narita (Airport)／輸出 Exports"
+	naritaAirportExports: Int
+	"成田（空港） Narita (Airport)／輸入 Imports"
+	naritaAirportImports: Int
+}
+
+"One row of table 12-6 of the Tokyo Statistical Yearbook of 2024: Value of Imports and Exports by Selected Country."
+type TokyoValueOfImportsAndExportsBySelectedCountry {
+	"The number of the row in the table, from 1."
+	row: Int
+	"地域階層"
+	level: Int
+	"国名"
+	countryJapanese: String
+	"Country"
+	country: String
+	"マーク Mark"
+	mark: String
+	"東京（港） Tokyo (Seaport)／輸出 Exports"
+	tokyoSeaportExports: Int
+	"東京（港） Tokyo (Seaport)／輸入 Imports"
+	tokyoSeaportImports: Int
+	"羽田（空港） Haneda (Airport)／輸出 Exports"
+	hanedaAirportExports: Int
+	"羽田（空港） Haneda (Airport)／輸入 Imports"
+	hanedaAirportImports: Int
+	"成田（空港） Narita (Airport)／輸出 Exports"
+	naritaAirportExports: Int
+	"成田（空港） Narita (Airport)／輸入 Imports"
+	naritaAirportImports: Int
+}
+
+"One row of table 12-7 (1) of the Tokyo Statistical Yearbook of 2024: Value of Imports and Exports by Selected Commodity, (1) Exports."
+type TokyoValueOfImportsAndExportsBySelectedCommodityExports {
+	"The number of the row in the table, from 1."
+	row: Int
+	"品目 1"
+	item1Japanese: String
+	"Item 1"
+	item1: String
+	"品目 2"
+	item2Japanese: String
+	"Item 2"
+	item2: String
+	"品目 3"
+	item3Japanese: String
+	"Item 3"
+	item3: String
+	"品目 4"
+	item4Japanese: String
+	"Item 4"
+	item4: String
+	"品目 5"
+	item5Japanese: String
+	"Item 5"
+	item5: String
+	"東京（港） Tokyo (Seaport)"
+	tokyoSeaport: Int
+	"羽田（空港） Haneda (Airport)"
+	hanedaAirport: Int
+	"成田（空港） Narita (Airport)"
+	naritaAirport: Int
+}
+
+"One row of table 12-7 (2) of the Tokyo Statistical Yearbook of 2024: Value of Imports and Exports by Selected Commodity, (2) Imports."
+type TokyoValueOfImportsAndExportsBySelectedCommodityImports {
+	"The number of the row in the table, from 1."
+	row: Int
+	"品目 1"
+	item1Japanese: String
+	"Item 1"
+	item1: String
+	"品目 2"
+	item2Japanese: String
+	"Item 2"
+	item2: String
+	"品目 3"
+	item3Japanese: String
+	"Item 3"
+	item3: String
+	"品目 4"
+	item4Japanese: String
+	"Item 4"
+	item4: String
+	"品目 5"
+	item5Japanese: Int
+	"Item 5"
+	item5: Int
+	"東京（港） Tokyo (Seaport)"
+	tokyoSeaport: Int
+	"羽田（空港） Haneda (Airport)"
+	hanedaAirport: Int
+	"成田（空港） Narita (Airport)"
+	naritaAirport: Int
+}
+
+"One row of table 12-8 of the Tokyo Statistical Yearbook of 2024: Volume of Entering and Leaving Cargoes by Kind of Goods (Harbors of Tokyo Islands)."
+type TokyoVolumeOfEnteringAndLeavingCargoesByKindOfGoods {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"品種"
+	goodsJapanese: String
+	"Goods"
+	goods: String
+	"総数 Total"
+	total: Int
+	"元町港 (大島町) Motomachi Harbor (Oshima machi)"
+	motomachiHarborOshimaMachi: Int
+	"岡田港 (大島町) Okada Harbor (Oshima machi)"
+	okadaHarborOshimaMachi: Int
+	"波浮港 (大島町) Habu Harbor (Oshima machi)"
+	habuHarborOshimaMachi: Int
+	"利島港 (利島村) Toshima Harbor (Toshima mura)"
+	toshimaHarborToshimaMura: Int
+	"新島港 (新島村) Niijima Harbor (Niijima mura)"
+	niijimaHarborNiijimaMura: Int
+	"野伏港 (新島村) Nobushi Harbor (Niijima mura)"
+	nobushiHarborNiijimaMura: Int
+	"式根島港 (新島村) Shikinejima Harbor (Niijima mura)"
+	shikinejimaHarborNiijimaMura: Int
+	"神津島港(神津島村) Kozushima Harbor (Kozushima mura)"
+	kozushimaHarborKozushimaMura: Int
+	"三池港 (三宅村) Miike Harbor (Miyake mura)"
+	miikeHarborMiyakeMura: Int
+	"御蔵島港(御蔵島村) Mikurajima Harbor (Mikurajima mura)"
+	mikurajimaHarborMikurajimaMura: Int
+	"神湊港 (八丈町) Kaminato Harbor (Hachijo machi)"
+	kaminatoHarborHachijoMachi: Int
+	"八重根港 (八丈町) Yaene Harbor (Hachijo machi)"
+	yaeneHarborHachijoMachi: Int
+	"青ヶ島港(青ヶ島村) Aogashima Harbor (Aogashima mura)"
+	aogashimaHarborAogashimaMura: Int
+	"二見港(小笠原村)Futami Harbor(Ogasawara mura)"
+	futamiHarborOgasawaraMura: Int
+	"沖港(小笠原村) Oki Harbor (Ogasawara mura)"
+	okiHarborOgasawaraMura: Int
+}

@@ -1,0 +1,402 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 16. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Gross Prefectural Domestic Product Account (Production and Expenditure Approach). Table 16-1 of the Tokyo Statistical Yearbook of 2024, 16-1 都内総生産勘定（生産側及び支出側）, which has
+	13 rows. Each row has row, its number in the table, and the columns of the table, such as
+	itemJapanese, item, fiscalYear2021Value, fiscalYear2021PercentageDistribution, fiscalYear2021PercentGrowthFromPreviousFiscalYear, fiscalYear2022Value and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "itemJapanese", order: DESC, limit: 3 returns the three rows with the highest itemJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoGrossPrefecturalDomesticProductAccount(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoGrossPrefecturalDomesticProductAccount!]
+
+	"""
+	Gross Prefectural Domestic Product Classified by Economic Activities (at Current Prices). Table 16-2 of the Tokyo Statistical Yearbook of 2024, 16-2 経済活動別都内総生産（名目）, which has
+	20 rows. Each row has row, its number in the table, and the columns of the table, such as
+	itemJapanese, item, fiscalYear2021Value, fiscalYear2021PercentageDistribution, fiscalYear2021PercentGrowthFromPreviousFiscalYear, fiscalYear2022Value and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "itemJapanese", order: DESC, limit: 3 returns the three rows with the highest itemJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoGrossPrefecturalDomesticProductClassifiedByEconomicActivities(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoGrossPrefecturalDomesticProductClassifiedByEconomicActivities!]
+
+	"""
+	Real Gross Prefectural Domestic Product Classified by Economic Activities (Chain-Linked). Table 16-3 of the Tokyo Statistical Yearbook of 2024, 16-3 経済活動別都内総生産 （実質：連鎖方式）, which has
+	22 rows. Each row has row, its number in the table, and the columns of the table, such as
+	itemJapanese, item, fiscalYear2021Value, fiscalYear2021PercentGrowthFromPreviousFiscalYear, fiscalYear2022Value, fiscalYear2022PercentGrowthFromPreviousFiscalYear.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "itemJapanese", order: DESC, limit: 3 returns the three rows with the highest itemJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoRealGrossPrefecturalDomesticProductClassifiedByEconomicActivities(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoRealGrossPrefecturalDomesticProductClassifiedByEconomicActivities!]
+
+	"""
+	Distribution of Prefectural Income (at Current Prices). Table 16-4 of the Tokyo Statistical Yearbook of 2024, 16-4 都民所得の分配 （名目）, which has
+	31 rows. Each row has row, its number in the table, and the columns of the table, such as
+	level, itemJapanese, item, fiscalYear2021Value, fiscalYear2021PercentageDistribution, fiscalYear2021PercentGrowthFromPreviousFiscalYear and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "level", order: DESC, limit: 3 returns the three rows with the highest level.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoDistributionOfPrefecturalIncome(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoDistributionOfPrefecturalIncome!]
+
+	"""
+	Gross Prefectural Domestic Product (Expenditure Approach: at Current Prices). Table 16-5 of the Tokyo Statistical Yearbook of 2024, 16-5 都内総生産 （支出側、名目）, which has
+	37 rows. Each row has row, its number in the table, and the columns of the table, such as
+	level, itemJapanese, item, mark, fiscalYear2021Value, fiscalYear2021PercentageDistribution and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "level", order: DESC, limit: 3 returns the three rows with the highest level.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoGrossPrefecturalDomesticProduct(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoGrossPrefecturalDomesticProduct!]
+
+	"""
+	Real Gross Prefectural Domestic Product (Expenditure Approach, Chain-Linked). Table 16-6 of the Tokyo Statistical Yearbook of 2024, 16-6 都内総生産 （支出側、実質：連鎖方式）, which has
+	31 rows. Each row has row, its number in the table, and the columns of the table, such as
+	level, itemJapanese, item, mark, fiscalYear2021Value, fiscalYear2021PercentGrowthFromPreviousFiscalYear and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "level", order: DESC, limit: 3 returns the three rows with the highest level.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoRealGrossPrefecturalDomesticProduct(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoRealGrossPrefecturalDomesticProduct!]
+
+	"""
+	Time-Series Comparison of Gross Prefectural Domestic Product, Gross Domestic Product, etc.. Table 16-7 of the Tokyo Statistical Yearbook of 2024, 16-7 都内総生産と国内総生産等の時系列比較, which has
+	20 rows. Each row has row, its number in the table, and the columns of the table, such as
+	majorItemJapanese, majorItem, itemJapanese, item, fy2011, fy2012 and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "majorItemJapanese", order: DESC, limit: 3 returns the three rows with the highest majorItemJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoGrossPrefecturalDomesticProductTimeSeriesComparison(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoGrossPrefecturalDomesticProductTimeSeriesComparison!]
+
+	"""
+	Tokyo Metropolitan Input-Output Tables. Table 16-8 of the Tokyo Statistical Yearbook of 2024, 16-8 東京都産業連関表, which has
+	17 rows. Each row has row, its number in the table, and the columns of the table, such as
+	majorItemJapanese, majorItem, itemJapanese, item, mark, intermediateDemandGoodsAndServicesAgricultureForestryFisheryAndMining and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "majorItemJapanese", order: DESC, limit: 3 returns the three rows with the highest majorItemJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTokyoMetropolitanInputOutputTables(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTokyoMetropolitanInputOutputTables!]
+
+}
+
+"One row of table 16-1 of the Tokyo Statistical Yearbook of 2024: Gross Prefectural Domestic Product Account (Production and Expenditure Approach)."
+type TokyoGrossPrefecturalDomesticProductAccount {
+	"The number of the row in the table, from 1."
+	row: Int
+	"項目"
+	itemJapanese: String
+	"Item"
+	item: String
+	"令和3年度 Fiscal year 2021／実数 Value"
+	fiscalYear2021Value: Float
+	"令和3年度 Fiscal year 2021／構成比 Percentage Distribution (%)"
+	fiscalYear2021PercentageDistribution: Float
+	"令和3年度 Fiscal year 2021／対前年度増加率 Percent growth from previous fiscal year (%)"
+	fiscalYear2021PercentGrowthFromPreviousFiscalYear: Float
+	"令和4年度 Fiscal year 2022／実数 Value"
+	fiscalYear2022Value: Float
+	"令和4年度 Fiscal year 2022／構成比 Percentage Distribution (%)"
+	fiscalYear2022PercentageDistribution: Float
+	"令和4年度 Fiscal year 2022／対前年度増加率 Percent growth from previous fiscal year (%)"
+	fiscalYear2022PercentGrowthFromPreviousFiscalYear: Float
+}
+
+"One row of table 16-2 of the Tokyo Statistical Yearbook of 2024: Gross Prefectural Domestic Product Classified by Economic Activities (at Current Prices)."
+type TokyoGrossPrefecturalDomesticProductClassifiedByEconomicActivities {
+	"The number of the row in the table, from 1."
+	row: Int
+	"項目"
+	itemJapanese: String
+	"Item"
+	item: String
+	"令和3年度 Fiscal year 2021／実数 Value"
+	fiscalYear2021Value: Float
+	"令和3年度 Fiscal year 2021／構成比 Percentage Distribution (%)"
+	fiscalYear2021PercentageDistribution: Float
+	"令和3年度 Fiscal year 2021／対前年度増加率 Percent growth from previous fiscal year (%)"
+	fiscalYear2021PercentGrowthFromPreviousFiscalYear: Float
+	"令和4年度 Fiscal year 2022／実数 Value"
+	fiscalYear2022Value: Float
+	"令和4年度 Fiscal year 2022／構成比 Percentage Distribution (%)"
+	fiscalYear2022PercentageDistribution: Float
+	"令和4年度 Fiscal year 2022／対前年度増加率 Percent growth from previous fiscal year (%)"
+	fiscalYear2022PercentGrowthFromPreviousFiscalYear: Float
+}
+
+"One row of table 16-3 of the Tokyo Statistical Yearbook of 2024: Real Gross Prefectural Domestic Product Classified by Economic Activities (Chain-Linked)."
+type TokyoRealGrossPrefecturalDomesticProductClassifiedByEconomicActivities {
+	"The number of the row in the table, from 1."
+	row: Int
+	"項目"
+	itemJapanese: String
+	"Item"
+	item: String
+	"令和3年度 Fiscal year 2021／実数 Value"
+	fiscalYear2021Value: Float
+	"令和3年度 Fiscal year 2021／対前年度増加率 Percent growth from previous fiscal year (%)"
+	fiscalYear2021PercentGrowthFromPreviousFiscalYear: Float
+	"令和4年度 Fiscal year 2022／実数 Value"
+	fiscalYear2022Value: Float
+	"令和4年度 Fiscal year 2022／対前年度増加率 Percent growth from previous fiscal year (%)"
+	fiscalYear2022PercentGrowthFromPreviousFiscalYear: Float
+}
+
+"One row of table 16-4 of the Tokyo Statistical Yearbook of 2024: Distribution of Prefectural Income (at Current Prices)."
+type TokyoDistributionOfPrefecturalIncome {
+	"The number of the row in the table, from 1."
+	row: Int
+	"項目階層"
+	level: Int
+	"項目"
+	itemJapanese: String
+	"Item"
+	item: String
+	"令和3年度 Fiscal year 2021／実数 Value"
+	fiscalYear2021Value: Float
+	"令和3年度 Fiscal year 2021／構成比 Percentage Distribution (%)"
+	fiscalYear2021PercentageDistribution: Float
+	"令和3年度 Fiscal year 2021／対前年度増加率 Percent growth from previous fiscal year (%)"
+	fiscalYear2021PercentGrowthFromPreviousFiscalYear: Float
+	"令和4年度 Fiscal year 2022／実数 Value"
+	fiscalYear2022Value: Float
+	"令和4年度 Fiscal year 2022／構成比 Percentage Distribution (%)"
+	fiscalYear2022PercentageDistribution: Float
+	"令和4年度 Fiscal year 2022／対前年度増加率 Percent growth from previous fiscal year (%)"
+	fiscalYear2022PercentGrowthFromPreviousFiscalYear: Float
+}
+
+"One row of table 16-5 of the Tokyo Statistical Yearbook of 2024: Gross Prefectural Domestic Product (Expenditure Approach: at Current Prices)."
+type TokyoGrossPrefecturalDomesticProduct {
+	"The number of the row in the table, from 1."
+	row: Int
+	"項目階層"
+	level: Int
+	"項目"
+	itemJapanese: String
+	"Item"
+	item: String
+	"マーク Mark"
+	mark: String
+	"令和3年度 Fiscal year 2021／実数 Value"
+	fiscalYear2021Value: Float
+	"令和3年度 Fiscal year 2021／構成比 Percentage Distribution (%)"
+	fiscalYear2021PercentageDistribution: Float
+	"令和3年度 Fiscal year 2021／対前年度増加率 Percent growth from previous fiscal year (%)"
+	fiscalYear2021PercentGrowthFromPreviousFiscalYear: Float
+	"令和4年度 Fiscal year 2022／実数 Value"
+	fiscalYear2022Value: Float
+	"令和4年度 Fiscal year 2022／構成比 Percentage Distribution (%)"
+	fiscalYear2022PercentageDistribution: Float
+	"令和4年度 Fiscal year 2022／対前年度増加率 Percent growth from previous fiscal year (%)"
+	fiscalYear2022PercentGrowthFromPreviousFiscalYear: Float
+}
+
+"One row of table 16-6 of the Tokyo Statistical Yearbook of 2024: Real Gross Prefectural Domestic Product (Expenditure Approach, Chain-Linked)."
+type TokyoRealGrossPrefecturalDomesticProduct {
+	"The number of the row in the table, from 1."
+	row: Int
+	"項目階層"
+	level: Int
+	"項目"
+	itemJapanese: String
+	"Item"
+	item: String
+	"マーク Mark"
+	mark: String
+	"令和3年度 Fiscal year 2021／実数 Value"
+	fiscalYear2021Value: Float
+	"令和3年度 Fiscal year 2021／対前年度増加率 Percent growth from previous fiscal year (%)"
+	fiscalYear2021PercentGrowthFromPreviousFiscalYear: Float
+	"令和4年度 Fiscal year 2022／実数 Value"
+	fiscalYear2022Value: Float
+	"令和4年度 Fiscal year 2022／対前年度増加率 Percent growth from previous fiscal year (%)"
+	fiscalYear2022PercentGrowthFromPreviousFiscalYear: Float
+}
+
+"One row of table 16-7 of the Tokyo Statistical Yearbook of 2024: Time-Series Comparison of Gross Prefectural Domestic Product, Gross Domestic Product, etc.."
+type TokyoGrossPrefecturalDomesticProductTimeSeriesComparison {
+	"The number of the row in the table, from 1."
+	row: Int
+	"大項目"
+	majorItemJapanese: String
+	"Major item"
+	majorItem: String
+	"項目"
+	itemJapanese: String
+	"Item"
+	item: String
+	"平成23年度 FY 2011"
+	fy2011: Float
+	"平成24年度 FY 2012"
+	fy2012: Float
+	"平成25年度 FY 2013"
+	fy2013: Float
+	"平成26年度 FY 2014"
+	fy2014: Float
+	"平成27年度 FY 2015"
+	fy2015: Float
+	"平成28年度 FY 2016"
+	fy2016: Float
+	"平成29年度 FY 2017"
+	fy2017: Float
+	"平成30年度 FY 2018"
+	fy2018: Float
+	"令和元年度 FY 2019"
+	fy2019: Float
+	"令和2年度 FY 2020"
+	fy2020: Float
+	"令和3年度 FY 2021"
+	fy2021: Float
+	"令和4年度 FY 2022"
+	fy2022: Float
+}
+
+"One row of table 16-8 of the Tokyo Statistical Yearbook of 2024: Tokyo Metropolitan Input-Output Tables."
+type TokyoTokyoMetropolitanInputOutputTables {
+	"The number of the row in the table, from 1."
+	row: Int
+	"大項目"
+	majorItemJapanese: String
+	"Major item"
+	majorItem: String
+	"項目"
+	itemJapanese: String
+	"Item"
+	item: String
+	"マーク Mark"
+	mark: String
+	"中間需要 Intermediate demand／財・サービス Goods and services／農林漁業・鉱業 Agriculture， forestry， fishery， and mining"
+	intermediateDemandGoodsAndServicesAgricultureForestryFisheryAndMining: Int
+	"中間需要 Intermediate demand／財・サービス Goods and services／製造業・建設 Manufacturing and construction"
+	intermediateDemandGoodsAndServicesManufacturingAndConstruction: Int
+	"中間需要 Intermediate demand／財・サービス Goods and services／電気・ガス・水道 Electricity， gas and water supply"
+	intermediateDemandGoodsAndServicesElectricityGasAndWaterSupply: Int
+	"中間需要 Intermediate demand／財・サービス Goods and services／商業・金融・不動産 Commerce， finance and real estate"
+	intermediateDemandGoodsAndServicesCommerceFinanceAndRealEstate: Int
+	"中間需要 Intermediate demand／財・サービス Goods and services／運輸・情報通信 Transport， information and communications"
+	intermediateDemandGoodsAndServicesTransportInformationAndCommunications: Int
+	"中間需要 Intermediate demand／財・サービス Goods and services／公務・教育・医療・サービス Public administration， education， health care， and services"
+	intermediateDemandGoodsAndServicesPublicAdministrationEducationHealthCareAndServices: Int
+	"中間需要 Intermediate demand／本社 Head office 3)"
+	intermediateDemandHeadOffice: Int
+	"中間需要 Intermediate demand／財・サービス計 Total of goods and services"
+	intermediateDemandTotalOfGoodsAndServices: Int
+	"中間需要 Intermediate demand／内生部門計 Total of intermediate sectors"
+	intermediateDemandTotalOfIntermediateSectors: Int
+	"最終需要 Final demand／都事業所家計外消費支出 Non-household consumption expenditure of Tokyo businesses"
+	finalDemandNonHouseholdConsumptionExpenditureOfTokyoBusinesses: Int
+	"最終需要 Final demand／民間家計消費 Private household consumption"
+	finalDemandPrivateHouseholdConsumption: Int
+	"最終需要 Final demand／一般政府消費支出 Consumption expenditure of general government"
+	finalDemandConsumptionExpenditureOfGeneralGovernment: Int
+	"最終需要 Final demand／都内総固定資本形成 Gross fixed capital formation within Tokyo"
+	finalDemandGrossFixedCapitalFormationWithinTokyo: Int
+	"最終需要 Final demand／在庫純増 Increase in stocks"
+	finalDemandIncreaseInStocks: Int
+	"最終需要 Final demand／移出計 Total of leaving 2)"
+	finalDemandTotalOfLeaving: Int
+	"最終需要 Final demand／輸出計 Total of exports"
+	finalDemandTotalOfExports: Int
+	"最終需要 Final demand／最終需要計 Total of final demand"
+	finalDemandTotalOfFinalDemand: Int
+	"移入計 Total of entering 2)"
+	totalOfEntering: Int
+	"輸入計 Total of imports"
+	totalOfImports: Int
+	"都内生産額 Gross production within Tokyo 1)"
+	grossProductionWithinTokyo: Int
+}

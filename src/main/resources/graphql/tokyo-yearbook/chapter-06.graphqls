@@ -1,0 +1,356 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 6. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Electricity Demand. Table 6-1 of the Tokyo Statistical Yearbook of 2024, 6-1 電力需要実績, which has
+	17 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, monthJapanese, month, total, extraHighVoltage, highVoltage and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoElectricityDemand(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoElectricityDemand!]
+
+	"""
+	Water Supply by District. Table 6-2 of the Tokyo Statistical Yearbook of 2024, 6-2 地域別水道の普及状況, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as endOfFiscalYear, populationA, totalFacilities, totalPopulationPlannedToBeServed, totalPopulationCurrentlyServedB, totalWaterSuppliedExcludingPrivateWaterworks1000m3 and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three wards with the highest
+	endOfFiscalYear. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoWaterSupplyByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoWaterSupplyByDistrict!]
+
+	"""
+	Waterworks Facilities and Equipment by District. Table 6-3 of the Tokyo Statistical Yearbook of 2024, 6-3 地域別上水道施設及び付属設備, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as endOfFiscalYear, purificationPlants, distributionStations, serviceStations, waterPipesTotalLengthM, waterPipesWaterMainsM and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three wards with the highest
+	endOfFiscalYear. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoWaterSupplyFacilitiesByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoWaterSupplyFacilitiesByDistrict!]
+
+	"""
+	Sewerage Service by District. Table 6-4 of the Tokyo Statistical Yearbook of 2024, 6-4 地域別下水道の普及状況, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as endOfFiscalYear, totalPopulationA, areasServedBySewerageSystemPopulationB, areasServedBySewerageSystemPlannedAreaHa, areasServedBySewerageSystemAreaHa, areasServedBySewerageSystemAndSewageTreatmentSystemPopulation and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three wards with the highest
+	endOfFiscalYear. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoSewerageCoverageByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoSewerageCoverageByDistrict!]
+
+	"""
+	Sewerage Facilities and Equipment by District. Table 6-5 of the Tokyo Statistical Yearbook of 2024, 6-5 地域別下水道施設及び付属設備, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as endOfFiscalYear, sewegeTreatmentPlants, pumpingStations, sewerageOffices, sewerPipesTotalM, sewerPipesTrunkSewersM and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three wards with the highest
+	endOfFiscalYear. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoSewerageFacilitiesByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoSewerageFacilitiesByDistrict!]
+
+	"""
+	Sewage Treatment. Table 6-6 of the Tokyo Statistical Yearbook of 2024, 6-6 下水の処理状況, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, level, districtCode, districtJapanese, district, mark and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoSewageTreatment(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoSewageTreatment!]
+
+}
+
+"One row of table 6-1 of the Tokyo Statistical Yearbook of 2024: Electricity Demand."
+type TokyoElectricityDemand {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"総数 Total"
+	total: Int
+	"特別高圧 Extra high voltage"
+	extraHighVoltage: Int
+	"高圧 High voltage"
+	highVoltage: Int
+	"低圧 Low voltage"
+	lowVoltage: Int
+	"低圧 Low voltage／特定需要 Regulated rates"
+	lowVoltageRegulatedRates: Int
+	"低圧 Low voltage／自由料金 Non-regulated rates"
+	lowVoltageNonRegulatedRates: Int
+}
+
+"One row of table 6-2 of the Tokyo Statistical Yearbook of 2024: Water Supply by District."
+type TokyoWaterSupplyByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"A mark the yearbook puts on a row to point to a note."
+	mark: String
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"人口 Population (A)"
+	populationA: Int
+	"総数 Total／施設数 Facilities"
+	totalFacilities: Int
+	"総数 Total／計画給水人口 Population planned to be served 3)"
+	totalPopulationPlannedToBeServed: Int
+	"総数 Total／現在給水人口 Population currently served (B)"
+	totalPopulationCurrentlyServedB: Int
+	"総数 Total／給水量（専用水道を除く） Water supplied (Excluding private waterworks) (1000m3) 4)"
+	totalWaterSuppliedExcludingPrivateWaterworks1000m3: Int
+	"上水道 Waterworks／施設数 Facilities"
+	waterworksFacilities: Int
+	"上水道 Waterworks／計画給水人口 Population planned to be served"
+	waterworksPopulationPlannedToBeServed: Int
+	"上水道 Waterworks／現在給水人口 Population currently served"
+	waterworksPopulationCurrentlyServed: Int
+	"上水道 Waterworks／給水量 Water supplied (1000m3) 4)"
+	waterworksWaterSupplied1000m3: Int
+	"簡易水道 Small-scale waterworks／施設数 Facilities"
+	smallScaleWaterworksFacilities: Int
+	"簡易水道 Small-scale waterworks／計画給水人口 Population planned to be served"
+	smallScaleWaterworksPopulationPlannedToBeServed: Int
+	"簡易水道 Small-scale waterworks／現在給水人口 Population currently served"
+	smallScaleWaterworksPopulationCurrentlyServed: Int
+	"簡易水道 Small-scale waterworks／給水量 Water supplied (1000m3) 4)"
+	smallScaleWaterworksWaterSupplied1000m3: Int
+	"専用水道 Private waterworks／施設数 Facilities 2)"
+	privateWaterworksFacilities: Int
+	"専用水道 Private waterworks／確認時給水人口 Population noted in the application 2)"
+	privateWaterworksPopulationNotedInTheApplication: Int
+	"専用水道 Private waterworks／現在給水人口 Population currently served 2)"
+	privateWaterworksPopulationCurrentlyServed: Int
+	"普及率 Coverage rate (%) (B／A)"
+	coverageRateBA: Float
+}
+
+"One row of table 6-3 of the Tokyo Statistical Yearbook of 2024: Waterworks Facilities and Equipment by District."
+type TokyoWaterSupplyFacilitiesByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"浄水場数 Purification plants"
+	purificationPlants: Int
+	"給水所数 Distribution stations"
+	distributionStations: Int
+	"営業所数 Service stations"
+	serviceStations: Int
+	"配水管 Water pipes／総延長 Total length (m)"
+	waterPipesTotalLengthM: Int
+	"配水管 Water pipes／配水本管 Water mains (m)"
+	waterPipesWaterMainsM: Int
+	"配水管 Water pipes／配水小管 Service pipes (m)"
+	waterPipesServicePipesM: Int
+	"消火栓数 Fire hydrants"
+	fireHydrants: Int
+	"制水弁数 Hydraulic control valves"
+	hydraulicControlValves: Int
+	"空気弁数 Air relief valves"
+	airReliefValves: Int
+	"排水弁数 Drainage valves"
+	drainageValves: Int
+}
+
+"One row of table 6-4 of the Tokyo Statistical Yearbook of 2024: Sewerage Service by District."
+type TokyoSewerageCoverageByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"A mark the yearbook puts on a row to point to a note."
+	mark: String
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"総人口 Total population (A) 1)"
+	totalPopulationA: Int
+	"排水区域 Areas served by sewerage system／人口 Population (B)"
+	areasServedBySewerageSystemPopulationB: Int
+	"排水区域 Areas served by sewerage system／計画面積 Planned area (ha)"
+	areasServedBySewerageSystemPlannedAreaHa: Int
+	"排水区域 Areas served by sewerage system／面積 Area (ha)"
+	areasServedBySewerageSystemAreaHa: Int
+	"処理区域 Areas served by sewerage system and sewage treatment system／人口 Population"
+	areasServedBySewerageSystemAndSewageTreatmentSystemPopulation: Int
+	"処理区域 Areas served by sewerage system and sewage treatment system／計画面積 Planned area (ha)"
+	areasServedBySewerageSystemAndSewageTreatmentSystemPlannedAreaHa: Int
+	"処理区域Areas served by sewerage system and sewage treatment system／面積 Area (ha)"
+	areasServedBySewerageSystemAndSewageTreatmentSystemAreaHa: Int
+	"終末処理場数2 Number of sewage treatment plants 2 2)"
+	n2NumberOfSewageTreatmentPlants2: Int
+	"終末処理場数1 Number of sewage treatment plants 1"
+	n1NumberOfSewageTreatmentPlants1: Int
+	"普及率 Sewerage system coverage (%) (B／A)"
+	sewerageSystemCoverageBA: Int
+}
+
+"One row of table 6-5 of the Tokyo Statistical Yearbook of 2024: Sewerage Facilities and Equipment by District."
+type TokyoSewerageFacilitiesByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"終末処理場数 Sewege treatment plants"
+	sewegeTreatmentPlants: Int
+	"ポンプ所数 Pumping stations"
+	pumpingStations: Int
+	"事務所数 Sewerage offices"
+	sewerageOffices: Int
+	"下水道暗きょ Sewer pipes／総数 Total (m)"
+	sewerPipesTotalM: Int
+	"下水道暗きょ Sewer pipes／幹線 Trunk sewers (m)"
+	sewerPipesTrunkSewersM: Int
+	"下水道暗きょ Sewer pipes／枝線 Branch sewers (m)"
+	sewerPipesBranchSewersM: Int
+	"マンホール数 Manholes (個 pieces )"
+	manholesPieces: Int
+	"汚水枡数 Sewage basins (個 pieces )"
+	sewageBasinsPieces: Int
+}
+
+"One row of table 6-6 of the Tokyo Statistical Yearbook of 2024: Sewage Treatment."
+type TokyoSewageTreatment {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"地域階層"
+	level: Int
+	"地域コード"
+	districtCode: Int
+	"地域"
+	districtJapanese: String
+	"District"
+	district: String
+	"マーク Mark"
+	mark: String
+	"ポンプ所揚水量 Water pumped at pumping station／総数 Total (1000m3) 1)"
+	waterPumpedAtPumpingStationTotal1000m3: Int
+	"ポンプ所揚水量 Water pumped at pumping station／中継送水量 Water relayed (1000m3)"
+	waterPumpedAtPumpingStationWaterRelayed1000m3: Int
+	"ポンプ所揚水量 Water pumped at pumping station／放水量 Water discharged (1000m3)"
+	waterPumpedAtPumpingStationWaterDischarged1000m3: Int
+	"下水処理量 Treated sewage (1000m3)"
+	treatedSewage1000m3: Int
+	"汚泥量 Sludge (1000m3)"
+	sludge1000m3: Int
+	"脱水汚泥量 Dehydrated sludge (t)"
+	dehydratedSludgeT: Int
+	"汚泥焼却量 Incinerated sludge (t)"
+	incineratedSludgeT: Int
+	"処理区域面積 Sewage treatment area (ha)"
+	sewageTreatmentAreaHa: Int
+}

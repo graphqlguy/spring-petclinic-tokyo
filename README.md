@@ -12,7 +12,7 @@ The demo is built up on the branches below, and each branch adds to the one befo
 | [`checkpoint-02-curated-operations`](../../tree/checkpoint-02-curated-operations) | GATool, which serves the frontend's operation files as MCP tools at `/mcp` |
 | [`checkpoint-03-in-app-assistant`](../../tree/checkpoint-03-in-app-assistant) | An assistant in the frontend's chat panel: Spring AI's `ChatClient` on a model in Ollama, with the same operation files as tools inside the application |
 | [`checkpoint-04-dynamic-tools`](../../tree/checkpoint-04-dynamic-tools) | GATool's three dynamic tools (`searchSchema`, `introspectType` and `executeGraphql`) in place of the operation files, over MCP and for the assistant, with an embedding model in Ollama to search the schema |
-| [`checkpoint-05-large-schema`](../../tree/checkpoint-05-large-schema) | A large schema: 68 more query fields over tables of the open data catalogue of the Tokyo Metropolitan Government, read over REST. 15 are written by hand, about the dogs, animal welfare, animal hospitals and zoos of Tokyo, and 53 are generated from the tables of the Tokyo Statistical Yearbook that have a row for each ward. A mock mode answers from recorded responses |
+| [`checkpoint-05-large-schema`](../../tree/checkpoint-05-large-schema) | A large schema: 289 more query fields over tables of the open data catalogue of the Tokyo Metropolitan Government, read over REST. 15 are written by hand, about the dogs, animal welfare, animal hospitals and zoos of Tokyo, and 274 are generated from the tables of the Tokyo Statistical Yearbook. A mock mode answers from recorded responses |
 
 ## What you need
 
@@ -75,7 +75,7 @@ Connect it to `http://localhost:8080/mcp` with the Streamable HTTP transport. Th
 
 ## Public data from Japan
 
-On this branch the schema reads public data next to the clinic's own data, from services that are run from Japan. It has 74 query fields: the clinic's 6, one of which is deprecated, and 68 that read tables of the open data catalogue of the Tokyo Metropolitan Government. With the clinic's 5 mutations that makes 79 root fields. The catalogue serves each table as an API of its own, and the schema has one file for each group of tables in `src/main/resources/graphql`:
+On this branch the schema reads public data next to the clinic's own data, from services that are run from Japan. It has 295 query fields: the clinic's 6, one of which is deprecated, and 289 that read tables of the open data catalogue of the Tokyo Metropolitan Government. With the clinic's 5 mutations that makes 300 root fields. The catalogue serves each table as an API of its own, and the schema has one file for each group of tables in `src/main/resources/graphql`:
 
 | File | What it reads | Who publishes it | Root fields |
 | --- | --- | --- | --- |
@@ -83,17 +83,20 @@ On this branch the schema reads public data next to the clinic's own data, from 
 | `tokyo-animal-welfare.graphqls` | The animals that Tokyo's Animal Care and Consultation Center took in from 1980 to 2021, the animal welfare promoters of each municipality, and the offices to call about a lost dog or cat | Tokyo's Bureau of Public Health | 3 |
 | `tokyo-municipal-animals.graphqls` | The animal hospitals that work with Machida City, the registered dogs and the dog bites of Fuchu City, the registered dogs and the dead animals of Taito City, and the rabies vaccinations of Komae City | The four cities | 6 |
 | `tokyo-zoos.graphqls` | The animals of Ueno Zoological Gardens and Tama Zoological Park by class, and the visitors of four zoos, from the Tokyo Statistical Yearbook of 2024 | Tokyo's Bureau of General Affairs | 3 |
-| `tokyo-yearbook.graphqls` | 53 tables of the Tokyo Statistical Yearbook of 2024 with a row for each ward, city, town and village: population, housing, roads, cars, post offices, parks, nurseries, hospitals, restaurants and shops, baths and salons, garbage, fires, ambulance calls, land prices and taxes | Tokyo's Bureau of General Affairs | 53 |
+| `tokyo-yearbook/`, 23 files | 274 tables of the Tokyo Statistical Yearbook of 2024, one file for each chapter: land and climate, population, housing, transport and tourism, communications, water, labour, businesses, farming and fishing, markets, industry, trade, prices, household spending, finance, the economy, education and culture, welfare, health and environment, justice and police, public finance, elections and staff | Tokyo's Bureau of General Affairs | 274 |
 
-The package `tokyo` holds the code. `TokyoOpenDataApi` is the HTTP interface that calls the service. The first four files are written by hand: `TokyoTable` lists the id of each of their tables, and one controller for each file maps the rows to the types of the schema. Pages count from 0 in the two fields that take `page` and `size`, as they do for the clinic's owners. The fifth file is generated, and the next section describes it.
+The package `tokyo` holds the code. `TokyoOpenDataApi` is the HTTP interface that calls the service. The first four files are written by hand: `TokyoTable` lists the id of each of their tables, and one controller for each file maps the rows to the types of the schema. Pages count from 0 in the two fields that take `page` and `size`, as they do for the clinic's owners. The files in the folder `tokyo-yearbook` are generated, and the next section describes them.
 
 ### The generated fields of the yearbook
 
-The Tokyo Statistical Yearbook of 2024 is 295 tables in the catalogue, one API each, and 53 of them have a row for each of the 23 wards. These 53 share their first columns: the code of the district, its name, and its name in English, such as `Chiyoda-ku`. Their other headers are Japanese and English in one, such as `公衆浴場 Public baths／総数 Total`. That is enough to write a field for each table without a person naming its columns:
+The Tokyo Statistical Yearbook of 2024 is 295 tables in the catalogue, one API each, and the schema has a field for 274 of them. Their headers are Japanese and English in one, such as `公衆浴場 Public baths／総数 Total`, and the yearbook prints the title of each table in both languages on its own pages. That is enough to write a field for each table without a person naming its columns:
 
-- **A generator wrote the schema.** [`tools/tokyo-yearbook/generate.py`](tools/tokyo-yearbook/generate.py) reads the answer of each table and writes `tokyo-yearbook.graphqls`, with one field and one type for each table and 877 columns in all. A column takes its name from the English words of its header, `publicBathsTotal`, and the header is its description. `tables.py` next to it holds the name of each field and an English title, which is a translation made for this project, because the catalogue has the titles in Japanese.
-- **One fetcher serves all 53 fields.** The generator also writes `src/main/resources/tokyo-yearbook/tables.json`, with the id of each table and the header behind each field. `TokyoYearbookFetcher` reads a table with the request every table of the catalogue takes, and returns its rows under the names of the schema.
-- **Every field takes the same arguments.** `kind` keeps the wards, the cities, the towns or the villages, or the sums such as `Tokyo-to` and `All ku`, which a list leaves out without it. `district` keeps one district. `sortBy` takes the name of a field of the row, `order` is `ASC` or `DESC`, and `limit` cuts the list, so one query answers "which ward has the most":
+- **A generator wrote the schema.** [`tools/tokyo-yearbook/generate.py`](tools/tokyo-yearbook/generate.py) reads the answer of each table and writes the files in `graphql/tokyo-yearbook`, with one field and one type for each table and 4,485 columns in all. A column takes its name from the English words of its header, `publicBathsTotal`, and the header is its description.
+- **The titles are the yearbook's.** `titles.py` reads them from the chapter pages at https://www.toukei.metro.tokyo.lg.jp/tnenkan/tn-eindex.htm into `titles.json`, because the catalogue has them in Japanese alone. A field takes its name from the words of its English title, such as `tokyoClimate`. `tables.py` holds 80 names that were chosen by hand: shorter ones for the tables by district and for the longest titles.
+- **One fetcher serves all 274 fields.** The generator also writes `src/main/resources/tokyo-yearbook/tables.json`, with the id of each table and the header behind each field. `TokyoYearbookFetcher` reads a table with the request every table of the catalogue takes, and returns its rows under the names of the schema.
+- **67 tables have a row for each district.** They share their first columns: the code of the district, its name, and its name in English, such as `Chiyoda-ku`. Their fields take `kind`, which keeps the wards, the cities, the towns or the villages, or the sums such as `Tokyo-to` and `All ku`, which a list leaves out without it, and `district`, which keeps one district.
+- **The other 207 tables are returned row by row**, with the number of each row. Their fields take `search`, which keeps the rows in which a text column contains a text.
+- **Every field sorts and cuts its list.** `sortBy` takes the name of a field of the row, `order` is `ASC` or `DESC`, and `limit` is the number of rows, so one query answers "which ward has the most":
 
 ```graphql
 {
@@ -104,41 +107,16 @@ The Tokyo Statistical Yearbook of 2024 is 295 tables in the catalogue, one API e
 }
 ```
 
-- **A script checks every cell.** With the application running in the `mock` profile, `python3 tools/tokyo-yearbook/verify.py . http://localhost:8080/graphql` asks each field for all of its rows and compares them with the recorded tables. On 27 November 2026 it compared 54,524 cells of 3,234 rows and all of them matched.
+- **A script checks every cell.** With the application running in the `mock` profile, `python3 tools/tokyo-yearbook/verify.py . http://localhost:8080/graphql` asks each field for all of its rows and compares them with the recorded tables. On 27 November 2026 it compared 145,818 cells of 9,096 rows and all of them matched.
 
 What the generator cannot know:
 
-- **The units.** The API returns numbers without units. Many headers name theirs, such as `Area (km2)` or `Inhabitant tax／Total (millions yen)`, and those end up in the field names. For the others, the yearbook at https://www.toukei.metro.tokyo.lg.jp prints the unit above the table. Counts, such as shops or fires, are safe to read as they are.
-- **The notes.** The yearbook explains its marks and footnotes under each table, and the API returns the mark alone, in the field `mark`.
-- **Long names.** A header with four levels becomes a long field name, and 28 of the 877 names pass 70 characters.
+- **The units.** The API returns numbers without units. Many headers name theirs, such as `Area (km2)` or `Inhabitant tax／Total (millions yen)`, and those end up in the field names. For the others, the yearbook prints the unit above the table. Counts, such as shops or fires, are safe to read as they are.
+- **Which rows are sums.** A table by district marks its sums, and a list leaves them out. The other tables mix sums and single rows as the printed table does: the table of the passengers by station starts with rows for all stations, whose station is empty. A query that sorts such a table gets the sums first.
+- **The notes.** The yearbook explains its marks and footnotes under each table, and the API returns the mark alone.
+- **21 tables are left out.** Six are the tables of the zoos, which `tokyo-zoos.graphqls` reads by hand. The other 15 have a header that cannot be named safely: a column without a header, two columns with the same English, or a header in Japanese alone. The generator lists them when it runs on the answers of all 295 tables, and the recordings in this repository hold the 274 that it kept.
 
-### How the Tokyo service is queried
-
-The open data API of the Tokyo Metropolitan Government differs from most REST services, so `TokyoOpenDataApi` and the header of `tokyo-open-data.graphqls` describe it, and this is the short version:
-
-- **A read is a `POST`.** The application sends `POST /api/{apiId}/json?limit=1000` with the body `{}`. A `GET` answers `405`, and a request without a JSON body answers `415`.
-- **The search travels in the body.** The filters, the columns to return and the sort order are JSON, and only `limit` and `offset` are query parameters. `limit` is 100 when it is left out, and 1000 at most.
-- **An error has an empty body.** `400` covers a column the table does not have and a limit above 1000, and the answer does not say which.
-- **Each table is an API of its own**, with an id in the path. `petclinic.upstream.tokyo-open-data.dog-registrations-api` in `application.properties` holds the id of the dog registrations.
-- **The table is a spreadsheet with Japanese headers.** It has one row for each municipality and two columns for each fiscal year, named by the Japanese calendar: `R4登録頭数` holds the registered dogs of Reiwa 4, which is 2022. GraphQL names take ASCII letters, digits and underscores, so the schema has one `TokyoDogRegistration` for each municipality and year in place of those columns.
-- **The municipalities are named in Japanese.** The schema adds a name in Latin letters, such as `Setagaya-ku`, and its arguments take either. `Toshima` alone is refused, because a ward and a village share that name.
-
-The table has 62 rows, so every field reads all of them with one request, and the application filters, sorts and pages in memory. One recorded answer then serves every question in the `mock` profile.
-
-The fields can be null. When the service cannot be reached, its field answers null with an error that names the service, and the clinic's fields in the same query keep their answers.
-
-### What the tables look like
-
-The tables started as spreadsheets of different offices, and the API returns their cells as it found them. `TokyoCells` reads them, and the header of each schema file says what its tables needed:
-
-- **A count can be text.** The animal center writes `13,396`, and Fuchu City writes `…` where a number is missing. The schema returns `13396` and `null`.
-- **A fiscal year comes in three forms.** `2022`, `4` next to a column with `2022`, or `令和 3年度`, which is 2021. `平成元年度` is the first year of Heisei, 1989.
-- **A header of the yearbook is a path in two languages**, such as `入園人員 Number of visitors／有料 Paid／総数 Total`, and its spacing differs from table to table. The application finds a column by the end of its header.
-- **Coordinates can be swapped.** In one list of Machida City, 27 of the 84 animal hospitals have the latitude in the column of the longitude. They are the hospitals outside Machida. The application puts the two values back.
-- **A dataset can hold tables of another topic.** The dataset about lost pets has six tables, and five of them are about child care. The schema reads the one with the offices to call.
-- **Two tables can count the same thing.** Fuchu, Taito and Komae publish their own dog numbers, and the table of the Tokyo Metropolitan Government has all 62 municipalities. The field descriptions name `tokyoDogRegistrations` as the field to compare municipalities with.
-
-At its first start on this branch, GATool embeds 1,322 schema coordinates, which took 16 seconds in one run on a Mac. One `searchSchema` call returns up to 5,000 tokens of results.
+At its first start on this branch, GATool embeds 5,417 schema coordinates, which took 64 seconds in one run on a Mac. It caches them, so later starts are quick. One `searchSchema` call returns up to 5,000 tokens of results.
 
 ## Without wifi
 
@@ -148,7 +126,7 @@ Start the backend with the `mock` profile:
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=mock
 ```
 
-A [WireMock](https://wiremock.org) server inside the application then answers in place of the Tokyo service, on port 9091, from the 70 answers recorded in `src/main/resources/mock-upstreams`: the dog registrations on 23 November 2026 and the other 69 tables on 27 November 2026. Each recording holds all rows of its table, so it serves every question about them. [`SOURCES.md`](src/main/resources/mock-upstreams/SOURCES.md) in that folder credits the publishers and names the reuse terms. The tests start the application with this profile, so they run without the internet.
+A [WireMock](https://wiremock.org) server inside the application then answers in place of the Tokyo service, on port 9091, from the 291 answers recorded in `src/main/resources/mock-upstreams`: the dog registrations on 23 November 2026 and the other 290 tables on 27 November 2026. Each recording holds all rows of its table, so it serves every question about them. [`SOURCES.md`](src/main/resources/mock-upstreams/SOURCES.md) in that folder credits the publishers and names the reuse terms. The tests start the application with this profile, so they run without the internet.
 
 ## Questions to ask
 
@@ -158,6 +136,7 @@ The answers depend on the chat model. Each question was asked twice against the 
 
 - **`qwen3.6:27b`, the default,** answered the first four questions correctly in all eight runs on 23 November 2026. On 27 November 2026, with the 12 new fields in the schema, it answered the seven questions about the new tables and the first question correctly in all 16 runs, in 18 to 43 seconds. In one of them the answer started with a sentence of the model's deliberation ("None of the tools provided a specific ward name directly, but...") before the right figures.
 - **`qwen3.6:27b` and the yearbook,** on 27 November 2026, with the 53 generated fields in the schema: it answered the nine questions about the wards and the first question about dogs correctly in all 20 runs, in 18 to 52 seconds, with a median of 27. Each answer named the Tokyo Statistical Yearbook as its source, and several named the number of the table.
+- **`qwen3.6:27b` and all 274 tables,** later on 27 November 2026, with 5,417 schema coordinates to search: the same ten questions and four about the new tables, each twice. 27 of the 28 answers were right, in 19 to 81 seconds, with a median of 34. One run of the question about the JR stations was still without an answer after 180 seconds, at which point it was stopped. For the registered cars both runs gave the passenger cars of Setagaya-ku, 171,807, where the earlier runs gave all its motor vehicles, 189,118: the table has both columns.
 - **`qwen3:8b`** was stopped after five runs. Two were right, one gave 78.5% as the vaccination share of Setagaya-ku, and two were still without an answer after 10 minutes.
 
 The questions about the wards, from the Tokyo Statistical Yearbook of 2024, each with the answer the service gave:
@@ -169,8 +148,15 @@ The questions about the wards, from the Tokyo Statistical Yearbook of 2024, each
 - **Which ward has the most cinemas?** Shinjuku-ku, 53.
 - **Which ward has the most parks?** Nerima-ku, 704.
 - **Which ward has the most tofu makers?** Adachi-ku, 18.
-- **Which ward has the most registered cars?** Setagaya-ku, 189,118 registered motor vehicles.
+- **Which ward has the most registered cars?** Setagaya-ku, with 189,118 registered motor vehicles, of which 171,807 are passenger cars.
 - **Which ward had the most fires?** Ota-ku, 258 in 2024.
+
+Four questions about tables without districts:
+
+- **Which JR station in Tokyo has the most boarding passengers?** Shinjuku, with 243,385 on the Yamanote Line in fiscal 2024. The table gives the number without its unit, and it starts with rows for all stations together, which the model has to pass over.
+- **What was the hottest month in Tokyo in 2024?** August, with an average temperature of 29.0 °C and an average high of 33.6 °C.
+- **How many visitors did the Tokyo National Museum have in fiscal 2024?** 2,563,820.
+- **Which police station in Tokyo recorded the most criminal offenses?** Shinjuku Police Station, 3,595.
 
 The questions about animals, each with the answer the service gave:
 

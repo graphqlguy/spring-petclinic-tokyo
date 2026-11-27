@@ -1,0 +1,1354 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 18. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Social Welfare Facilities. Table 18-1 of the Tokyo Statistical Yearbook of 2024, 18-1 社会福祉施設数, which has
+	65 rows. Each row has row, its number in the table, and the columns of the table, such as
+	level, programJapanese, program, mark, totalFacilities, publicManagementFacilities and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "level", order: DESC, limit: 3 returns the three rows with the highest level.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoSocialWelfareFacilities(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoSocialWelfareFacilities!]
+
+	"""
+	Issuance of Disability Certificates, (1) Data from the Physical Disability Certificate Issue Ledger. Table 18-2 (1) of the Tokyo Statistical Yearbook of 2024, 18-2 障害者手帳の交付状況 (1) 身体障害者手帳交付台帳登載状況, which has
+	14 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, level, districtCode, classificationJapanese, classification, mark and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoIssuanceOfDisabilityCertificatesDataFromThePhysicalDisabilityCertificateIssueLedger(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoIssuanceOfDisabilityCertificatesDataFromThePhysicalDisabilityCertificateIssueLedger!]
+
+	"""
+	Issuance of Disability Certificates, (2) Issuance of Intellectual Disability Certificates. Table 18-2 (2) of the Tokyo Statistical Yearbook of 2024, 18-2 障害者手帳の交付状況 (2) 知的障害者「愛の手帳」交付状況, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, total, ageUnder6YearsPreschool, age6To17years, age18YearsOrOlder, degreeOfDisabilityFirstDegreeProfound and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoIntellectualDisabilityCertificates(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoIntellectualDisabilityCertificates!]
+
+	"""
+	Issuance of Disability Certificates, (3) Persons with a Mental Disability Certificate. Table 18-2 (3) of the Tokyo Statistical Yearbook of 2024, 18-2 障害者手帳の交付状況 (3) 精神障害者保健福祉手帳所持者数, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, total, disabilityGradeGrade1, disabilityGradeGrade2, disabilityGradeGrade3.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoMentalDisabilityCertificates(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoMentalDisabilityCertificates!]
+
+	"""
+	Cases Assumed by Child Guidance Offices. Table 18-3 of the Tokyo Statistical Yearbook of 2024, 18-3 児童相談所の相談受付状況, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, total, protectiveCare, health, disabilitiesOrthopedicallyImpaired, disabilitiesVisualAndLanguageImpairments and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCasesAssumedByChildGuidanceOffices(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCasesAssumedByChildGuidanceOffices!]
+
+	"""
+	Status of Child Abuse Consultations at Child Guidance Offices, (1) Abuse Consultation Route. Table 18-4 (1) of the Tokyo Statistical Yearbook of 2024, 18-4 児童相談所の被虐待児童相談対応状況 (1) 虐待相談の経路, which has
+	2 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, total, familyMember, relatives, neighborAcquaintance, childSelf and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoChildAbuseConsultationsByRoute(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoChildAbuseConsultationsByRoute!]
+
+	"""
+	Status of Child Abuse Consultations at Child Guidance Offices, (2) Age of Abused Child. Table 18-4 (2) of the Tokyo Statistical Yearbook of 2024, 18-4 児童相談所の被虐待児童相談対応状況 (2) 被虐待児の年齢, which has
+	2 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, total, n0_2YearsOld, n3_5YearsOld, n6_11YearsOld, n12_14YearsOld and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoChildAbuseConsultationsByAgeOfChild(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoChildAbuseConsultationsByAgeOfChild!]
+
+	"""
+	Daycare Centers. Table 18-5 of the Tokyo Statistical Yearbook of 2024, 18-5 保育所の状況, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as year, facilitiesTotal, facilitiesPublic, facilitiesPrivate, capacityTotal, capacityPublic and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "year", order: DESC, limit: 3 returns the three wards with the highest
+	year. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoNurseriesByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNurseriesByDistrict!]
+
+	"""
+	Child Center and After-school Center. Table 18-6 of the Tokyo Statistical Yearbook of 2024, 18-6 児童館・学童クラブの状況, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as endOfFiscalYear, childCenterFacilities, childCenterPublic, childCenterPrivate, afterSchoolCenterFacilities, afterSchoolCenterCapacity and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three wards with the highest
+	endOfFiscalYear. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoChildrensHallsByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoChildrensHallsByDistrict!]
+
+	"""
+	Recipients of Child Care Allowances. Table 18-7 of the Tokyo Statistical Yearbook of 2024, 18-7 児童扶養手当受給状況, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, total, fatherlessHouseholdSingleMother, fatherlessHouseholdWidowedSingleMother, fatherlessHouseholdUnmarried, fatherlessHouseholdDisabledPerson and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoRecipientsOfChildCareAllowances(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoRecipientsOfChildCareAllowances!]
+
+	"""
+	Cases Assumed by Women's Consultation Support Center. Table 18-8 of the Tokyo Statistical Yearbook of 2024, 18-8 女性相談支援センターの相談受付状況, which has
+	6 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, classificationJapanese, classification, actualNumberOfPersonsSeekingConsultations, article5Violation, forcedProstitution and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCasesAssumedByWomensConsultationSupportCenter(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCasesAssumedByWomensConsultationSupportCenter!]
+
+	"""
+	Households by Type of Welfare Assistance. Table 18-9 of the Tokyo Statistical Yearbook of 2024, 18-9 生活保護の扶助別世帯数, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as fiscalYearAverage, householdsAssisted, livelihoodAssistance, housingAssistance, educationAssistance, ltcAssistance and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "fiscalYearAverage", order: DESC, limit: 3 returns the three wards with the highest
+	fiscalYearAverage. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoPublicAssistanceByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoPublicAssistanceByDistrict!]
+
+	"""
+	Activity Status of Commissioned Welfare Volunteers and Commissioned Child Welfare Volunteers. Table 18-10 of the Tokyo Statistical Yearbook of 2024, 18-10 民生委員・児童委員活動状況, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as fiscalYear, currentNumberPersons, consultationsAndSupportCases, surveyAndUnderstandingOfTheActualSituationCases, eventParticipationAndCooperationTimes, communityAndIndependentActivitiesTimes and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "fiscalYear", order: DESC, limit: 3 returns the three wards with the highest
+	fiscalYear. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoWelfareCommissionersByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoWelfareCommissionersByDistrict!]
+
+	"""
+	Persons Insured by Long-term Care (LTC)Insurance, Certified for LTC/Support, and Beneficiaries of LTC Services. Table 18-11 of the Tokyo Statistical Yearbook of 2024, 18-11 介護保険被保険者・認定者・受給者の状況, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as fiscalYear, primaryInsuredPersons, personsCertifiedForLtcSupportPrimary, personsCertifiedForLtcSupportSecondary, recipientsOfInHomeLtcServicesPrimary, recipientsOfInHomeLtcServicesSecondary and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "fiscalYear", order: DESC, limit: 3 returns the three wards with the highest
+	fiscalYear. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoLongTermCareInsuranceByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLongTermCareInsuranceByDistrict!]
+
+	"""
+	Health Insurance, (1) Managed by Japan Health Insurance Association (Persons Insured by General System). Table 18-12 (1) of the Tokyo Statistical Yearbook of 2024, 18-12 医療保険 (1) 全国健康保険協会管掌健康保険（一般被保険者）, which has
+	3 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, establishmentsTotal, establishmentsRelistedVoluntaryCoverage, establishmentsRelistedChildcareLeaveAvailable, insuredPersonsTotal, insuredPersonsRelistedChildcareLeaveAvailable and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoHealthInsuranceManagedByJapanHealthInsuranceAssociation(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoHealthInsuranceManagedByJapanHealthInsuranceAssociation!]
+
+	"""
+	Health Insurance, (2) Persons Insured under Article 3, Clause 2 of the Health Insurance Act. Table 18-12 (2) of the Tokyo Statistical Yearbook of 2024, 18-12 医療保険 (2) 健康保険法第３条第２項被保険者, which has
+	3 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, numberOfHoldersOfValidCertificatesNumberOfInsuredPersons, averageStandardMonthlyRemunerationYen, benefitPaymentsValueInThousandsOfYenBenefitPaymentsCases, benefitPaymentsValueInThousandsOfYenBenefitPaymentsBenefits, benefitPaymentsValueInThousandsOfYenMedicalClaimsPaidCases and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoHealthInsuranceUnderArticle3Clause2(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoHealthInsuranceUnderArticle3Clause2!]
+
+	"""
+	Health Insurance, (3) National Health Insurance. Table 18-12 (3) of the Tokyo Statistical Yearbook of 2024, 18-12 医療保険 (3) 国民健康保険, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, insurersTotal, insurersPublic, insurersAssociations, households, insuredPersonsTotal and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoHealthInsuranceNationalHealthInsurance(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoHealthInsuranceNationalHealthInsurance!]
+
+	"""
+	Health Insurance, (4) Health Care System for Individuals Aged 75 and Over. Table 18-12 (4) of the Tokyo Statistical Yearbook of 2024, 18-12 医療保険 (4) 後期高齢者医療制度, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, insuredPersons, totalMedicalExpendituresValueInThousandsOfYenTotalCases, totalMedicalExpendituresValueInThousandsOfYenTotalAmount, totalMedicalExpendituresValueInThousandsOfYenMedicalServiceFeesInpatientCareCases, totalMedicalExpendituresValueInThousandsOfYenMedicalServiceFeesInpatientCareAmount and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoHealthInsuranceHealthCareSystemForIndividualsAged75AndOver(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoHealthInsuranceHealthCareSystemForIndividualsAged75AndOver!]
+
+	"""
+	Pension Insurance, (1) National Pension. Table 18-13 (1) of the Tokyo Statistical Yearbook of 2024, 18-13 年金保険 (1) 国民年金, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, numberOfInsuredPersonsTotal, numberOfInsuredPersonsCategory1, numberOfInsuredPersonsVoluntaryCoverage, numberOfInsuredPersonsCategory3, numberOfContributionExemptinsuredPersons and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoPensionInsuranceNationalPension(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoPensionInsuranceNationalPension!]
+
+	"""
+	Pension Insurance, (2) Employees' Pension Insurance. Table 18-13 (2) of the Tokyo Statistical Yearbook of 2024, 18-13 年金保険 (2) 厚生年金保険, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, workplacesCoveredTotal, workplacesCoveredTotalVesselOwners, numberOfInsuredPersonsTotal, numberOfInsuredPersonsTotalVoluntaryOldAgeCoverage, numberOfInsuredPersonsTotalChildcareLeaveEtc and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoPensionInsuranceEmployeesPensionInsurance(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoPensionInsuranceEmployeesPensionInsurance!]
+
+}
+
+"One row of table 18-1 of the Tokyo Statistical Yearbook of 2024: Social Welfare Facilities."
+type TokyoSocialWelfareFacilities {
+	"The number of the row in the table, from 1."
+	row: Int
+	"事業階層"
+	level: Int
+	"事業"
+	programJapanese: String
+	"Program"
+	program: String
+	"マーク Mark"
+	mark: String
+	"施設総数 Total facilities"
+	totalFacilities: Int
+	"公営 Public management／施設数 Facilities"
+	publicManagementFacilities: Int
+	"公営 Public management／定員 Capacity"
+	publicManagementCapacity: Int
+	"公営 Public management／在所者数 Service users"
+	publicManagementServiceUsers: Int
+	"私営 Private management／施設数 Facilities"
+	privateManagementFacilities: Int
+	"私営 Private management／定員 Capacity"
+	privateManagementCapacity: Int
+	"私営 Private management／在所者数 Service users"
+	privateManagementServiceUsers: Int
+}
+
+"One row of table 18-2 (1) of the Tokyo Statistical Yearbook of 2024: Issuance of Disability Certificates, (1) Data from the Physical Disability Certificate Issue Ledger."
+type TokyoIssuanceOfDisabilityCertificatesDataFromThePhysicalDisabilityCertificateIssueLedger {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"地域階層"
+	level: Int
+	"地域コード"
+	districtCode: Int
+	"区分"
+	classificationJapanese: String
+	"classification"
+	classification: String
+	"マーク Mark"
+	mark: String
+	"総数 Total"
+	total: Int
+	"年齢 Age／18歳未満 Under 18 years"
+	ageUnder18Years: Int
+	"年齢 Age／18歳以上 18 years or older"
+	age18YearsOrOlder: Int
+	"障害種別 Disability type／視覚障害 Visual impairment"
+	disabilityTypeVisualImpairment: Int
+	"障害種別 Disability type／聴覚・平衡機能障害 Hearing impairment， impairment of equilibrium function"
+	disabilityTypeHearingImpairmentImpairmentOfEquilibriumFunction: Int
+	"障害種別 Disability type／音声・言語・そしゃく機能障害 Loss of vocal function， language function， or masticatory function"
+	disabilityTypeLossOfVocalFunctionLanguageFunctionOrMasticatoryFunction: Int
+	"障害種別 Disability type／肢体不自由 Orthopedica-lly impaired"
+	disabilityTypeOrthopedicaLlyImpaired: Int
+	"障害種別 Disability type／内部障害 Internal disorders"
+	disabilityTypeInternalDisorders: Int
+}
+
+"One row of table 18-2 (2) of the Tokyo Statistical Yearbook of 2024: Issuance of Disability Certificates, (2) Issuance of Intellectual Disability Certificates."
+type TokyoIntellectualDisabilityCertificates {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"総数 Total"
+	total: Int
+	"年齢 Age／0～6歳(就学前) Under 6 years (Preschool)"
+	ageUnder6YearsPreschool: Int
+	"年齢 Age／6～17歳 6 to 17years"
+	age6To17years: Int
+	"年齢 Age／18歳以上 18 years or older"
+	age18YearsOrOlder: Int
+	"障害程度 Degree of disability／1度（最重度） First degree (Profound)"
+	degreeOfDisabilityFirstDegreeProfound: Int
+	"障害程度 Degree of disability／2度（重度）Second degree (Severe)"
+	degreeOfDisabilitySecondDegreeSevere: Int
+	"障害程度 Degree of disability／3度（中度）Third degree (Moderate)"
+	degreeOfDisabilityThirdDegreeModerate: Int
+	"障害程度 Degree of disability／4度（軽度）Fourth degree (Mild)"
+	degreeOfDisabilityFourthDegreeMild: Int
+}
+
+"One row of table 18-2 (3) of the Tokyo Statistical Yearbook of 2024: Issuance of Disability Certificates, (3) Persons with a Mental Disability Certificate."
+type TokyoMentalDisabilityCertificates {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"総数 Total"
+	total: Int
+	"障害等級 Disability grade／1級 Grade 1"
+	disabilityGradeGrade1: Int
+	"障害等級 Disability grade／2級 Grade 2"
+	disabilityGradeGrade2: Int
+	"障害等級 Disability grade／3級 Grade 3"
+	disabilityGradeGrade3: Int
+}
+
+"One row of table 18-3 of the Tokyo Statistical Yearbook of 2024: Cases Assumed by Child Guidance Offices."
+type TokyoCasesAssumedByChildGuidanceOffices {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"総数 Total"
+	total: Int
+	"養護相談 Protective care"
+	protectiveCare: Int
+	"保健相談 Health"
+	health: Int
+	"心身障害相談 Disabilities／肢体不自由 Orthopedically Impaired"
+	disabilitiesOrthopedicallyImpaired: Int
+	"心身障害相談 Disabilities／視聴言語障害 Visual and language impairments"
+	disabilitiesVisualAndLanguageImpairments: Int
+	"心身障害相談 Disabilities／重症心身障害 Severe motor and intellectual disabilities"
+	disabilitiesSevereMotorAndIntellectualDisabilities: Int
+	"心身障害相談 Disabilities／知的障害 Intellectualimpairment"
+	disabilitiesIntellectualimpairment: Int
+	"心身障害相談 Disabilities／発達障害 Developmentalimpairment"
+	disabilitiesDevelopmentalimpairment: Int
+	"非行相談 Delinquency／ぐ犯 Pre-delinquency"
+	delinquencyPreDelinquency: Int
+	"非行相談 Delinquency／触法行為等 Illegal behavior，etc."
+	delinquencyIllegalBehaviorEtc: Int
+	"育成相談 Nurturing／不登校 Truancy"
+	nurturingTruancy: Int
+	"育成相談 Nurturing／性格行動 Character／ behavioral problems"
+	nurturingCharacterBehavioralProblems: Int
+	"育成相談 Nurturing／しつけ Disciplinary issues"
+	nurturingDisciplinaryIssues: Int
+	"育成相談 Nurturing／適性・養育態度等 Aptitude，parenting attitude，etc."
+	nurturingAptitudeParentingAttitudeEtc: Int
+	"その他の相談 Others"
+	others: Int
+}
+
+"One row of table 18-4 (1) of the Tokyo Statistical Yearbook of 2024: Status of Child Abuse Consultations at Child Guidance Offices, (1) Abuse Consultation Route."
+type TokyoChildAbuseConsultationsByRoute {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"総数 Total"
+	total: Int
+	"家族 Family member"
+	familyMember: Int
+	"親戚 Relatives"
+	relatives: Int
+	"近隣・知人 Neighbor／acquaintance"
+	neighborAcquaintance: Int
+	"児童本人 Child (self)"
+	childSelf: Int
+	"福祉事務所 Welfare office"
+	welfareOffice: Int
+	"子供家庭支援センター Child and family support center"
+	childAndFamilySupportCenter: Int
+	"児童委員 Commissioned Child Welfare Volunteer"
+	commissionedChildWelfareVolunteer: Int
+	"保健所 Health center"
+	healthCenter: Int
+	"医療機関 Medical institution"
+	medicalInstitution: Int
+	"児童福祉施設等 Child welfare facilities， etc."
+	childWelfareFacilitiesEtc: Int
+	"警察等 Police， etc."
+	policeEtc: Int
+	"学校等 School， etc."
+	schoolEtc: Int
+	"その他 Others 2)"
+	others: Int
+}
+
+"One row of table 18-4 (2) of the Tokyo Statistical Yearbook of 2024: Status of Child Abuse Consultations at Child Guidance Offices, (2) Age of Abused Child."
+type TokyoChildAbuseConsultationsByAgeOfChild {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"総数 Total"
+	total: Int
+	"0～2歳 years old"
+	n0_2YearsOld: Int
+	"3～5歳 years old"
+	n3_5YearsOld: Int
+	"6～11歳 years old"
+	n6_11YearsOld: Int
+	"12～14歳 years old"
+	n12_14YearsOld: Int
+	"15歳以上 and over"
+	andOver: Int
+}
+
+"One row of table 18-5 of the Tokyo Statistical Yearbook of 2024: Daycare Centers."
+type TokyoNurseriesByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Year"
+	year: Int
+	"施設数 Facilities／総数 Total"
+	facilitiesTotal: Int
+	"施設数 Facilities／公立 Public"
+	facilitiesPublic: Int
+	"施設数 Facilities／私立 Private"
+	facilitiesPrivate: Int
+	"定員 Capacity／総数 Total"
+	capacityTotal: Int
+	"定員 Capacity／公立 Public"
+	capacityPublic: Int
+	"定員 Capacity／私立 Private"
+	capacityPrivate: Int
+	"入所児童数 Children enrolled／総数 Total 2)"
+	childrenEnrolledTotal: Int
+	"入所児童数 Children enrolled／公立 Public 2)"
+	childrenEnrolledPublic: Int
+	"入所児童数 Children enrolled／私立 Private 2)"
+	childrenEnrolledPrivate: Int
+}
+
+"One row of table 18-6 of the Tokyo Statistical Yearbook of 2024: Child Center and After-school Center."
+type TokyoChildrensHallsByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"児童館 Child center／施設数 Facilities"
+	childCenterFacilities: Int
+	"児童館 Child center／公立 Public"
+	childCenterPublic: Int
+	"児童館 Child center／私立 Private"
+	childCenterPrivate: Int
+	"学童クラブ After-school center／施設数 Facilities"
+	afterSchoolCenterFacilities: Int
+	"学童クラブ After-school center／定員 Capacity"
+	afterSchoolCenterCapacity: Int
+	"学童クラブ After-school center／登録児数 Children registered"
+	afterSchoolCenterChildrenRegistered: Int
+}
+
+"One row of table 18-7 of the Tokyo Statistical Yearbook of 2024: Recipients of Child Care Allowances."
+type TokyoRecipientsOfChildCareAllowances {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"総数 Total"
+	total: Int
+	"母子世帯 Fatherless household／生別母子世帯 Single-mother"
+	fatherlessHouseholdSingleMother: Int
+	"母子世帯 Fatherless household／死別母子世帯 Widowed single-mother"
+	fatherlessHouseholdWidowedSingleMother: Int
+	"母子世帯 Fatherless household／未婚の母子世帯 Unmarried"
+	fatherlessHouseholdUnmarried: Int
+	"母子世帯 Fatherless household／障害者世帯 Disabled person"
+	fatherlessHouseholdDisabledPerson: Int
+	"母子世帯 Fatherless household／遺棄世帯 Abandoned"
+	fatherlessHouseholdAbandoned: Int
+	"母子世帯 Fatherless household／DV保護命令世帯 Protection orders"
+	fatherlessHouseholdProtectionOrders: Int
+	"父子世帯 Motherless household／生別父子世帯 Single-father"
+	motherlessHouseholdSingleFather: Int
+	"父子世帯 Motherless household／死別父子世帯 Widowed single-father"
+	motherlessHouseholdWidowedSingleFather: Int
+	"父子世帯 Motherless household／未婚の父子世帯 Unmarried"
+	motherlessHouseholdUnmarried: Int
+	"父子世帯 Motherless household／障害者世帯 Disabled person"
+	motherlessHouseholdDisabledPerson: Int
+	"父子世帯 Motherless household／遺棄世帯 Abandoned"
+	motherlessHouseholdAbandoned: Int
+	"父子世帯 Motherless household／DV保護命令世帯 Protection orders"
+	motherlessHouseholdProtectionOrders: Int
+	"その他の世帯 Other households"
+	otherHouseholds: Int
+	"受給対象児童 Children eligible for allowance（人 persons）"
+	childrenEligibleForAllowancePersons: Int
+}
+
+"One row of table 18-8 of the Tokyo Statistical Yearbook of 2024: Cases Assumed by Women's Consultation Support Center."
+type TokyoCasesAssumedByWomensConsultationSupportCenter {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"相談実人員 Actual number of persons seeking consultations"
+	actualNumberOfPersonsSeekingConsultations: Int
+	"5条違反 Article 5 violation"
+	article5Violation: Int
+	"売春強要 Forced prostitution"
+	forcedProstitution: Int
+	"人間関係 Relationships／夫婦関係 Marital relationship／離婚の問題 Divorce"
+	relationshipsMaritalRelationshipDivorce: Int
+	"人間関係 Relationships／夫婦関係 Marital relationship／夫等の暴力（DV）Spousal violence"
+	relationshipsMaritalRelationshipDvSpousalViolence: Int
+	"人間関係 Relationships／夫婦関係 Marital relationship／保護命令 Protection order"
+	relationshipsMaritalRelationshipProtectionOrder: Int
+	"人間関係 Relationships／夫婦関係 Marital relationship／その他 Others"
+	relationshipsMaritalRelationshipOthers: Int
+	"人間関係 Relationships／親族関係 Relative／親の暴力 Parental violence"
+	relationshipsRelativeParentalViolence: Int
+	"人間関係 Relationships／親族関係 Relative／子供の暴力 Child violence"
+	relationshipsRelativeChildViolence: Int
+	"人間関係 Relationships／親族関係 Relative／他の親族の暴力 Violence from other relatives"
+	relationshipsRelativeViolenceFromOtherRelatives: Int
+	"人間関係 Relationships／親族関係 Relative／その他 Others"
+	relationshipsRelativeOthers: Int
+	"人間関係Relationships／男女関係 Male／female relationship／ストーカー被害 Stalking"
+	relationshipsMaleFemaleRelationshipStalking: Int
+	"人間関係Relationships／男女関係 Male／female relationship／その他 Others"
+	relationshipsMaleFemaleRelationshipOthers: Int
+	"人間関係Relationships／職場・近隣関係 Workplace or neighborhood relationship／交際相手・知人等の暴力 Violence from romantic partner， acquaintance， etc."
+	relationshipsWorkplaceOrNeighborhoodRelationshipViolenceFromRomanticPartnerAcquaintanceEtc: Int
+	"人間関係Relationships／職場・近隣関係 Workplace or neighborhood relationship／その他 Others"
+	relationshipsWorkplaceOrNeighborhoodRelationshipOthers: Int
+	"経済関係 Finances"
+	finances: Int
+	"医療（健康）関係 Medical care (Health)"
+	medicalCareHealth: Int
+	"住宅関係 Housing"
+	housing: Int
+	"職業関係 Employment"
+	employment: Int
+	"施設入所 Residential care"
+	residentialCare: Int
+	"人身取引被害者関係 Human trafficking"
+	humanTrafficking: Int
+	"その他 Others"
+	others: Int
+}
+
+"One row of table 18-9 of the Tokyo Statistical Yearbook of 2024: Households by Type of Welfare Assistance."
+type TokyoPublicAssistanceByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Fiscal year average"
+	fiscalYearAverage: Int
+	"被保護世帯数 Households assisted 1)"
+	householdsAssisted: Int
+	"生活扶助 Livelihood assistance"
+	livelihoodAssistance: Int
+	"住宅扶助 Housing assistance"
+	housingAssistance: Int
+	"教育扶助 Education assistance"
+	educationAssistance: Int
+	"介護扶助 LTC assistance"
+	ltcAssistance: Int
+	"医療扶助 Medical assistance"
+	medicalAssistance: Int
+	"出産扶助 Maternity assistance"
+	maternityAssistance: Int
+	"生業扶助 Occupational assistance"
+	occupationalAssistance: Int
+	"葬祭扶助 Funeral assistance"
+	funeralAssistance: Int
+	"被保護人員数 Persons assisted(人 persons) 1)"
+	personsAssistedPersons: Int
+}
+
+"One row of table 18-10 of the Tokyo Statistical Yearbook of 2024: Activity Status of Commissioned Welfare Volunteers and Commissioned Child Welfare Volunteers."
+type TokyoWelfareCommissionersByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Fiscal year"
+	fiscalYear: Int
+	"民生児童委員数 Current number (人 persons) 1)"
+	currentNumberPersons: Int
+	"相談・支援件数 Consultations and support (件 cases)"
+	consultationsAndSupportCases: Int
+	"調査・実態把握 Survey and understanding of the actual situation (件 cases)"
+	surveyAndUnderstandingOfTheActualSituationCases: Int
+	"行事参加・協力 Event participation and cooperation (回 times)"
+	eventParticipationAndCooperationTimes: Int
+	"地域・自主活動 Community and independent activities (回 times)"
+	communityAndIndependentActivitiesTimes: Int
+	"民生児童委員協議会運営・研修 Management and training of the council of commissioned welfare and child welfare volunteers (回 times)"
+	managementAndTrainingOfTheCouncilOfCommissionedWelfareAndChildWelfareVolunteersTimes: Int
+	"証明事務 Certification affairs (件 cases)"
+	certificationAffairsCases: Int
+	"要保護児童通告等 Notification of children in need of protection (件 cases)"
+	notificationOfChildrenInNeedOfProtectionCases: Int
+	"訪問回数 Number of visits (回 times)"
+	numberOfVisitsTimes: Int
+	"連絡調整回数 Liaison and coordination (回 times)"
+	liaisonAndCoordinationTimes: Int
+	"活動日数 Number of days of activity (日 days)"
+	numberOfDaysOfActivityDays: Int
+}
+
+"One row of table 18-11 of the Tokyo Statistical Yearbook of 2024: Persons Insured by Long-term Care (LTC)Insurance, Certified for LTC/Support, and Beneficiaries of LTC Services."
+type TokyoLongTermCareInsuranceByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Fiscal year"
+	fiscalYear: Int
+	"第1号被保険者数 Primary insured persons"
+	primaryInsuredPersons: Int
+	"要介護(要支援)認定者数 Persons certified for LTC／support ／第1号 Primary"
+	personsCertifiedForLtcSupportPrimary: Int
+	"要介護(要支援)認定者数 Persons certified for LTC／support ／第2号 Secondary"
+	personsCertifiedForLtcSupportSecondary: Int
+	"居宅介護(支援)サービス受給者数 Recipients of in-home LTC services ／第1号 Primary"
+	recipientsOfInHomeLtcServicesPrimary: Int
+	"居宅介護(支援)サービス受給者数 Recipients of in-home LTC services ／第2号 Secondary"
+	recipientsOfInHomeLtcServicesSecondary: Int
+	"地域密着型サービス受給者数 Recipients of community-based LTC services ／第1号 Primary"
+	recipientsOfCommunityBasedLtcServicesPrimary: Int
+	"地域密着型サービス受給者数 Recipients of community-based LTC services ／第2号 Secondary"
+	recipientsOfCommunityBasedLtcServicesSecondary: Int
+	"施設介護サービス受給者数 Recipients of LTC services in facilities ／第1号 Primary"
+	recipientsOfLtcServicesInFacilitiesPrimary: Int
+	"施設介護サービス受給者数 Recipients of LTC services in facilities ／第2号 Secondary"
+	recipientsOfLtcServicesInFacilitiesSecondary: Int
+}
+
+"One row of table 18-12 (1) of the Tokyo Statistical Yearbook of 2024: Health Insurance, (1) Managed by Japan Health Insurance Association (Persons Insured by General System)."
+type TokyoHealthInsuranceManagedByJapanHealthInsuranceAssociation {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"事業所数 Establishments／総数 Total 1)"
+	establishmentsTotal: Int
+	"事業所数 Establishments／(再掲) (Relisted)／任意適用 Voluntary coverage 1)"
+	establishmentsRelistedVoluntaryCoverage: Int
+	"事業所数 Establishments／(再掲) (Relisted)／育児休業あり Childcare leave available 1)"
+	establishmentsRelistedChildcareLeaveAvailable: Int
+	"被保険者数 Insured persons／総数 Total 1)"
+	insuredPersonsTotal: Int
+	"被保険者数 Insured persons／(再掲) (Relisted)／育児休業 Childcare leave available 1)"
+	insuredPersonsRelistedChildcareLeaveAvailable: Int
+	"被保険者数 Insured persons／男子 Male 1)"
+	insuredPersonsMale: Int
+	"被保険者数 Insured persons／女子 Female 1)"
+	insuredPersonsFemale: Int
+	"被保険者数 Insured persons／(再掲) (Relisted)／任意適用 Voluntary coverage 1)"
+	insuredPersonsRelistedVoluntaryCoverage: Int
+	"被保険者数 Insured persons／(再掲) (Relisted)／任意継続適用 Voluntary continuous coverage 1)"
+	insuredPersonsRelistedVoluntaryContinuousCoverage: Int
+	"被保険者数 Insured persons／年齢別（再掲） By age (Relisted)／高齢受給者(一般) Elderly recipients (General) 1)"
+	insuredPersonsByAgeRelistedElderlyRecipientsGeneral: Int
+	"被保険者数 Insured persons／年齢別（再掲） By age (Relisted)／高齢受給者(現役並み所得者) Elderly recipients (with incomes exceeding set limits) 1)"
+	insuredPersonsByAgeRelistedElderlyRecipientsWithIncomesExceedingSetLimits: Int
+	"被扶養者数 Number of dependents／総数 Total 1)"
+	numberOfDependentsTotal: Int
+	"被扶養者数 Number of dependents／男子 Male 1)"
+	numberOfDependentsMale: Int
+	"被扶養者数 Number of dependents／女子 Female 1)"
+	numberOfDependentsFemale: Int
+	"扶養率 (％) Proportion of dependents 1)"
+	proportionOfDependents: Float
+	"標準報酬月額の平均 (円) Average standard monthly remuneration (yen)／平均 Average 1)"
+	averageStandardMonthlyRemunerationYenAverage: Int
+	"標準報酬月額の平均 (円) Average standard monthly remuneration (yen)／男子 Male 1)"
+	averageStandardMonthlyRemunerationYenMale: Int
+	"標準報酬月額の平均 (円) Average standard monthly remuneration (yen)／女子 Female 1)"
+	averageStandardMonthlyRemunerationYenFemale: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／保険給付費 Benefit payments／件数 Cases 2)"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenBenefitPaymentsCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／保険給付費 Benefit payments／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenBenefitPaymentsBenefits: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／医療給付費 Medical claims paid／件数 Cases 2)"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenMedicalClaimsPaidCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／医療給付費 Medical claims paid／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenMedicalClaimsPaidBenefits: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／医療費 Total medical expenditures 3)"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenTotalMedicalExpenditures: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／その他の現金給付 Other cash benefits／件数 Cases"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenOtherCashBenefitsCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／その他の現金給付 Other cash benefits／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenOtherCashBenefitsBenefits: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／診療費 Medical service fees／総数 Total／件数 Cases"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenMedicalServiceFeesTotalCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／診療費 Medical service fees／総数 Total／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenMedicalServiceFeesTotalBenefits: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／診療費 Medical service fees／入院 Inpatient care／件数 Cases"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenMedicalServiceFeesInpatientCareCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／診療費 Medical service fees／入院 Inpatient care／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenMedicalServiceFeesInpatientCareBenefits: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／診療費 Medical service fees／入院外 Outpatient care／件数 Cases"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenMedicalServiceFeesOutpatientCareCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／診療費 Medical service fees／入院外 Outpatient care／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenMedicalServiceFeesOutpatientCareBenefits: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／診療費 Medical service fees／歯科 Dental／件数 Cases"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenMedicalServiceFeesDentalCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／診療費 Medical service fees／歯科 Dental／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenMedicalServiceFeesDentalBenefits: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／薬剤支給 Prescription drugs／件数 Cases"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenPrescriptionDrugsCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／薬剤支給 Prescription drugs／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenPrescriptionDrugsBenefits: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／入院時食事療養費・生活療養費（標準負担額差額支給を除く） Meals and living expenses during hospitalization (excluding payment covering the difference with standard copayments)／件数 Cases"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenMealsAndLivingExpensesDuringHospitalizationExcludingPaymentCoveringTheDifferenceWithStandardCopaymentsCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／入院時食事療養費・生活療養費（標準負担額差額支給を除く） Meals and living expenses during hospitalization (excluding payment covering the difference with standard copayments)／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenMealsAndLivingExpensesDuringHospitalizationExcludingPaymentCoveringTheDifferenceWithStandardCopaymentsBenefits: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／訪問看護療養費 Home-visit nursing care expenses／件数 Cases"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenHomeVisitNursingCareExpensesCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／訪問看護療養費 Home-visit nursing care expenses／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenHomeVisitNursingCareExpensesBenefits: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／入院時食事療養費・生活療養費（標準負担額差額支給） Meals and living expenses during hospitalization (Payment of the difference with standard copayments)／件数 Cases"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenMealsAndLivingExpensesDuringHospitalizationPaymentOfTheDifferenceWithStandardCopaymentsCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／入院時食事療養費・生活療養費（標準負担額差額支給） Meals and living expenses during hospitalization (Payment of the difference with standard copayments)／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenMealsAndLivingExpensesDuringHospitalizationPaymentOfTheDifferenceWithStandardCopaymentsBenefits: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／療養費 Medical treatment expenses／件数 Cases"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenMedicalTreatmentExpensesCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／療養費 Medical treatment expenses／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenMedicalTreatmentExpensesBenefits: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／移送費 Transport expenses／件数 Cases"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenTransportExpensesCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／移送費 Transport expenses／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenTransportExpensesBenefits: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／高額療養費 High-cost medical treatment copayment reimbursement／入院 Inpatient care／件数 Cases"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenHighCostMedicalTreatmentCopaymentReimbursementInpatientCareCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／高額療養費 High-cost medical treatment copayment reimbursement／入院 Inpatient care／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenHighCostMedicalTreatmentCopaymentReimbursementInpatientCareBenefits: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／高額療養費 High-cost medical treatment copayment reimbursement／その他 Others／件数 Cases"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenHighCostMedicalTreatmentCopaymentReimbursementOthersCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／高額療養費 High-cost medical treatment copayment reimbursement／その他 Others／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenHighCostMedicalTreatmentCopaymentReimbursementOthersBenefits: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／世帯合算高額療養費 Total household high-cost medical treatment copayment reimbursement ／件数 Cases"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenTotalHouseholdHighCostMedicalTreatmentCopaymentReimbursementCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／世帯合算高額療養費 Total household high-cost medical treatment copayment reimbursement ／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenTotalHouseholdHighCostMedicalTreatmentCopaymentReimbursementBenefits: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／高額医療・高額介護合算療養費 Reimbursement for combined high-cost medical treatment and high-cost long-term care copayments／件数 Cases"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenReimbursementForCombinedHighCostMedicalTreatmentAndHighCostLongTermCareCopaymentsCases: Int
+	"給付状況（加入者合計）（金額 千円）Benefit payments (Total for enrolled persons) (Value in thousands of yen)／高額医療・高額介護合算療養費 Reimbursement for combined high-cost medical treatment and high-cost long-term care copayments／給付費 Benefits"
+	benefitPaymentsTotalForEnrolledPersonsValueInThousandsOfYenReimbursementForCombinedHighCostMedicalTreatmentAndHighCostLongTermCareCopaymentsBenefits: Int
+}
+
+"One row of table 18-12 (2) of the Tokyo Statistical Yearbook of 2024: Health Insurance, (2) Persons Insured under Article 3, Clause 2 of the Health Insurance Act."
+type TokyoHealthInsuranceUnderArticle3Clause2 {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"有効手帳保有者数（被保険者数） Number of holders of valid Certificates (Number of insured persons) 1)"
+	numberOfHoldersOfValidCertificatesNumberOfInsuredPersons: Int
+	"平均標準賃金日額（円） Average standard monthly remuneration (yen) 1) 2)"
+	averageStandardMonthlyRemunerationYen: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／保険給付費 Benefit payments／件数 Cases 3)"
+	benefitPaymentsValueInThousandsOfYenBenefitPaymentsCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／保険給付費 Benefit payments／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenBenefitPaymentsBenefits: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／医療給付費 Medical claims paid／件数 Cases 3)"
+	benefitPaymentsValueInThousandsOfYenMedicalClaimsPaidCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／医療給付費 Medical claims paid／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenMedicalClaimsPaidBenefits: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／その他の現金給付 Other cash benefits／件数 Cases"
+	benefitPaymentsValueInThousandsOfYenOtherCashBenefitsCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／その他の現金給付 Other cash benefits／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenOtherCashBenefitsBenefits: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／診療費 Medical service fees／総数 Total／件数 Cases"
+	benefitPaymentsValueInThousandsOfYenMedicalServiceFeesTotalCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／診療費 Medical service fees／総数 Total／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenMedicalServiceFeesTotalBenefits: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／診療費 Medical service fees／入院 Inpatient care／件数 Cases"
+	benefitPaymentsValueInThousandsOfYenMedicalServiceFeesInpatientCareCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／診療費 Medical service fees／入院 Inpatient care／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenMedicalServiceFeesInpatientCareBenefits: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／診療費 Medical service fees／入院外 Outpatient care／件数 Cases"
+	benefitPaymentsValueInThousandsOfYenMedicalServiceFeesOutpatientCareCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／診療費 Medical service fees／入院外 Outpatient care／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenMedicalServiceFeesOutpatientCareBenefits: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／診療費 Medical service fees／歯科 Dental／件数 Cases"
+	benefitPaymentsValueInThousandsOfYenMedicalServiceFeesDentalCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／診療費 Medical service fees／歯科 Dental／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenMedicalServiceFeesDentalBenefits: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／薬剤支給 Prescription drugs／件数 Cases"
+	benefitPaymentsValueInThousandsOfYenPrescriptionDrugsCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／薬剤支給 Prescription drugs／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenPrescriptionDrugsBenefits: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／入院時食事療養費・生活療養費（標準負担額差額支給を除く） Meals and living expenses during hospitalization (excluding payment covering the difference with standard copayments)／件数 Cases"
+	benefitPaymentsValueInThousandsOfYenMealsAndLivingExpensesDuringHospitalizationExcludingPaymentCoveringTheDifferenceWithStandardCopaymentsCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／入院時食事療養費・生活療養費（標準負担額差額支給を除く） Meals and living expenses during hospitalization (excluding payment covering the difference with standard copayments)／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenMealsAndLivingExpensesDuringHospitalizationExcludingPaymentCoveringTheDifferenceWithStandardCopaymentsBenefits: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／訪問看護療養費 Home-visit nursing care expenses／件数 Cases"
+	benefitPaymentsValueInThousandsOfYenHomeVisitNursingCareExpensesCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／訪問看護療養費 Home-visit nursing care expenses／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenHomeVisitNursingCareExpensesBenefits: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／入院時食事療養費・生活療養費（標準負担額差額支給） Meals and living expenses during hospitalization (Payment of the difference with standard copayments)／件数 Cases"
+	benefitPaymentsValueInThousandsOfYenMealsAndLivingExpensesDuringHospitalizationPaymentOfTheDifferenceWithStandardCopaymentsCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／入院時食事療養費・生活療養費（標準負担額差額支給） Meals and living expenses during hospitalization (Payment of the difference with standard copayments)／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenMealsAndLivingExpensesDuringHospitalizationPaymentOfTheDifferenceWithStandardCopaymentsBenefits: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／療養費 Medical treatment expenses／件数 Cases"
+	benefitPaymentsValueInThousandsOfYenMedicalTreatmentExpensesCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／療養費 Medical treatment expenses／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenMedicalTreatmentExpensesBenefits: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／移送費 Transport expenses／件数 Cases"
+	benefitPaymentsValueInThousandsOfYenTransportExpensesCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／移送費 Transport expenses／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenTransportExpensesBenefits: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／高額療養費 High-cost medical treatment copayment reimbursement／件数 Cases"
+	benefitPaymentsValueInThousandsOfYenHighCostMedicalTreatmentCopaymentReimbursementCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／高額療養費 High-cost medical treatment copayment reimbursement／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenHighCostMedicalTreatmentCopaymentReimbursementBenefits: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／特別療養費 Specially insured medical expenses／件数 Cases"
+	benefitPaymentsValueInThousandsOfYenSpeciallyInsuredMedicalExpensesCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／特別療養費 Specially insured medical expenses／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenSpeciallyInsuredMedicalExpensesBenefits: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／世帯合算高額療養費 Total household high-cost medical treatment copayment reimbursement ／件数 Cases"
+	benefitPaymentsValueInThousandsOfYenTotalHouseholdHighCostMedicalTreatmentCopaymentReimbursementCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／世帯合算高額療養費 Total household high-cost medical treatment copayment reimbursement ／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenTotalHouseholdHighCostMedicalTreatmentCopaymentReimbursementBenefits: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／高額医療・高額介護合算療養費 Reimbursement for combined high-cost medical treatment and high-cost long-term care copayments／件数 Cases"
+	benefitPaymentsValueInThousandsOfYenReimbursementForCombinedHighCostMedicalTreatmentAndHighCostLongTermCareCopaymentsCases: Int
+	"給付状況（金額 千円）Benefit payments (Value in thousands of yen)／高額医療・高額介護合算療養費 Reimbursement for combined high-cost medical treatment and high-cost long-term care copayments／給付費 Benefits"
+	benefitPaymentsValueInThousandsOfYenReimbursementForCombinedHighCostMedicalTreatmentAndHighCostLongTermCareCopaymentsBenefits: Int
+}
+
+"One row of table 18-12 (3) of the Tokyo Statistical Yearbook of 2024: Health Insurance, (3) National Health Insurance."
+type TokyoHealthInsuranceNationalHealthInsurance {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"保険者数 Insurers／総数 Total 1)"
+	insurersTotal: Int
+	"保険者数 Insurers／公営 Public 1)"
+	insurersPublic: Int
+	"保険者数 Insurers／組合 Associations 1)"
+	insurersAssociations: Int
+	"世帯数 Households 1)"
+	households: Int
+	"被保険者数 Insured persons／総数 Total 1)"
+	insuredPersonsTotal: Int
+	"被保険者数 Insured persons／公営 Public 1)"
+	insuredPersonsPublic: Int
+	"被保険者数 Insured persons／組合 Associations 1)"
+	insuredPersonsAssociations: Int
+	"加入率（公営） Enrollment rate (Public) 1) 2)(%)"
+	enrollmentRatePublic: Float
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／総数 Total／件数 Cases 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenTotalCases: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／総数 Total／金額 Amount 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenTotalAmount: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養の給付 Medical treatment benefits／総数 Total／件数 Cases 3) 4)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentBenefitsTotalCases: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養の給付 Medical treatment benefits／総数 Total／金額 Amount 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentBenefitsTotalAmount: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養の給付 Medical treatment benefits／入院 Inpatient care／件数 Cases 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentBenefitsInpatientCareCases: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養の給付 Medical treatment benefits／入院 Inpatient care／金額 Amount 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentBenefitsInpatientCareAmount: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養の給付 Medical treatment benefits／入院外 Outpatient care／件数 Cases 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentBenefitsOutpatientCareCases: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養の給付 Medical treatment benefits／入院外 Outpatient care／金額 Amount 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentBenefitsOutpatientCareAmount: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養の給付 Medical treatment benefits／歯科 Dental／件数 Cases 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentBenefitsDentalCases: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養の給付 Medical treatment benefits／歯科 Dental／金額 Amount 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentBenefitsDentalAmount: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養の給付 Medical treatment benefits／調剤 Prescription drugs／件数 Cases 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentBenefitsPrescriptionDrugsCases: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養の給付 Medical treatment benefits／調剤 Prescription drugs／金額 Amount 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentBenefitsPrescriptionDrugsAmount: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養の給付 Medical treatment benefits／食事療養 Dietary treatment／件数 Cases 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentBenefitsDietaryTreatmentCases: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養の給付 Medical treatment benefits／食事療養 Dietary treatment／金額 Amount 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentBenefitsDietaryTreatmentAmount: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養の給付 Medical treatment benefits／訪問看護 Home-visit nursing care／件数 Cases 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentBenefitsHomeVisitNursingCareCases: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養の給付 Medical treatment benefits／訪問看護 Home-visit nursing care／金額 Amount 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentBenefitsHomeVisitNursingCareAmount: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養費等 Medical treatment expenses， etc.／総数 Total／件数 Cases 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentExpensesEtcTotalCases: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養費等 Medical treatment expenses， etc.／総数 Total／金額 Amount 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentExpensesEtcTotalAmount: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養費等 Medical treatment expenses， etc.／診療費 Medical service fees／件数 Cases 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentExpensesEtcMedicalServiceFeesCases: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養費等 Medical treatment expenses， etc.／診療費 Medical service fees／金額 Amount 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentExpensesEtcMedicalServiceFeesAmount: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養費等 Medical treatment expenses， etc.／食事療養 Meals／件数 Cases 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentExpensesEtcMealsCases: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養費等 Medical treatment expenses， etc.／食事療養 Meals／金額 Amount 3) 6)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentExpensesEtcMealsAmount: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養費等 Medical treatment expenses， etc.／移送費 Transfer expenses／件数 Cases 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentExpensesEtcTransferExpensesCases: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養費等 Medical treatment expenses， etc.／移送費 Transfer expenses／金額 Amount 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentExpensesEtcTransferExpensesAmount: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養費等 Medical treatment expenses， etc.／その他 Others／件数 Cases 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentExpensesEtcOthersCases: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／療養費等 Medical treatment expenses， etc.／その他 Others／金額 Amount 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenMedicalTreatmentExpensesEtcOthersAmount: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／高額療養費（再掲）High-cost medical treatment copayment reimbursement(Relisted) ／件数 Cases 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenHighCostMedicalTreatmentCopaymentReimbursementRelistedCases: Int
+	"給付状況（療養諸費）(金額 千円) Benefit payments ( Medical treatment related expenses ) (Value in thousands of yen)／高額療養費（再掲）High-cost medical treatment copayment reimbursement(Relisted) ／金額 Amount 3)"
+	benefitPaymentsMedicalTreatmentRelatedExpensesValueInThousandsOfYenHighCostMedicalTreatmentCopaymentReimbursementRelistedAmount: Int
+}
+
+"One row of table 18-12 (4) of the Tokyo Statistical Yearbook of 2024: Health Insurance, (4) Health Care System for Individuals Aged 75 and Over."
+type TokyoHealthInsuranceHealthCareSystemForIndividualsAged75AndOver {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"被保険者数 Insured persons 1)"
+	insuredPersons: Int
+	"医療費 (金額 千円) Total medical expenditures (Value in thousands of yen)／総数 Total／件数 Cases"
+	totalMedicalExpendituresValueInThousandsOfYenTotalCases: Int
+	"医療費 (金額 千円) Total medical expenditures (Value in thousands of yen)／総数 Total／金額 Amount"
+	totalMedicalExpendituresValueInThousandsOfYenTotalAmount: Int
+	"医療費 (金額 千円) Total medical expenditures (Value in thousands of yen)／診療費 Medical service fees／入院 Inpatient care／件数 Cases"
+	totalMedicalExpendituresValueInThousandsOfYenMedicalServiceFeesInpatientCareCases: Int
+	"医療費 (金額 千円) Total medical expenditures (Value in thousands of yen)／診療費 Medical service fees／入院 Inpatient care／金額 Amount"
+	totalMedicalExpendituresValueInThousandsOfYenMedicalServiceFeesInpatientCareAmount: Int
+	"医療費 (金額 千円) Total medical expenditures (Value in thousands of yen)／診療費 Medical service fees／入院外 Outpatient care／件数 Cases"
+	totalMedicalExpendituresValueInThousandsOfYenMedicalServiceFeesOutpatientCareCases: Int
+	"医療費 (金額 千円) Total medical expenditures (Value in thousands of yen)／診療費 Medical service fees／入院外 Outpatient care／金額 Amount"
+	totalMedicalExpendituresValueInThousandsOfYenMedicalServiceFeesOutpatientCareAmount: Int
+	"医療費 (金額 千円) Total medical expenditures (Value in thousands of yen)／診療費 Medical service fees／歯科 Dental／件数 Cases"
+	totalMedicalExpendituresValueInThousandsOfYenMedicalServiceFeesDentalCases: Int
+	"医療費 (金額 千円) Total medical expenditures (Value in thousands of yen)／診療費 Medical service fees／歯科 Dental／金額 Amount"
+	totalMedicalExpendituresValueInThousandsOfYenMedicalServiceFeesDentalAmount: Int
+	"医療費 (金額 千円) Total medical expenditures (Value in thousands of yen)／調剤 Prescription drugs／件数 Cases"
+	totalMedicalExpendituresValueInThousandsOfYenPrescriptionDrugsCases: Int
+	"医療費 (金額 千円) Total medical expenditures (Value in thousands of yen)／調剤 Prescription drugs／金額 Amount"
+	totalMedicalExpendituresValueInThousandsOfYenPrescriptionDrugsAmount: Int
+	"医療費 (金額 千円) Total medical expenditures (Value in thousands of yen)／食事療養・生活療養 Dietary treatment， living support／件数 Cases"
+	totalMedicalExpendituresValueInThousandsOfYenDietaryTreatmentLivingSupportCases: Int
+	"医療費 (金額 千円) Total medical expenditures (Value in thousands of yen)／食事療養・生活療養 Dietary treatment， living support／金額 Amount"
+	totalMedicalExpendituresValueInThousandsOfYenDietaryTreatmentLivingSupportAmount: Int
+	"医療費 (金額 千円) Total medical expenditures (Value in thousands of yen)／訪問看護 Home-visit nursing care／件数 Cases"
+	totalMedicalExpendituresValueInThousandsOfYenHomeVisitNursingCareCases: Int
+	"医療費 (金額 千円) Total medical expenditures (Value in thousands of yen)／訪問看護 Home-visit nursing care／金額 Amount"
+	totalMedicalExpendituresValueInThousandsOfYenHomeVisitNursingCareAmount: Int
+	"医療費 (金額 千円) Total medical expenditures (Value in thousands of yen)／療養費等 Medical treatment expenses， etc.／件数 Cases"
+	totalMedicalExpendituresValueInThousandsOfYenMedicalTreatmentExpensesEtcCases: Int
+	"医療費 (金額 千円) Total medical expenditures (Value in thousands of yen)／療養費等 Medical treatment expenses， etc.／金額 Amount"
+	totalMedicalExpendituresValueInThousandsOfYenMedicalTreatmentExpensesEtcAmount: Int
+	"うち保険者負担分 of which Expenses paid by insurers"
+	ofWhichExpensesPaidByInsurers: Int
+}
+
+"One row of table 18-13 (1) of the Tokyo Statistical Yearbook of 2024: Pension Insurance, (1) National Pension."
+type TokyoPensionInsuranceNationalPension {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"被保険者数 Number of insured persons／総数 Total"
+	numberOfInsuredPersonsTotal: Int
+	"被保険者数 Number of insured persons／第1号 Category-1"
+	numberOfInsuredPersonsCategory1: Int
+	"被保険者数 Number of insured persons／任意加入 Voluntary coverage"
+	numberOfInsuredPersonsVoluntaryCoverage: Int
+	"被保険者数 Number of insured persons／第3号 Category-3"
+	numberOfInsuredPersonsCategory3: Int
+	"保険料免除被保険者数 Number of contribution-exemptinsured persons 1)"
+	numberOfContributionExemptinsuredPersons: Int
+	"保険料納付状況（年度） Collection of insurance premiums (Fiscal year)／納付対象月数 Number of months due 2)"
+	collectionOfInsurancePremiumsFiscalYearNumberOfMonthsDue: Int
+	"保険料納付状況（年度） Collection of insurance premiums (Fiscal year)／納付月数 Number of months paid 2)"
+	collectionOfInsurancePremiumsFiscalYearNumberOfMonthsPaid: Int
+	"保険料納付状況（年度） Collection of insurance premiums (Fiscal year)／納付率 Collection rate (%)"
+	collectionOfInsurancePremiumsFiscalYearCollectionRate: Float
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／総数 Total／受給者数 Recipients"
+	pensionRecipientsValueInThousandsOfYenTotalRecipients: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／総数 Total／年金額 Benefits 3)"
+	pensionRecipientsValueInThousandsOfYenTotalBenefits: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／老齢年金 Old-age pension／老齢基礎 Old-age basic pension／受給者数 Recipients"
+	pensionRecipientsValueInThousandsOfYenOldAgePensionOldAgeBasicPensionRecipients: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／老齢年金 Old-age pension／老齢基礎 Old-age basic pension／年金額 Benefits"
+	pensionRecipientsValueInThousandsOfYenOldAgePensionOldAgeBasicPensionBenefits: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／老齢年金 Old-age pension／老齢基礎 Old-age basic pension／うち25年以上 of which Premiums paid for at least 25 years／受給者数 Recipients"
+	pensionRecipientsValueInThousandsOfYenOldAgePensionOldAgeBasicPensionOfWhichPremiumsPaidForAtLeast25YearsRecipients: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／老齢年金 Old-age pension／老齢基礎 Old-age basic pension／うち25年以上 of which Premiums paid for at least 25 years／年金額 Benefits"
+	pensionRecipientsValueInThousandsOfYenOldAgePensionOldAgeBasicPensionOfWhichPremiumsPaidForAtLeast25YearsBenefits: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／老齢年金 Old-age pension／老齢（旧法） Old-age pension (Former law)／受給者数 Recipients"
+	pensionRecipientsValueInThousandsOfYenOldAgePensionOldAgePensionFormerLawRecipients: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／老齢年金 Old-age pension／老齢（旧法） Old-age pension (Former law)／年金額 Benefits"
+	pensionRecipientsValueInThousandsOfYenOldAgePensionOldAgePensionFormerLawBenefits: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／老齢年金 Old-age pension／通算年金（旧 法）Total pension (Former law)／受給者数 Recipients"
+	pensionRecipientsValueInThousandsOfYenOldAgePensionTotalPensionFormerLawRecipients: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／老齢年金 Old-age pension／通算年金（旧 法）Total pension (Former law)／年金額 Benefits"
+	pensionRecipientsValueInThousandsOfYenOldAgePensionTotalPensionFormerLawBenefits: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／障害年金 Disability pension／障害基礎（30条2・3) Disability basic pension (Article 30. 2＆3)／受給者数 Recipients"
+	pensionRecipientsValueInThousandsOfYenDisabilityPension302DisabilityBasicPensionArticle30_2Recipients: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／障害年金 Disability pension／障害基礎（30条2・3) Disability basic pension (Article 30. 2＆3)／年金額 Benefits"
+	pensionRecipientsValueInThousandsOfYenDisabilityPension302DisabilityBasicPensionArticle30_2Benefits: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／障害年金 Disability pension／障害基礎（30条4、附則第25条) Disability basic pension (Article 30. 4 or Supplementary Provisions Article 25)／受給者数 Recipients"
+	pensionRecipientsValueInThousandsOfYenDisabilityPension304_25DisabilityBasicPensionArticle30_4OrSupplementaryProvisionsArticle25Recipients: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／障害年金 Disability pension／障害基礎（30条4、附則第25条) Disability basic pension (Article 30. 4 or Supplementary Provisions Article 25)／年金額 Benefits"
+	pensionRecipientsValueInThousandsOfYenDisabilityPension304_25DisabilityBasicPensionArticle30_4OrSupplementaryProvisionsArticle25Benefits: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／障害年金 Disability pension／障害（旧法）Disability pension (Former law)／受給者数 Recipients"
+	pensionRecipientsValueInThousandsOfYenDisabilityPensionDisabilityPensionFormerLawRecipients: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／障害年金 Disability pension／障害（旧法）Disability pension (Former law)／年金額 Benefits"
+	pensionRecipientsValueInThousandsOfYenDisabilityPensionDisabilityPensionFormerLawBenefits: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／遺族年金 Survivors' pension／遺族基礎 Survivors' basic pension／受給者数 Recipients"
+	pensionRecipientsValueInThousandsOfYenSurvivorsPensionSurvivorsBasicPensionRecipients: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／遺族年金 Survivors' pension／遺族基礎 Survivors' basic pension／年金額 Benefits"
+	pensionRecipientsValueInThousandsOfYenSurvivorsPensionSurvivorsBasicPensionBenefits: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／遺族年金 Survivors' pension／遺族（旧法） Survivors' pension (Former law)／受給者数 Recipients"
+	pensionRecipientsValueInThousandsOfYenSurvivorsPensionSurvivorsPensionFormerLawRecipients: Int
+	"年金受給者状況 (金額 千円) Pension recipients (Value in thousands of yen)／遺族年金 Survivors' pension／遺族（旧法） Survivors' pension (Former law)／年金額 Benefits"
+	pensionRecipientsValueInThousandsOfYenSurvivorsPensionSurvivorsPensionFormerLawBenefits: Int
+	"一時金状況（年度）（千円）Lump-sum payments (Fiscal year) (Value in thousands of yen)／死亡一時金 Lump-sum death benefits／件数 Cases"
+	lumpSumPaymentsFiscalYearValueInThousandsOfYenLumpSumDeathBenefitsCases: Int
+	"一時金状況（年度）（千円）Lump-sum payments (Fiscal year) (Value in thousands of yen)／死亡一時金 Lump-sum death benefits／金額 Amount"
+	lumpSumPaymentsFiscalYearValueInThousandsOfYenLumpSumDeathBenefitsAmount: Int
+	"一時金状況（年度）（千円）Lump-sum payments (Fiscal year) (Value in thousands of yen)／特別一時金 Special lump-sum payment／件数 Cases"
+	lumpSumPaymentsFiscalYearValueInThousandsOfYenSpecialLumpSumPaymentCases: Int
+	"一時金状況（年度）（千円）Lump-sum payments (Fiscal year) (Value in thousands of yen)／特別一時金 Special lump-sum payment／金額 Amount"
+	lumpSumPaymentsFiscalYearValueInThousandsOfYenSpecialLumpSumPaymentAmount: Int
+}
+
+"One row of table 18-13 (2) of the Tokyo Statistical Yearbook of 2024: Pension Insurance, (2) Employees' Pension Insurance."
+type TokyoPensionInsuranceEmployeesPensionInsurance {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"事業所数 Workplaces covered／総数 Total"
+	workplacesCoveredTotal: Int
+	"事業所数 Workplaces covered／総数 Total／うち船舶所有者 Vessel owners"
+	workplacesCoveredTotalVesselOwners: Int
+	"被保険者数 Number of insured persons／総数 Total"
+	numberOfInsuredPersonsTotal: Int
+	"被保険者数 Number of insured persons／総数 Total／（再掲）(Relisted) 高齢任意 Voluntary old-age coverage"
+	numberOfInsuredPersonsTotalVoluntaryOldAgeCoverage: Int
+	"被保険者数 Number of insured persons／総数 Total／（再掲）(Relisted) 育児休業等 Childcare leave， etc."
+	numberOfInsuredPersonsTotalChildcareLeaveEtc: Int
+	"被保険者数 Number of insured persons／総数 Total／船員を除く Excluding mariners／合計 Total"
+	numberOfInsuredPersonsTotalExcludingMarinersTotal: Int
+	"被保険者数 Number of insured persons／総数 Total／船員を除く Excluding mariners／一般男子 Male (Non-miners) 2)"
+	numberOfInsuredPersonsTotalExcludingMarinersMaleNonMiners: Int
+	"被保険者数 Number of insured persons／総数 Total／船員を除く Excluding mariners／女子 Female 2)"
+	numberOfInsuredPersonsTotalExcludingMarinersFemale: Int
+	"被保険者数 Number of insured persons／総数 Total／船員を除く Excluding mariners／坑内員 Miners"
+	numberOfInsuredPersonsTotalExcludingMarinersMiners: Int
+	"被保険者数 Number of insured persons／総数 Total／船員 Mariners"
+	numberOfInsuredPersonsTotalMariners: Int
+	"平均標準報酬月額（円）Average monthly standard remuneration (yen)／平均 Average"
+	averageMonthlyStandardRemunerationYenAverage: Int
+	"平均標準報酬月額（円）Average monthly standard remuneration (yen)／船員を除く平均 Average excluding mariners"
+	averageMonthlyStandardRemunerationYenAverageExcludingMariners: Int
+	"平均標準報酬月額（円）Average monthly standard remuneration (yen)／船員を除く平均 Average excluding mariners／うち一般男子 b) Male (Non-miners)"
+	averageMonthlyStandardRemunerationYenAverageExcludingMarinersBMaleNonMiners: Int
+	"平均標準報酬月額（円）Average monthly standard remuneration (yen)／船員を除く平均 Average excluding mariners／うち女子 Female"
+	averageMonthlyStandardRemunerationYenAverageExcludingMarinersFemale: Int
+	"平均標準報酬月額（円）Average monthly standard remuneration (yen)／船員を除く平均 Average excluding mariners／うち坑内員 Miners"
+	averageMonthlyStandardRemunerationYenAverageExcludingMarinersMiners: Int
+	"平均標準報酬月額（円）Average monthly standard remuneration (yen)／船員 Mariner"
+	averageMonthlyStandardRemunerationYenMariner: Int
+	"保険料徴収状況（年度）（千円）Premiums collected ( Fiscal year ) (In thousands of yen)／ 徴収決定済額 Amount determined for collection 3)"
+	premiumsCollectedFiscalYearInThousandsOfYenAmountDeterminedForCollection: Float
+	"保険料徴収状況（年度）（千円）Premiums collected ( Fiscal year ) (In thousands of yen)／ 収納済額 Amount paid"
+	premiumsCollectedFiscalYearInThousandsOfYenAmountPaid: Float
+	"年金受給者状況（金額 千円）Pension recipients (Value in thousands of yen)／総数 Total／受給者数 Recipients 4) 5)"
+	pensionRecipientsValueInThousandsOfYenTotalRecipients: Int
+	"年金受給者状況（金額 千円）Pension recipients (Value in thousands of yen)／総数 Total／年金額 Benefits 4) 5)"
+	pensionRecipientsValueInThousandsOfYenTotalBenefits: Float
+	"年金受給者状況（金額 千円）Pension recipients (Value in thousands of yen)／老齢（退職）Old-age pension (Retirement) ／受給者数 Recipients 4) 5)"
+	pensionRecipientsValueInThousandsOfYenOldAgePensionRetirementRecipients: Int
+	"年金受給者状況（金額 千円）Pension recipients (Value in thousands of yen)／老齢（退職）Old-age pension (Retirement) ／年金額 Benefits 4) 5)"
+	pensionRecipientsValueInThousandsOfYenOldAgePensionRetirementBenefits: Int
+	"年金受給者状況（金額 千円）Pension recipients (Value in thousands of yen)／通算老齢（通算退職）・25年未満 Total amount of old-age pension， less than 25 years／受給者数 Recipients 4) 5)"
+	pensionRecipientsValueInThousandsOfYenTotalAmountOfOldAgePensionLessThan25YearsRecipients: Int
+	"年金受給者状況（金額 千円）Pension recipients (Value in thousands of yen)／通算老齢（通算退職）・25年未満 Total amount of old-age pension， less than 25 years／年金額 Benefits 4) 5)"
+	pensionRecipientsValueInThousandsOfYenTotalAmountOfOldAgePensionLessThan25YearsBenefits: Int
+	"年金受給者状況（金額 千円）Pension recipients (Value in thousands of yen)／障害 Disability pension／受給者数 Recipients 4) 5)"
+	pensionRecipientsValueInThousandsOfYenDisabilityPensionRecipients: Int
+	"年金受給者状況（金額 千円）Pension recipients (Value in thousands of yen)／障害 Disability pension／年金額 Benefits 4) 5)"
+	pensionRecipientsValueInThousandsOfYenDisabilityPensionBenefits: Int
+	"年金受給者状況（金額 千円）Pension recipients (Value in thousands of yen)／遺族 Survivors’ pension／受給者数 Recipients 4) 5)"
+	pensionRecipientsValueInThousandsOfYenSurvivorsPensionRecipients: Int
+	"年金受給者状況（金額 千円）Pension recipients (Value in thousands of yen)／遺族 Survivors’ pension／年金額 Benefits 4) 5)"
+	pensionRecipientsValueInThousandsOfYenSurvivorsPensionBenefits: Int
+	"年金受給者状況（金額 千円）Pension recipients (Value in thousands of yen)／通算遺族 Total survors’ pension／受給者数 Recipients 4) 5)"
+	pensionRecipientsValueInThousandsOfYenTotalSurvorsPensionRecipients: Int
+	"年金受給者状況（金額 千円 Pension recipients (Value in thousands of yen)／通算遺族 Total survors’ pension／年金額 Benefits 4) 5)"
+	pensionRecipientsValueInThousandsOfYenTotalSurvorsPensionBenefits: Int
+}

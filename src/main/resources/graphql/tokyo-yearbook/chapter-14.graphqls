@@ -1,0 +1,372 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 14. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Monthly Average of Living Expenses by Use per Household (All Households). Table 14-1 of the Tokyo Statistical Yearbook of 2024, 14-1 1世帯当たり年平均1か月間の用途別生計支出（全世帯）, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, numOfHouseholdsSurveyed, numOfPersonsPerHousehold, numOfEarnersPerHousehold, averageAgeOfHouseholdHead, livingExpenses and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoMonthlyAverageOfLivingExpensesByUsePerHousehold(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoMonthlyAverageOfLivingExpensesByUsePerHousehold!]
+
+	"""
+	Monthly Average of Income and Living Expenses by Use per Household (Workers' Households). Table 14-2 of the Tokyo Statistical Yearbook of 2024, 14-2 1世帯当たり年平均1か月間の収入と用途別生計支出（勤労者世帯）, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, numOfHouseholdsSurveyed, numOfPersonsPerHousehold, numOfEarnersPerHousehold, averageAgeOfHouseholdHead, realIncome and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoMonthlyAverageOfIncomeAndLivingExpensesByUsePerHousehold(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoMonthlyAverageOfIncomeAndLivingExpensesByUsePerHousehold!]
+
+}
+
+"One row of table 14-1 of the Tokyo Statistical Yearbook of 2024: Monthly Average of Living Expenses by Use per Household (All Households)."
+type TokyoMonthlyAverageOfLivingExpensesByUsePerHousehold {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"調査世帯数 Num. of households surveyed"
+	numOfHouseholdsSurveyed: Int
+	"世帯人員 Num. of persons per household"
+	numOfPersonsPerHousehold: Float
+	"有業人員 Num. of earners per household"
+	numOfEarnersPerHousehold: Float
+	"世帯主平均年齢 Average age of household head"
+	averageAgeOfHouseholdHead: Float
+	"生計支出 Living expenses"
+	livingExpenses: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures"
+	livingExpensesConsumptionExpenditures: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food"
+	livingExpensesConsumptionExpendituresFood: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／穀類 Cereals"
+	livingExpensesConsumptionExpendituresFoodCereals: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／魚介類 Fish & shellfish"
+	livingExpensesConsumptionExpendituresFoodFishShellfish: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／肉類 Meat"
+	livingExpensesConsumptionExpendituresFoodMeat: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／乳卵類 Dairy products & eggs"
+	livingExpensesConsumptionExpendituresFoodDairyProductsEggs: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／野菜・海藻 Vegetables & seaweeds"
+	livingExpensesConsumptionExpendituresFoodVegetablesSeaweeds: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／果物 Fruits"
+	livingExpensesConsumptionExpendituresFoodFruits: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／油脂・調味料 Oils， fats & seasonings"
+	livingExpensesConsumptionExpendituresFoodOilsFatsSeasonings: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／菓子類 Cakes & candies"
+	livingExpensesConsumptionExpendituresFoodCakesCandies: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／調理食品 Cooked food"
+	livingExpensesConsumptionExpendituresFoodCookedFood: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／飲料 Beverages"
+	livingExpensesConsumptionExpendituresFoodBeverages: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／酒類 Alcoholic beverages"
+	livingExpensesConsumptionExpendituresFoodAlcoholicBeverages: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／外食 Meals outside the home"
+	livingExpensesConsumptionExpendituresFoodMealsOutsideTheHome: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／住居 Housing"
+	livingExpensesConsumptionExpendituresHousing: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／住居 Housing／家賃地代 Rents for dwelling & land"
+	livingExpensesConsumptionExpendituresHousingRentsForDwellingLand: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／住居 Housing／設備修繕・維持 Repairs & maintenance"
+	livingExpensesConsumptionExpendituresHousingRepairsMaintenance: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／光熱・水道 Fuel， light & water charges"
+	livingExpensesConsumptionExpendituresFuelLightWaterCharges: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／光熱・水道 Fuel， light & water charges／電気代 Electricity"
+	livingExpensesConsumptionExpendituresFuelLightWaterChargesElectricity: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／光熱・水道 Fuel， light & water charges／ガス代 Gas"
+	livingExpensesConsumptionExpendituresFuelLightWaterChargesGas: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／光熱・水道 Fuel， light & water charges／他の光熱 Other fuel & light"
+	livingExpensesConsumptionExpendituresFuelLightWaterChargesOtherFuelLight: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／光熱・水道 Fuel， light & water charges／上下水道料 Water & sewerage charges"
+	livingExpensesConsumptionExpendituresFuelLightWaterChargesWaterSewerageCharges: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／家具・家事用品 Furniture & household utensils"
+	livingExpensesConsumptionExpendituresFurnitureHouseholdUtensils: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／家具・家事用品 Furniture & household utensils／家庭用耐久財 Household durable goods"
+	livingExpensesConsumptionExpendituresFurnitureHouseholdUtensilsHouseholdDurableGoods: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／家具・家事用品 Furniture & household utensils／室内装備・装飾品 Interior furnishings & decorations"
+	livingExpensesConsumptionExpendituresFurnitureHouseholdUtensilsInteriorFurnishingsDecorations: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／家具・家事用品 Furniture & household utensils／寝具類 Bedding"
+	livingExpensesConsumptionExpendituresFurnitureHouseholdUtensilsBedding: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／家具・家事用品 Furniture & household utensils／家事雑貨 Domestic utensils"
+	livingExpensesConsumptionExpendituresFurnitureHouseholdUtensilsDomesticUtensils: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／家具・家事用品 Furniture & household utensils／家事用消耗品 Domestic non-durable goods"
+	livingExpensesConsumptionExpendituresFurnitureHouseholdUtensilsDomesticNonDurableGoods: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／家具・家事用品 Furniture & household utensils／家事サービス Domestic services"
+	livingExpensesConsumptionExpendituresFurnitureHouseholdUtensilsDomesticServices: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear"
+	livingExpensesConsumptionExpendituresClothingFootwear: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear／和服 Japanese clothing"
+	livingExpensesConsumptionExpendituresClothingFootwearJapaneseClothing: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear／洋服 Clothing"
+	livingExpensesConsumptionExpendituresClothingFootwearClothing: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear／シャツ・セーター類 Shirts & sweaters"
+	livingExpensesConsumptionExpendituresClothingFootwearShirtsSweaters: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear／下着類 Underwear"
+	livingExpensesConsumptionExpendituresClothingFootwearUnderwear: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear／生地・糸類 Cloth & thread"
+	livingExpensesConsumptionExpendituresClothingFootwearClothThread: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear／他の被服 Other clothing"
+	livingExpensesConsumptionExpendituresClothingFootwearOtherClothing: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear／履物類 Footwear"
+	livingExpensesConsumptionExpendituresClothingFootwearFootwear: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear／被服関連サービス Services related to clothing"
+	livingExpensesConsumptionExpendituresClothingFootwearServicesRelatedToClothing: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／保健医療 Medical care"
+	livingExpensesConsumptionExpendituresMedicalCare: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／保健医療 Medical care／医薬品 Medicines"
+	livingExpensesConsumptionExpendituresMedicalCareMedicines: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／保健医療 Medical care／健康保持用摂取品 Health fortification"
+	livingExpensesConsumptionExpendituresMedicalCareHealthFortification: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／保健医療 Medical care／保健医療用品・器具 Medical supplies & appliances"
+	livingExpensesConsumptionExpendituresMedicalCareMedicalSuppliesAppliances: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／保健医療 Medical care／保健医療サービス Medical services"
+	livingExpensesConsumptionExpendituresMedicalCareMedicalServices: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／交通・ 通信 Transportation & communication"
+	livingExpensesConsumptionExpendituresTransportationCommunication: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／交通・ 通信 Transportation & communication／交通 Public transportation"
+	livingExpensesConsumptionExpendituresTransportationCommunicationPublicTransportation: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／交通・ 通信 Transportation & communication／自動車等関係費 Private transportation"
+	livingExpensesConsumptionExpendituresTransportationCommunicationPrivateTransportation: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／交通・ 通信 Transportation & communication／通信 Communication"
+	livingExpensesConsumptionExpendituresTransportationCommunicationCommunication: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／教育 Education"
+	livingExpensesConsumptionExpendituresEducation: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／教育 Education／授業料等 School fees"
+	livingExpensesConsumptionExpendituresEducationSchoolFees: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／教育 Education／教科書・学習参考教材 School textbooks & reference books for study"
+	livingExpensesConsumptionExpendituresEducationSchoolTextbooksReferenceBooksForStudy: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／教育 Education／補習教育 Tutorial fees"
+	livingExpensesConsumptionExpendituresEducationTutorialFees: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／教養娯楽 Culture & recreation"
+	livingExpensesConsumptionExpendituresCultureRecreation: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／教養娯楽 Culture & recreation／教養娯楽用耐久財 Recreational durable goods"
+	livingExpensesConsumptionExpendituresCultureRecreationRecreationalDurableGoods: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／教養娯楽 Culture & recreation／教養娯楽用品 Recreational goods"
+	livingExpensesConsumptionExpendituresCultureRecreationRecreationalGoods: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／教養娯楽 Culture & recreation／書籍・他の印刷物 Books & other reading materials"
+	livingExpensesConsumptionExpendituresCultureRecreationBooksOtherReadingMaterials: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／教養娯楽 Culture & recreation／教養娯楽サービス Recreational services"
+	livingExpensesConsumptionExpendituresCultureRecreationRecreationalServices: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／その他の消費支出 Other consumption expenditures"
+	livingExpensesConsumptionExpendituresOtherConsumptionExpenditures: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／その他の消費支出 Other consumption expenditures／諸雑費 Miscellaneous"
+	livingExpensesConsumptionExpendituresOtherConsumptionExpendituresMiscellaneous: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／その他の消費支出 Other consumption expenditures／こづかい Pocket money"
+	livingExpensesConsumptionExpendituresOtherConsumptionExpendituresPocketMoney: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／その他の消費支出 Other consumption expenditures／交際費 Social expenses"
+	livingExpensesConsumptionExpendituresOtherConsumptionExpendituresSocialExpenses: Int
+	"生計支出 Living expenses／消費支出 Consumption expenditures／その他の消費支出 Other consumption expenditures／仕送り金 Remittance"
+	livingExpensesConsumptionExpendituresOtherConsumptionExpendituresRemittance: Int
+	"生計支出 Living expenses／土地家屋購入 Purchase of house and land"
+	livingExpensesPurchaseOfHouseAndLand: Int
+}
+
+"One row of table 14-2 of the Tokyo Statistical Yearbook of 2024: Monthly Average of Income and Living Expenses by Use per Household (Workers' Households)."
+type TokyoMonthlyAverageOfIncomeAndLivingExpensesByUsePerHousehold {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"調査世帯数 Num. of households surveyed"
+	numOfHouseholdsSurveyed: Int
+	"世帯人員 Num. of persons per household"
+	numOfPersonsPerHousehold: Float
+	"有業人員 Num. of earners per household"
+	numOfEarnersPerHousehold: Float
+	"世帯主平均年齢 Average age of household head"
+	averageAgeOfHouseholdHead: Float
+	"実収入 Real income"
+	realIncome: Int
+	"実収入 Real income／経常収入 Current income"
+	realIncomeCurrentIncome: Int
+	"実収入 Real income／経常収入 Current income／勤め先収入 Wages & salaries"
+	realIncomeCurrentIncomeWagesSalaries: Int
+	"実収入 Real income／経常収入 Current income／勤め先収入 Wages & salaries／世帯主収入 Household heads"
+	realIncomeCurrentIncomeWagesSalariesHouseholdHeads: Int
+	"実収入 Real income／経常収入 Current income／勤め先収入 Wages & salaries／世帯主収入 Household heads／うち男 of which Male"
+	realIncomeCurrentIncomeWagesSalariesHouseholdHeadsOfWhichMale: Int
+	"実収入 Real income／経常収入 Current income／勤め先収入 Wages & salaries／世帯主収入 Household heads／定期収入 Regular"
+	realIncomeCurrentIncomeWagesSalariesHouseholdHeadsRegular: Int
+	"実収入 Real income／経常収入 Current income／勤め先収入 Wages & salaries／世帯主収入 Household heads／臨時収入 Temporary"
+	realIncomeCurrentIncomeWagesSalariesHouseholdHeadsTemporary: Int
+	"実収入 Real income／経常収入 Current income／勤め先収入 Wages & salaries／世帯主収入 Household heads／賞与 Bonuses"
+	realIncomeCurrentIncomeWagesSalariesHouseholdHeadsBonuses: Int
+	"実収入 Real income／経常収入 Current income／勤め先収入 Wages & salaries／世帯主の配偶者の収入 Spouse of household heads"
+	realIncomeCurrentIncomeWagesSalariesSpouseOfHouseholdHeads: Int
+	"実収入 Real income／経常収入 Current income／勤め先収入 Wages & salaries／世帯主の配偶者の収入 Spouse of household heads／うち女 of which Female"
+	realIncomeCurrentIncomeWagesSalariesSpouseOfHouseholdHeadsOfWhichFemale: Int
+	"実収入 Real income／経常収入 Current income／勤め先収入 Wages & salaries／他の世帯員収入 Other household members"
+	realIncomeCurrentIncomeWagesSalariesOtherHouseholdMembers: Int
+	"実収入 Real income／経常収入 Current income／事業・内職収入 Income from self-employment & piecework"
+	realIncomeCurrentIncomeIncomeFromSelfEmploymentPiecework: Int
+	"実収入 Real income／経常収入 Current income／事業・内職収入 Income from self-employment & piecework／家賃収入 Houses rents"
+	realIncomeCurrentIncomeIncomeFromSelfEmploymentPieceworkHousesRents: Int
+	"実収入 Real income／経常収入 Current income／事業・内職収入 Income from self-employment & piecework／他の事業収入 Other self-employment"
+	realIncomeCurrentIncomeIncomeFromSelfEmploymentPieceworkOtherSelfEmployment: Int
+	"実収入 Real income／経常収入 Current income／事業・内職収入 Income from self-employment & piecework／内職収入 Piecework"
+	realIncomeCurrentIncomeIncomeFromSelfEmploymentPieceworkPiecework: Int
+	"実収入 Real income／経常収入 Current income／他の経常収入 Other current income"
+	realIncomeCurrentIncomeOtherCurrentIncome: Int
+	"実収入 Real income／特別収入 Non-current income"
+	realIncomeNonCurrentIncome: Int
+	"可処分所得 Disposable income"
+	disposableIncome: Int
+	"実支出 Expenditures"
+	expenditures: Int
+	"実支出 Expenditures／生計支出 Living expenses"
+	expendituresLivingExpenses: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures"
+	expendituresLivingExpensesConsumptionExpenditures: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food"
+	expendituresLivingExpensesConsumptionExpendituresFood: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／穀類 Cereals"
+	expendituresLivingExpensesConsumptionExpendituresFoodCereals: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／魚介類 Fish & shellfish"
+	expendituresLivingExpensesConsumptionExpendituresFoodFishShellfish: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／肉類 Meat"
+	expendituresLivingExpensesConsumptionExpendituresFoodMeat: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／乳卵類 Dairy products & eggs"
+	expendituresLivingExpensesConsumptionExpendituresFoodDairyProductsEggs: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／野菜・海藻 Vegetables & seaweeds"
+	expendituresLivingExpensesConsumptionExpendituresFoodVegetablesSeaweeds: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／果物 Fruits"
+	expendituresLivingExpensesConsumptionExpendituresFoodFruits: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／油脂・調味料 Oils， fats & seasonings"
+	expendituresLivingExpensesConsumptionExpendituresFoodOilsFatsSeasonings: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／菓子類 Cakes & candies"
+	expendituresLivingExpensesConsumptionExpendituresFoodCakesCandies: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／調理食品 Cooked food"
+	expendituresLivingExpensesConsumptionExpendituresFoodCookedFood: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／飲料 Beverages"
+	expendituresLivingExpensesConsumptionExpendituresFoodBeverages: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／酒類 Alcoholic beverages"
+	expendituresLivingExpensesConsumptionExpendituresFoodAlcoholicBeverages: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／食料 Food／外食 Meals outside the home"
+	expendituresLivingExpensesConsumptionExpendituresFoodMealsOutsideTheHome: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／住居 Housing"
+	expendituresLivingExpensesConsumptionExpendituresHousing: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／住居 Housing／家賃地代 Rents for dwelling & land"
+	expendituresLivingExpensesConsumptionExpendituresHousingRentsForDwellingLand: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／住居 Housing／設備修繕・維持 Repairs & maintenance"
+	expendituresLivingExpensesConsumptionExpendituresHousingRepairsMaintenance: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／光熱・水道 Fuel， light & water charges"
+	expendituresLivingExpensesConsumptionExpendituresFuelLightWaterCharges: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／光熱・水道 Fuel， light & water charges／電気代 Electricity"
+	expendituresLivingExpensesConsumptionExpendituresFuelLightWaterChargesElectricity: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／光熱・水道 Fuel， light & water charges／ガス代 Gas"
+	expendituresLivingExpensesConsumptionExpendituresFuelLightWaterChargesGas: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／光熱・水道 Fuel， light & water charges／他の光熱 Other fuel & light"
+	expendituresLivingExpensesConsumptionExpendituresFuelLightWaterChargesOtherFuelLight: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／光熱・水道 Fuel， light & water charges／上下水道料 Water & sewerage charges"
+	expendituresLivingExpensesConsumptionExpendituresFuelLightWaterChargesWaterSewerageCharges: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／家具・家事用品 Furniture & household utensils"
+	expendituresLivingExpensesConsumptionExpendituresFurnitureHouseholdUtensils: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／家具・家事用品 Furniture & household utensils／家庭用耐久財 Household durable goods"
+	expendituresLivingExpensesConsumptionExpendituresFurnitureHouseholdUtensilsHouseholdDurableGoods: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／家具・家事用品 Furniture & household utensils／室内装備・装飾品 Interior furnishings & decorations"
+	expendituresLivingExpensesConsumptionExpendituresFurnitureHouseholdUtensilsInteriorFurnishingsDecorations: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／家具・家事用品 Furniture & household utensils／寝具類 Bedding"
+	expendituresLivingExpensesConsumptionExpendituresFurnitureHouseholdUtensilsBedding: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／家具・家事用品 Furniture & household utensils／家事雑貨 Domestic utensils"
+	expendituresLivingExpensesConsumptionExpendituresFurnitureHouseholdUtensilsDomesticUtensils: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／家具・家事用品 Furniture & household utensils／家事用消耗品 Domestic nondurable goods"
+	expendituresLivingExpensesConsumptionExpendituresFurnitureHouseholdUtensilsDomesticNondurableGoods: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／家具・家事用品 Furniture & household utensils／家事サービス Domestic services"
+	expendituresLivingExpensesConsumptionExpendituresFurnitureHouseholdUtensilsDomesticServices: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear"
+	expendituresLivingExpensesConsumptionExpendituresClothingFootwear: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear／和服 Japanese clothing"
+	expendituresLivingExpensesConsumptionExpendituresClothingFootwearJapaneseClothing: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear／洋服 Clothing"
+	expendituresLivingExpensesConsumptionExpendituresClothingFootwearClothing: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear／シャツ・セーター類 Shirts & sweaters"
+	expendituresLivingExpensesConsumptionExpendituresClothingFootwearShirtsSweaters: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear／下着類 Underwear"
+	expendituresLivingExpensesConsumptionExpendituresClothingFootwearUnderwear: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear／生地・糸類 Cloth & thread"
+	expendituresLivingExpensesConsumptionExpendituresClothingFootwearClothThread: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear／他の被服 Other clothing"
+	expendituresLivingExpensesConsumptionExpendituresClothingFootwearOtherClothing: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear／履物類 Footwear"
+	expendituresLivingExpensesConsumptionExpendituresClothingFootwearFootwear: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／被服及び履物 Clothing & footwear／被服関連サービス Services related to clothing"
+	expendituresLivingExpensesConsumptionExpendituresClothingFootwearServicesRelatedToClothing: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／保健医療 Medical care"
+	expendituresLivingExpensesConsumptionExpendituresMedicalCare: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／保健医療 Medical care／医薬品 Medicines"
+	expendituresLivingExpensesConsumptionExpendituresMedicalCareMedicines: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／保健医療 Medical care／健康保持用摂取品 Health fortification"
+	expendituresLivingExpensesConsumptionExpendituresMedicalCareHealthFortification: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／保健医療 Medical care／保健医療用品・器具 Medical supplies & appliances"
+	expendituresLivingExpensesConsumptionExpendituresMedicalCareMedicalSuppliesAppliances: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／保健医療 Medical care／保健医療サービス Medical services"
+	expendituresLivingExpensesConsumptionExpendituresMedicalCareMedicalServices: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／交通・通信 Transportation & communication"
+	expendituresLivingExpensesConsumptionExpendituresTransportationCommunication: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／交通・通信 Transportation & communication／交通 Public transportation"
+	expendituresLivingExpensesConsumptionExpendituresTransportationCommunicationPublicTransportation: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／交通・通信 Transportation & communication／自動車等関係費 Private transportation"
+	expendituresLivingExpensesConsumptionExpendituresTransportationCommunicationPrivateTransportation: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／交通・通信 Transportation & communication／通信 Communication"
+	expendituresLivingExpensesConsumptionExpendituresTransportationCommunicationCommunication: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／教育 Education"
+	expendituresLivingExpensesConsumptionExpendituresEducation: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／教育 Education／授業料等 School fees"
+	expendituresLivingExpensesConsumptionExpendituresEducationSchoolFees: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／教育 Education／教科書・学習参考教材 School textbooks & reference books for study"
+	expendituresLivingExpensesConsumptionExpendituresEducationSchoolTextbooksReferenceBooksForStudy: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／教育 Education／補習教育 Tutorial fees"
+	expendituresLivingExpensesConsumptionExpendituresEducationTutorialFees: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／教養娯楽 Culture & recreation"
+	expendituresLivingExpensesConsumptionExpendituresCultureRecreation: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／教養娯楽 Culture & recreation／教養娯楽用耐久財 Recreational durable goods"
+	expendituresLivingExpensesConsumptionExpendituresCultureRecreationRecreationalDurableGoods: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／教養娯楽 Culture & recreation／教養娯楽用品 Recreational goods"
+	expendituresLivingExpensesConsumptionExpendituresCultureRecreationRecreationalGoods: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／教養娯楽 Culture & recreation／書籍・他の印刷物 Books & other reading materials"
+	expendituresLivingExpensesConsumptionExpendituresCultureRecreationBooksOtherReadingMaterials: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／教養娯楽 Culture & recreation／教養娯楽サービス Recreational services"
+	expendituresLivingExpensesConsumptionExpendituresCultureRecreationRecreationalServices: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／その他の消費支出 Other consumption expenditures"
+	expendituresLivingExpensesConsumptionExpendituresOtherConsumptionExpenditures: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／その他の消費支出 Other consumption expenditures／諸雑費 Miscellaneous"
+	expendituresLivingExpensesConsumptionExpendituresOtherConsumptionExpendituresMiscellaneous: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／その他の消費支出 Other consumption expenditures／こづかい Pocket money"
+	expendituresLivingExpensesConsumptionExpendituresOtherConsumptionExpendituresPocketMoney: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／その他の消費支出 Other consumption expenditures／交際費 Social expenses"
+	expendituresLivingExpensesConsumptionExpendituresOtherConsumptionExpendituresSocialExpenses: Int
+	"実支出 Expenditures／生計支出 Living expenses／消費支出 Consumption expenditures／その他の消費支出 Other consumption expenditures／仕送り金 Remittance"
+	expendituresLivingExpensesConsumptionExpendituresOtherConsumptionExpendituresRemittance: Int
+	"実支出 Expenditures／生計支出 Living expenses／土地家屋購入 Purchase of house and land"
+	expendituresLivingExpensesPurchaseOfHouseAndLand: Int
+	"実支出 Expenditures／その他の実支出 Other real expenditures"
+	expendituresOtherRealExpenditures: Int
+}

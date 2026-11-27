@@ -1,0 +1,1996 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 17. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Numbers of Schools, Classes, Enrolled Students,and Teachers. Table 17-1 of the Tokyo Statistical Yearbook of 2024, 17-1 学校数、学級数、在学者数及び教員数, which has
+	62 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, level, classificationJapanese, classification, schoolClassificationJapanese, schoolClassification and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNumbersOfSchoolsClassesEnrolledStudentsAndTeachers(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNumbersOfSchoolsClassesEnrolledStudentsAndTeachers!]
+
+	"""
+	School Fees Paid by Guardians per Child by Type of Public School. Table 17-2 of the Tokyo Statistical Yearbook of 2024, 17-2 公立学校別保護者が負担する一人当たり学校納付金, which has
+	2 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, kindergarten, elementarySchool, juniorHighSchool, compulsoryEducationSchool, seniorHighSchoolFullTime and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoSchoolFeesPaidByGuardiansPerChildByTypeOfPublicSchool(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoSchoolFeesPaidByGuardiansPerChildByTypeOfPublicSchool!]
+
+	"""
+	Results of Physical Fitness Tests. Table 17-3 of the Tokyo Statistical Yearbook of 2024, 17-3 児童・生徒の体力テスト調査結果, which has
+	18 rows. Each row has row, its number in the table, and the columns of the table, such as
+	maleFemaleClassificationJapanese, maleFemaleClassification, classificationJapanese, classification, mark, elementarySchool1stGrade and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "maleFemaleClassificationJapanese", order: DESC, limit: 3 returns the three rows with the highest maleFemaleClassificationJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoResultsOfPhysicalFitnessTests(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoResultsOfPhysicalFitnessTests!]
+
+	"""
+	Average Growth of Preschoolers, Children, and Students by Age. Table 17-4 of the Tokyo Statistical Yearbook of 2024, 17-4 幼児、児童及び生徒の年齢別発育平均値, which has
+	28 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, maleFemaleClassificationJapanese, maleFemaleClassification, classificationJapanese, classification, kindergarten5YearsOld and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoAverageGrowthOfPreschoolersChildrenAndStudentsByAge(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoAverageGrowthOfPreschoolersChildrenAndStudentsByAge!]
+
+	"""
+	Land Area of School Facilities, (1) School Land Area by Use, a Public. Table 17-5 (1) a of the Tokyo Statistical Yearbook of 2024, 17-5 学校施設の面積 (1) 用途別学校土地面積 a 公立, which has
+	14 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, classificationJapanese, classification, mark, total, ownedSportsGrounds and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoLandAreaOfSchoolFacilitiesSchoolLandAreaByUsePublic(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLandAreaOfSchoolFacilitiesSchoolLandAreaByUsePublic!]
+
+	"""
+	Land Area of School Facilities, (1) School Land Area by Use, b Private. Table 17-5 (1) b of the Tokyo Statistical Yearbook of 2024, 17-5 学校施設の面積 (1) 用途別学校土地面積 b 私立, which has
+	15 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, classificationJapanese, classification, mark, total, ownedSportsGrounds and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoLandAreaOfSchoolFacilitiesSchoolLandAreaByUsePrivate(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLandAreaOfSchoolFacilitiesSchoolLandAreaByUsePrivate!]
+
+	"""
+	Land Area of School Facilities, (2) School Buildings Area by Use, a Public. Table 17-5 (2) a of the Tokyo Statistical Yearbook of 2024, 17-5 学校施設の面積 (2) 用途別学校建物面積 a 公立, which has
+	14 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, classificationJapanese, classification, mark, total, ownedSchoolBuildings and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoLandAreaOfSchoolFacilitiesSchoolBuildingsAreaByUsePublic(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLandAreaOfSchoolFacilitiesSchoolBuildingsAreaByUsePublic!]
+
+	"""
+	Land Area of School Facilities, (2) School Buildings Area by Use, b Private. Table 17-5 (2) b of the Tokyo Statistical Yearbook of 2024, 17-5 学校施設の面積 (2) 用途別学校建物面積 b 私立, which has
+	15 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, classificationJapanese, classification, mark, total, ownedSchoolBuildings and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoLandAreaOfSchoolFacilitiesSchoolBuildingsAreaByUsePrivate(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLandAreaOfSchoolFacilitiesSchoolBuildingsAreaByUsePrivate!]
+
+	"""
+	Status of Graduates of Junior High Schools. Table 17-6 of the Tokyo Statistical Yearbook of 2024, 17-6 中学校卒業後の状況, which has
+	31 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, statusAfterGraduationJapanese, statusAfterGraduation, mark, totalTotal, totalMale and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoStatusOfGraduatesOfJuniorHighSchools(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoStatusOfGraduatesOfJuniorHighSchools!]
+
+	"""
+	Status of Graduates of Senior High Schools. Table 17-7 of the Tokyo Statistical Yearbook of 2024, 17-7 高等学校卒業後の状況, which has
+	24 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, classificationJapanese, classification, mark, fullTimeCoursePartTimeCourseTotalTotal, fullTimeCoursePartTimeCourseTotalMale and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoStatusOfGraduatesOfSeniorHighSchools(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoStatusOfGraduatesOfSeniorHighSchools!]
+
+	"""
+	Number of Social Education Facilities and Social Education Programs. Table 17-8 of the Tokyo Statistical Yearbook of 2024, 17-8 社会教育施設数及び社会教育事業数, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as numberOfFacilities, classesAndProgramsTotal, classesAndProgramsClassesAndCoursesByTargetTotal, classesAndProgramsClassesAndCoursesByTargetSeniors, classesAndProgramsClassesAndCoursesByTargetWomen, classesAndProgramsClassesAndCoursesByTargetHomeEducation and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "numberOfFacilities", order: DESC, limit: 3 returns the three wards with the highest
+	numberOfFacilities. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoSocialEducationFacilitiesByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoSocialEducationFacilitiesByDistrict!]
+
+	"""
+	National and Public Libraries, (1) Status of Facilities by Establishment and District. Table 17-9 (1) of the Tokyo Statistical Yearbook of 2024, 17-9 国公立図書館 (1) 設立及び地域別施設状況, which has
+	68 rows. Each row has row, its number in the table, and the columns of the table, such as
+	level, classificationJapanese, classification, numberOfLibraries, n6MaterialsExpenditureFy2024BudgetThousandYen, numberOfBooks and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "level", order: DESC, limit: 3 returns the three rows with the highest level.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoLibrariesByEstablishmentAndDistrict(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLibrariesByEstablishmentAndDistrict!]
+
+	"""
+	National and Public Libraries, (2) Number of Books Stocked at Metropolitan Libraries. Table 17-9 (2) of the Tokyo Statistical Yearbook of 2024, 17-9 国公立図書館 (2) 都立図書館蔵書数, which has
+	15 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, classificationJapanese, classification, total, central, tama.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoMetropolitanLibrariesBooks(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoMetropolitanLibrariesBooks!]
+
+	"""
+	National and Public Libraries, (3) Numbers of Visitors, Registered Users, and Personnel at Metropolitan Libraries. Table 17-9 (3) of the Tokyo Statistical Yearbook of 2024, 17-9 国公立図書館 (3) 都立図書館入館者、館外貸出登録者及び職員数, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, libraryJapanese, library, numberOfOpenDaysDuringFiscalYear, numberOfVisitorsDuringFiscalYear, numberOfRegisteredUsers and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoMetropolitanLibrariesVisitorsUsersAndPersonnel(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoMetropolitanLibrariesVisitorsUsersAndPersonnel!]
+
+	"""
+	Museums and Same Type of Facilities. Table 17-10 of the Tokyo Statistical Yearbook of 2024, 17-10 博物館及び同種施設数, which has
+	11 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, kindJapanese, kind, total, museumsRegisteredUnderTheMuseumActNational, museumsRegisteredUnderTheMuseumActPublic and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoMuseumsAndSameTypeOfFacilities(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoMuseumsAndSameTypeOfFacilities!]
+
+	"""
+	National Museum, (2) The National Museum of Western Art. Table 17-11 (2) of the Tokyo Statistical Yearbook of 2024, 17-11 国立博物館及び美術館 (2) 国立西洋美術館, which has
+	3 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, numberOfOpenDays, numberOfWorksEndOfFiscalYearTotal, numberOfWorksEndOfFiscalYearPaintings, numberOfWorksEndOfFiscalYearPrints, numberOfWorksEndOfFiscalYearSculptures and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNationalMuseumTheNationalMuseumOfWesternArt(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNationalMuseumTheNationalMuseumOfWesternArt!]
+
+	"""
+	National Museum, (4) National Film Archive of Japan. Table 17-11 (4) of the Tokyo Statistical Yearbook of 2024, 17-11 国立博物館及び美術館 (4) 国立映画アーカイブ, which has
+	6 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, classificationJapanese, classification, numberOfOpenDays, visitorsTotal, visitorsAdults and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNationalMuseumNationalFilmArchiveOfJapan(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNationalMuseumNationalFilmArchiveOfJapan!]
+
+	"""
+	National Museum, (5) The National Art Center，Tokyo. Table 17-11 (5) of the Tokyo Statistical Yearbook of 2024, 17-11 国立博物館及び美術館 (5) 国立新美術館, which has
+	3 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, numberOfOpenDays, specialExhibitionNumberOfExhibitions, specialExhibitionVisitors, publicExhibitionNumberOfExhibitions, publicExhibitionVisitors and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNationalMuseumTheNationalArtCenterTokyo(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNationalMuseumTheNationalArtCenterTokyo!]
+
+	"""
+	National Museum, (1) Tokyo National Museum, a Number of Works. Table 17-11 (1) a of the Tokyo Statistical Yearbook of 2024, 17-11 国立博物館及び美術館 (1) 東京国立博物館 a 備付品数, which has
+	3 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, total, paintings, calligraphy, sculptures, metalworkAndSwords and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNationalMuseumTokyoNationalMuseumNumberOfWorks(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNationalMuseumTokyoNationalMuseumNumberOfWorks!]
+
+	"""
+	National Museum, (1) Tokyo National Museum, b Visitors. Table 17-11 (1) b of the Tokyo Statistical Yearbook of 2024, 17-11 国立博物館及び美術館 (1) 東京国立博物館 b 観覧人員, which has
+	3 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, numberOfOpenDays, visitorsTotal, visitorsAdults, visitorsStudents, visitorsAdultsGroupRate and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNationalMuseumTokyoNationalMuseumVisitors(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNationalMuseumTokyoNationalMuseumVisitors!]
+
+	"""
+	National Museum, (3) The National Museum of Modern Art, Tokyo, a Number of Works. Table 17-11 (3) a of the Tokyo Statistical Yearbook of 2024, 17-11 国立博物館及び美術館 (3) 東京国立近代美術館 a 備付品数, which has
+	3 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, total, paintings, calligraphy, sculptures, photographs and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNationalMuseumTheNationalMuseumOfModernArtTokyoNumberOfWorks(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNationalMuseumTheNationalMuseumOfModernArtTokyoNumberOfWorks!]
+
+	"""
+	National Museum, (3) The National Museum of Modern Art, Tokyo, b Visitors. Table 17-11 (3) b of the Tokyo Statistical Yearbook of 2024, 17-11 国立博物館及び美術館 (3) 東京国立近代美術館 b 観覧人員, which has
+	3 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, numberOfOpenDays, visitorsTotal, visitorsAdults, visitorsStudents1, visitorsChildren and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNationalMuseumTheNationalMuseumOfModernArtTokyoVisitors(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNationalMuseumTheNationalMuseumOfModernArtTokyoVisitors!]
+
+	"""
+	Tokyo Metropolitan Museums, (1) Tokyo Metropolitan Art Museum. Table 17-12 (1) of the Tokyo Statistical Yearbook of 2024, 17-12 東京都立美術館及び博物館 (1) 東京都美術館, which has
+	4 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, numberOfOpenDays, exhibitionsNumberOfExhibitions, exhibitionsVisitors, numberOfCollectionItemsEndOfFiscalYearTotal, numberOfCollectionItemsEndOfFiscalYearPaintings and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTokyoMetropolitanMuseumsTokyoMetropolitanArtMuseum(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTokyoMetropolitanMuseumsTokyoMetropolitanArtMuseum!]
+
+	"""
+	Tokyo Metropolitan Museums, (2) Museum of Contemporary Art Tokyo. Table 17-12 (2) of the Tokyo Statistical Yearbook of 2024, 17-12 東京都立美術館及び博物館 (2) 東京都現代美術館, which has
+	4 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, numberOfOpenDays, exhibitionsNumberOfExhibitions, exhibitionsVisitors, numberOfCollectionItemsEndOfFiscalYearTotal, numberOfCollectionItemsEndOfFiscalYearPaintings and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTokyoMetropolitanMuseumsMuseumOfContemporaryArtTokyo(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTokyoMetropolitanMuseumsMuseumOfContemporaryArtTokyo!]
+
+	"""
+	Tokyo Metropolitan Museums, (3) Tokyo Photographic Art Museum. Table 17-12 (3) of the Tokyo Statistical Yearbook of 2024, 17-12 東京都立美術館及び博物館 (3) 東京都写真美術館, which has
+	4 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, numberOfOpenDays, visitorsTotal, visitorsExhibitionsFromPermanentCollection, visitorsSpecialExhibitions, visitorsJointExhibitions and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTokyoMetropolitanMuseumsTokyoPhotographicArtMuseum(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTokyoMetropolitanMuseumsTokyoPhotographicArtMuseum!]
+
+	"""
+	Tokyo Metropolitan Museums, (4) Tokyo Metropolitan Teien Art Museum. Table 17-12 (4) of the Tokyo Statistical Yearbook of 2024, 17-12 東京都立美術館及び博物館 (4) 東京都庭園美術館, which has
+	4 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, numberOfOpenDays, visitorsTotal, visitorsLookingAtArchitectureExhibition, visitorsSpecialExhibitions, visitorsGardenVisitors and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTokyoMetropolitanMuseumsTokyoMetropolitanTeienArtMuseum(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTokyoMetropolitanMuseumsTokyoMetropolitanTeienArtMuseum!]
+
+	"""
+	Tokyo Metropolitan Museums, (5) Tokyo Metropolitan Edo-Tokyo Museum. Table 17-12 (5) of the Tokyo Statistical Yearbook of 2024, 17-12 東京都立美術館及び博物館 (5) 東京都江戸東京博物館, which has
+	4 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, mainMuseumNumberOfOpenDays, mainMuseumVisitorsTotal, mainMuseumVisitorsPermanentExhibitions, mainMuseumVisitorsSpecialExhibitions, affiliateMuseumEdoTokyoOpenAirArchitecturalMuseumNumberOfOpenDays and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTokyoMetropolitanMuseumsTokyoMetropolitanEdoTokyoMuseum(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTokyoMetropolitanMuseumsTokyoMetropolitanEdoTokyoMuseum!]
+
+	"""
+	Cultural Properties and Monuments Designated by the National Government. Table 17-13 of the Tokyo Statistical Yearbook of 2024, 17-13 国指定の文化財及び記念物の件数, which has
+	1 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, nationalTreasuresAndImportantCulturalPropertiesTotal, nationalTreasuresAndImportantCulturalPropertiesFineArtsAndCraftsPaintings, nationalTreasuresAndImportantCulturalPropertiesFineArtsAndCraftsSculptures, nationalTreasuresAndImportantCulturalPropertiesFineArtsAndCraftsAppliedCrafts, nationalTreasuresAndImportantCulturalPropertiesFineArtsAndCraftsCalligraphyBooksAndAncientDocuments and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCulturalPropertiesAndMonumentsDesignatedByTheNationalGovernment(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCulturalPropertiesAndMonumentsDesignatedByTheNationalGovernment!]
+
+	"""
+	Cultural Properties and Monuments Designated by Tokyo Metropolis and Municipalities. Table 17-14 of the Tokyo Statistical Yearbook of 2024, 17-14 都区市町村指定の文化財及び記念物の件数, which has
+	1 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, designatedByTheTmgTangibleProperties, designatedByTheTmgIntangibleProperties, designatedByTheTmgFolkCulturalPropertiesTangible, designatedByTheTmgFolkCulturalPropertiesIntangible, designatedByTheTmgMonumentsHistoricSites and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCulturalPropertiesDesignatedByTokyoAndMunicipalities(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCulturalPropertiesDesignatedByTokyoAndMunicipalities!]
+
+	"""
+	Industrial Property Rights. Table 17-15 of the Tokyo Statistical Yearbook of 2024, 17-15 産業財産権, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, totalNumberOfApplications, totalNumberOfRegistrations, patentsNumberOfApplications, patentsNumberOfRegistrations, utilityModelsNumberOfApplications and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoIndustrialPropertyRights(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoIndustrialPropertyRights!]
+
+	"""
+	Sports Facilities. Table 17-16 of the Tokyo Statistical Yearbook of 2024, 17-16 スポーツ施設数, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, schoolTypesJapanese, schoolTypes, total, athleticField, baseballAndSoftballField and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoSportsFacilities(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoSportsFacilities!]
+
+	"""
+	Use of Tokyo Metropolitan Sports Facilities, (1) Tokyo Metropolitan Gymnasium. Table 17-17 (1) of the Tokyo Statistical Yearbook of 2024, 17-17 東京都立スポーツ施設の利用状況 (1) 東京体育館, which has
+	3 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, groupUseNumberOfDaysMainArena, groupUseNumberOfDaysSubArena, groupUseNumberOfDaysIndoorSwimmingPools50m, groupUseNumberOfDaysIndoorSwimmingPools25m, groupUseNumberOfDays4SeminarRooms4 and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoUseOfTokyoMetropolitanSportsFacilitiesTokyoMetropolitanGymnasium(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoUseOfTokyoMetropolitanSportsFacilitiesTokyoMetropolitanGymnasium!]
+
+	"""
+	Use of Tokyo Metropolitan Sports Facilities, (2) Metropolitan Komazawa Olympic Park General Sports Ground. Table 17-17 (2) of the Tokyo Statistical Yearbook of 2024, 17-17 東京都立スポーツ施設の利用状況 (2) 駒沢オリンピック公園総合運動場, which has
+	3 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, groupUseNumberOfTimesAthleticField, groupUseNumberOfTimesGymnasium, groupUseNumberOfTimesIndoorBallGamesCourt, groupUseNumberOfTimesBallGamesPitch1, groupUseNumberOfTimesBallGamesPitch2 and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoKomazawaOlympicParkSportsGroundUse(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoKomazawaOlympicParkSportsGroundUse!]
+
+	"""
+	Use of Tokyo Metropolitan Sports Facilities, (3) Tokyo Budo-kan. Table 17-17 (3) of the Tokyo Statistical Yearbook of 2024, 17-17 東京都立スポーツ施設の利用状況 (3) 東京武道館, which has
+	3 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, groupUseNumberOfTimesBudoArena, groupUseNumberOfTimesBudojo1, groupUseNumberOfTimesBudojo2, groupUseNumberOfTimesJapaneseArcheryRange, numberOfIndividualUsersBudojo1 and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoUseOfTokyoMetropolitanSportsFacilitiesTokyoBudoKan(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoUseOfTokyoMetropolitanSportsFacilitiesTokyoBudoKan!]
+
+	"""
+	Use of Tokyo Metropolitan Sports Facilities, (4) Keio Arena Tokyo (Musashino Forest Sport Plaza). Table 17-17 (4) of the Tokyo Statistical Yearbook of 2024, 17-17 東京都立スポーツ施設の利用状況 (4) 京王アリーナTOKYO（武蔵野の森総合スポーツプラザ）, which has
+	3 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, groupUseNumberOfDaysMainArena, groupUseNumberOfDaysSubArena, groupUseNumberOfDaysIndoorSwimmingPools, numberOfIndividualUsersIndoorSwimmingPoolsOrTrainingGym, sportsProgramsEtcTimesHeld and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoUseOfTokyoMetropolitanSportsFacilitiesKeioArenaTokyo(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoUseOfTokyoMetropolitanSportsFacilitiesKeioArenaTokyo!]
+
+	"""
+	Status of Tokyo Metropolitan Zoological and Botanical Gardens, (5) Jindai Botanical Gardens. Table 17-18 (5) of the Tokyo Statistical Yearbook of 2024, 17-18 東京都立動物園及び植物園 (5) 神代植物公園, which has
+	3 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, numberOfOpenDays, numberOfVisitorsTotal, numberOfVisitorsPaidTotal, numberOfVisitorsPaidGeneralAdults, numberOfVisitorsPaidGeneralJuniorHighSchoolStudents and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoJindaiBotanicalGardens(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoJindaiBotanicalGardens!]
+
+	"""
+	Status of Tokyo Metropolitan Zoological and Botanical Gardens, (6) Yumenoshima Park. Table 17-18 (6) of the Tokyo Statistical Yearbook of 2024, 17-18 東京都立動物園及び植物園 (6) 夢の島熱帯植物館, which has
+	3 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, numberOfOpenDays, numberOfVisitorsTotal, numberOfVisitorsPaidTotal, numberOfVisitorsPaidGeneralAdults, numberOfVisitorsPaidGeneralJuniorHighSchoolStudents and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoYumenoshimaPark(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoYumenoshimaPark!]
+
+	"""
+	Parks. Table 17-20 of the Tokyo Statistical Yearbook of 2024, 17-20 公園, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as totalNumber, totalArea, urbanParksTokyoMetropolitanParksNumber, urbanParksTokyoMetropolitanParksArea, urbanParksMunicipalParksNumber, urbanParksMunicipalParksArea and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "totalNumber", order: DESC, limit: 3 returns the three wards with the highest
+	totalNumber. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoParksByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoParksByDistrict!]
+
+}
+
+"One row of table 17-1 of the Tokyo Statistical Yearbook of 2024: Numbers of Schools, Classes, Enrolled Students,and Teachers."
+type TokyoNumbersOfSchoolsClassesEnrolledStudentsAndTeachers {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"設置階層"
+	level: Int
+	"設置区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"学校区分"
+	schoolClassificationJapanese: String
+	"School classification"
+	schoolClassification: String
+	"学校数 Number of schools／総数 Total"
+	numberOfSchoolsTotal: Int
+	"学校数 Number of schools／総数 Total／うち分校 Branch schools"
+	numberOfSchoolsTotalBranchSchools: Int
+	"学校数 Number of schools／総数 Total／うち小中一貫教育校 Combined elementary ／ junior high schools"
+	numberOfSchoolsTotalCombinedElementaryJuniorHighSchools: Int
+	"学校数 Number of schools／総数 Total／うち中高一貫教育校 Combined junior high ／ senior high schools"
+	numberOfSchoolsTotalCombinedJuniorHighSeniorHighSchools: Int
+	"学級数 Classes"
+	classes: Int
+	"幼児、児童、生徒、学生数 Number of children and students／総数 Total"
+	numberOfChildrenAndStudentsTotal: Int
+	"幼児、児童、生徒、学生数 Number of children and students／男 Male"
+	numberOfChildrenAndStudentsMale: Int
+	"幼児、児童、生徒、学生数 Number of children and students／女 Female"
+	numberOfChildrenAndStudentsFemale: Int
+	"教員数(本務者) Number of Teachers(Full-time)"
+	numberOfTeachersFullTime: Int
+}
+
+"One row of table 17-2 of the Tokyo Statistical Yearbook of 2024: School Fees Paid by Guardians per Child by Type of Public School."
+type TokyoSchoolFeesPaidByGuardiansPerChildByTypeOfPublicSchool {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"幼稚園 Kindergarten"
+	kindergarten: Int
+	"小学校 Elementary school"
+	elementarySchool: Int
+	"中学校 Junior high school"
+	juniorHighSchool: Int
+	"義務教育学校 Compulsory education school"
+	compulsoryEducationSchool: Int
+	"高等学校(全日制) Senior high school (full-time)"
+	seniorHighSchoolFullTime: Int
+	"高等学校(定時制) Senior high school (part-time)"
+	seniorHighSchoolPartTime: Int
+	"高等学校(通信制) Senior high school (correspondence course)"
+	seniorHighSchoolCorrespondenceCourse: Int
+	"中等教育学校 Secondary education school"
+	secondaryEducationSchool: Int
+	"特別支援学校 Special needs school"
+	specialNeedsSchool: Int
+}
+
+"One row of table 17-3 of the Tokyo Statistical Yearbook of 2024: Results of Physical Fitness Tests."
+type TokyoResultsOfPhysicalFitnessTests {
+	"The number of the row in the table, from 1."
+	row: Int
+	"男女区分"
+	maleFemaleClassificationJapanese: String
+	"Male female classification"
+	maleFemaleClassification: String
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"マーク Mark"
+	mark: String
+	"小学校 Elementary school／第1学年 1st grade"
+	elementarySchool1stGrade: Float
+	"小学校 Elementary school／第2学年 2nd grade"
+	elementarySchool2ndGrade: Float
+	"小学校 Elementary school／第3学年 3rd grade"
+	elementarySchool3rdGrade: Float
+	"小学校 Elementary school／第4学年 4th grade"
+	elementarySchool4thGrade: Float
+	"小学校 Elementary school／第5学年 5th grade"
+	elementarySchool5thGrade: Float
+	"小学校 Elementary school／第6学年 6th grade"
+	elementarySchool6thGrade: Float
+	"中学校 Junior high school／第1学年 1st grade"
+	juniorHighSchool1stGrade: Float
+	"中学校 Junior high school／第2学年 2nd grade"
+	juniorHighSchool2ndGrade: Float
+	"中学校 Junior high school／第3学年 3rd grade"
+	juniorHighSchool3rdGrade: Float
+	"高等学校(全日制) Senior high school ( Full-time )／第1学年 1st grade"
+	seniorHighSchoolFullTime1stGrade: Float
+	"高等学校(全日制) Senior high school ( Full-time )／第2学年 2nd grade"
+	seniorHighSchoolFullTime2ndGrade: Float
+	"高等学校(全日制) Senior high school ( Full-time )／第3学年 3rd grade"
+	seniorHighSchoolFullTime3rdGrade: Float
+	"高等学校(定時制) Senior high school ( part-time )／第1学年 1st grade"
+	seniorHighSchoolPartTime1stGrade: Float
+	"高等学校(定時制) Senior high school ( part-time )／第2学年 2nd grade"
+	seniorHighSchoolPartTime2ndGrade: Float
+	"高等学校(定時制) Senior high school ( part-time )／第3学年 3rd grade"
+	seniorHighSchoolPartTime3rdGrade: Float
+	"高等学校(定時制) Senior high school ( part-time )／第4学年 4th grade"
+	seniorHighSchoolPartTime4thGrade: Float
+}
+
+"One row of table 17-4 of the Tokyo Statistical Yearbook of 2024: Average Growth of Preschoolers, Children, and Students by Age."
+type TokyoAverageGrowthOfPreschoolersChildrenAndStudentsByAge {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"男女区分"
+	maleFemaleClassificationJapanese: String
+	"Male female classification"
+	maleFemaleClassification: String
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"幼稚園 Kindergarten／5歳 5 years old"
+	kindergarten5YearsOld: Float
+	"小学校 Elementary school／6歳 6 years old"
+	elementarySchool6YearsOld: Float
+	"小学校 Elementary school／7歳 7 years old"
+	elementarySchool7YearsOld: Float
+	"小学校 Elementary school／8歳 8 years old"
+	elementarySchool8YearsOld: Float
+	"小学校 Elementary school／9歳 9 years old"
+	elementarySchool9YearsOld: Float
+	"小学校 Elementary school／10歳 10 years old"
+	elementarySchool10YearsOld: Float
+	"小学校 Elementary school／11歳 11 years old"
+	elementarySchool11YearsOld: Float
+	"中学校 Junior high school／12歳 12 years old"
+	juniorHighSchool12YearsOld: Float
+	"中学校 Junior high school／13歳 13 years old"
+	juniorHighSchool13YearsOld: Float
+	"中学校 Junior high school／14歳 14 years old"
+	juniorHighSchool14YearsOld: Float
+	"高等学校 Senior high school／15歳 15 years old"
+	seniorHighSchool15YearsOld: Float
+	"高等学校 Senior high school／16歳 16 years old"
+	seniorHighSchool16YearsOld: Float
+	"高等学校 Senior high school／17歳 17 years old"
+	seniorHighSchool17YearsOld: Float
+}
+
+"One row of table 17-5 (1) a of the Tokyo Statistical Yearbook of 2024: Land Area of School Facilities, (1) School Land Area by Use, a Public."
+type TokyoLandAreaOfSchoolFacilitiesSchoolLandAreaByUsePublic {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"マーク Mark"
+	mark: String
+	"総数 Total"
+	total: Int
+	"設置者保有 Owned／屋外運動場 Sports grounds"
+	ownedSportsGrounds: Int
+	"設置者保有 Owned／実験実習地 Land for laboratories and workshops"
+	ownedLandForLaboratoriesAndWorkshops: Int
+	"設置者保有 Owned／建物敷地・その他 Land for buildings and others"
+	ownedLandForBuildingsAndOthers: Int
+	"借用土地 Rented land"
+	rentedLand: Int
+}
+
+"One row of table 17-5 (1) b of the Tokyo Statistical Yearbook of 2024: Land Area of School Facilities, (1) School Land Area by Use, b Private."
+type TokyoLandAreaOfSchoolFacilitiesSchoolLandAreaByUsePrivate {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"マーク Mark"
+	mark: String
+	"総数 Total"
+	total: Int
+	"設置者保有 Owned／屋外運動場 Sports grounds"
+	ownedSportsGrounds: Int
+	"設置者保有 Owned／実験実習地 Land for laboratories and workshops"
+	ownedLandForLaboratoriesAndWorkshops: Int
+	"設置者保有 Owned／建物敷地・その他 Land for buildings and others"
+	ownedLandForBuildingsAndOthers: Int
+	"借用土地 Rented land"
+	rentedLand: Int
+}
+
+"One row of table 17-5 (2) a of the Tokyo Statistical Yearbook of 2024: Land Area of School Facilities, (2) School Buildings Area by Use, a Public."
+type TokyoLandAreaOfSchoolFacilitiesSchoolBuildingsAreaByUsePublic {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"マーク Mark"
+	mark: String
+	"総数 Total"
+	total: Int
+	"設置者保有 Owned／校舎 School buildings"
+	ownedSchoolBuildings: Int
+	"設置者保有 Owned／講堂、屋内運動場 Auditoriums， gymnasiums"
+	ownedAuditoriumsGymnasiums: Int
+	"設置者保有 Owned／寄宿舎 Dormitories"
+	ownedDormitories: Int
+	"借用建物 Rented buildings"
+	rentedBuildings: Int
+}
+
+"One row of table 17-5 (2) b of the Tokyo Statistical Yearbook of 2024: Land Area of School Facilities, (2) School Buildings Area by Use, b Private."
+type TokyoLandAreaOfSchoolFacilitiesSchoolBuildingsAreaByUsePrivate {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"マーク Mark"
+	mark: String
+	"総数 Total"
+	total: Int
+	"設置者保有 Owned／校舎 School buildings"
+	ownedSchoolBuildings: Int
+	"設置者保有 Owned／講堂、屋内運動場 Auditoriums，gymnasiums"
+	ownedAuditoriumsGymnasiums: Int
+	"設置者保有 Owned／寄宿舎 Dormitories"
+	ownedDormitories: Int
+	"借用建物 Rented buildings"
+	rentedBuildings: Int
+}
+
+"One row of table 17-6 of the Tokyo Statistical Yearbook of 2024: Status of Graduates of Junior High Schools."
+type TokyoStatusOfGraduatesOfJuniorHighSchools {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"卒業後の状況"
+	statusAfterGraduationJapanese: String
+	"Status after graduation"
+	statusAfterGraduation: String
+	"マーク Mark"
+	mark: String
+	"総数 Total／計 Total"
+	totalTotal: Float
+	"総数 Total／男 Male"
+	totalMale: Float
+	"総数 Total／女 Female"
+	totalFemale: Float
+	"国立 National"
+	national: Float
+	"公立 Public"
+	public: Float
+	"私立 Private"
+	private: Float
+}
+
+"One row of table 17-7 of the Tokyo Statistical Yearbook of 2024: Status of Graduates of Senior High Schools."
+type TokyoStatusOfGraduatesOfSeniorHighSchools {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"マーク Mark"
+	mark: String
+	"全日制・定時制 Full-time course，Part-time course／総数 Total／総数 Total"
+	fullTimeCoursePartTimeCourseTotalTotal: Float
+	"全日制・定時制 Full-time course，Part-time course／総数 Total／男 Male"
+	fullTimeCoursePartTimeCourseTotalMale: Float
+	"全日制・定時制 Full-time course，Part-time course／総数 Total／女 Female"
+	fullTimeCoursePartTimeCourseTotalFemale: Float
+	"全日制・定時制 Full-time course，Part-time course／国立 National"
+	fullTimeCoursePartTimeCourseNational: Float
+	"全日制・定時制 Full-time course，Part-time course／公立 Public"
+	fullTimeCoursePartTimeCoursePublic: Float
+	"全日制・定時制 Full-time course，Part-time course／私立 Private"
+	fullTimeCoursePartTimeCoursePrivate: Float
+	"通信制 Correspondence course／総数 Total／総数 Total"
+	correspondenceCourseTotalTotal: Float
+	"通信制 Correspondence course／総数 Total／男 Male"
+	correspondenceCourseTotalMale: Float
+	"通信制 Correspondence course／総数 Total／女 Female"
+	correspondenceCourseTotalFemale: Float
+	"通信制 Correspondence course／国立 National"
+	correspondenceCourseNational: Int
+	"通信制 Correspondence course／公立 Public"
+	correspondenceCoursePublic: Float
+	"通信制 Correspondence course／私立 Private"
+	correspondenceCoursePrivate: Float
+}
+
+"One row of table 17-8 of the Tokyo Statistical Yearbook of 2024: Number of Social Education Facilities and Social Education Programs."
+type TokyoSocialEducationFacilitiesByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"施設数 Number of facilities 1)"
+	numberOfFacilities: Int
+	"学級・事業数 Classes and Programs／総数 Total"
+	classesAndProgramsTotal: Int
+	"学級・事業数 Classes and programs／学級・講座(対象別学級数) Classes and courses (by target)／計 Total"
+	classesAndProgramsClassesAndCoursesByTargetTotal: Int
+	"学級・事業数 Classes and programs／学級・講座(対象別学級数) Classes and courses (by target)／高齢者 Seniors"
+	classesAndProgramsClassesAndCoursesByTargetSeniors: Int
+	"学級・事業数 Classes and programs／学級・講座(対象別学級数) Classes and courses (by target)／女性 Women"
+	classesAndProgramsClassesAndCoursesByTargetWomen: Int
+	"学級・事業数 Classes and programs／学級・講座(対象別学級数) Classes and courses (by target)／家庭教育 Home education"
+	classesAndProgramsClassesAndCoursesByTargetHomeEducation: Int
+	"学級・事業数 Classes and programs／学級・講座(対象別学級数) Classes and courses (by target)／青年 Youth"
+	classesAndProgramsClassesAndCoursesByTargetYouth: Int
+	"学級・事業数 Classes and programs／学級・講座(対象別学級数) Classes and courses (by target)／少年 Children"
+	classesAndProgramsClassesAndCoursesByTargetChildren: Int
+	"学級・事業数 Classes and programs／学級・講座(対象別学級数) Classes and courses (by target)／成人・一般 Adults and general public"
+	classesAndProgramsClassesAndCoursesByTargetAdultsAndGeneralPublic: Int
+	"学級・事業数 Classes and programs／分野別事業数 Programs by category／リーダー講習・研修会 Leadership training and workshops"
+	classesAndProgramsProgramsByCategoryLeadershipTrainingAndWorkshops: Int
+	"学級・事業数 Classes and programs／分野別事業数 Programs by category／行事・大会 Events and meets"
+	classesAndProgramsProgramsByCategoryEventsAndMeets: Int
+	"学級・事業数 Classes and programs／分野別事業数 Programs by category／文化財保護普及事業 Cultural property protection ／ promotion"
+	classesAndProgramsProgramsByCategoryCulturalPropertyProtectionPromotion: Int
+	"学級・事業数 Classes and programs／分野別事業数 Programs by category／障害者対象事業 Programs for the disabled"
+	classesAndProgramsProgramsByCategoryProgramsForTheDisabled: Int
+	"学級・事業数 Classes and programs／分野別事業数 Programs by category／青少年対策事業 Youth programs"
+	classesAndProgramsProgramsByCategoryYouthPrograms: Int
+	"学級・事業数 Classes and programs／分野別事業数 Programs by category／視聴覚事業 Audio-visual programs"
+	classesAndProgramsProgramsByCategoryAudioVisualPrograms: Int
+	"学級・事業数 Classes and programs／分野別事業数 Programs by category／図書館事業 Library programs"
+	classesAndProgramsProgramsByCategoryLibraryPrograms: Int
+	"学級・事業数 Classes and programs／分野別事業数 Programs by category／博物館事業 Museum programs"
+	classesAndProgramsProgramsByCategoryMuseumPrograms: Int
+	"学級・事業数 Classes and programs／分野別事業数 Programs by category／人権学習促進事業 Human rights study／promotion"
+	classesAndProgramsProgramsByCategoryHumanRightsStudyPromotion: Int
+	"学級・事業数 Classes and programs／分野別事業数 Programs by category／その他の事業 Others programs"
+	classesAndProgramsProgramsByCategoryOthersPrograms: Int
+}
+
+"One row of table 17-9 (1) of the Tokyo Statistical Yearbook of 2024: National and Public Libraries, (1) Status of Facilities by Establishment and District."
+type TokyoLibrariesByEstablishmentAndDistrict {
+	"The number of the row in the table, from 1."
+	row: Int
+	"国公立図書館階層"
+	level: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"館数 Number of libraries"
+	numberOfLibraries: Int
+	"資料費( 令和6年度予算 ) Materials expenditure ( FY2024 budget )(千円 thousand yen )"
+	n6MaterialsExpenditureFy2024BudgetThousandYen: Int
+	"蔵書数 Number of books"
+	numberOfBooks: Int
+	"館外貸出図書点数 (年度中) Number of books lent out ( during the fiscal year )"
+	numberOfBooksLentOutDuringTheFiscalYear: Int
+}
+
+"One row of table 17-9 (2) of the Tokyo Statistical Yearbook of 2024: National and Public Libraries, (2) Number of Books Stocked at Metropolitan Libraries."
+type TokyoMetropolitanLibrariesBooks {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"分類"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"総数 Total"
+	total: Int
+	"中央 Central"
+	central: Int
+	"多摩 Tama"
+	tama: Int
+}
+
+"One row of table 17-9 (3) of the Tokyo Statistical Yearbook of 2024: National and Public Libraries, (3) Numbers of Visitors, Registered Users, and Personnel at Metropolitan Libraries."
+type TokyoMetropolitanLibrariesVisitorsUsersAndPersonnel {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"図書館"
+	libraryJapanese: String
+	"Library"
+	library: String
+	"開館日数(年度中) Number of open days (during fiscal year) 1)"
+	numberOfOpenDaysDuringFiscalYear: Int
+	"入館者数(年度中) Number of visitors (during fiscal year)"
+	numberOfVisitorsDuringFiscalYear: Int
+	"館外貸出登録者 Number of registered users"
+	numberOfRegisteredUsers: Int
+	"職員数 Number of personnel"
+	numberOfPersonnel: Int
+	"職員数 Number of personnel／うち司書数 of which librarians"
+	numberOfPersonnelOfWhichLibrarians: Int
+}
+
+"One row of table 17-10 of the Tokyo Statistical Yearbook of 2024: Museums and Same Type of Facilities."
+type TokyoMuseumsAndSameTypeOfFacilities {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"種類"
+	kindJapanese: String
+	"Kind"
+	kind: String
+	"総数 Total"
+	total: Int
+	"博物館法による博物館 Museums registered under the Museum Act／国立 National"
+	museumsRegisteredUnderTheMuseumActNational: Int
+	"博物館法による博物館 Museums registered under the Museum Act／公立 Public"
+	museumsRegisteredUnderTheMuseumActPublic: Int
+	"博物館法による博物館 Museums registered under the Museum Act／私立 Private"
+	museumsRegisteredUnderTheMuseumActPrivate: Int
+	"博物館相当施設 Museum-equivalent facilities／国立 National"
+	museumEquivalentFacilitiesNational: Int
+	"博物館相当施設 Museum-equivalent facilities／公立 Public"
+	museumEquivalentFacilitiesPublic: Int
+	"博物館相当施設 Museum-equivalent facilities／私立 Private"
+	museumEquivalentFacilitiesPrivate: Int
+	"博物館相当施設 Museum-equivalent facilities／大学附属 Affiliated to universities"
+	museumEquivalentFacilitiesAffiliatedToUniversities: Int
+	"その他 Others／国立 National"
+	othersNational: Int
+	"その他 Others／公立 Public"
+	othersPublic: Int
+	"その他 Others／私立 Private"
+	othersPrivate: Int
+	"その他 Others／大学附属 Affiliated to universities"
+	othersAffiliatedToUniversities: Int
+}
+
+"One row of table 17-11 (2) of the Tokyo Statistical Yearbook of 2024: National Museum, (2) The National Museum of Western Art."
+type TokyoNationalMuseumTheNationalMuseumOfWesternArt {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"開館日数 Number of open days"
+	numberOfOpenDays: Int
+	"備付品数 (年度末) Number of works (End of fiscal year)／総数 Total"
+	numberOfWorksEndOfFiscalYearTotal: Int
+	"備付品数 (年度末) Number of works (End of fiscal year)／絵画 Paintings"
+	numberOfWorksEndOfFiscalYearPaintings: Int
+	"備付品数 (年度末) Number of works (End of fiscal year)／版画 Prints"
+	numberOfWorksEndOfFiscalYearPrints: Int
+	"備付品数 (年度末) Number of works (End of fiscal year)／彫刻 Sculptures"
+	numberOfWorksEndOfFiscalYearSculptures: Int
+	"備付品数 (年度末) Number of works (End of fiscal year)／工芸 Crafts"
+	numberOfWorksEndOfFiscalYearCrafts: Int
+	"備付品数 (年度末) Number of works (End of fiscal year)／その他 Others"
+	numberOfWorksEndOfFiscalYearOthers: Int
+	"観覧人員 Visitors"
+	visitors: Int
+}
+
+"One row of table 17-11 (4) of the Tokyo Statistical Yearbook of 2024: National Museum, (4) National Film Archive of Japan."
+type TokyoNationalMuseumNationalFilmArchiveOfJapan {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"開館日数 Number of open days"
+	numberOfOpenDays: Int
+	"観覧人員 Visitors／総数 Total"
+	visitorsTotal: Int
+	"観覧人員 Visitors／大人 Adults"
+	visitorsAdults: Int
+	"観覧人員 Visitors／学生 Students 1)"
+	visitorsStudents: Int
+	"観覧人員 Visitors／小人 Children 2)"
+	visitorsChildren: Int
+	"観覧人員 Visitors／その他 Others"
+	visitorsOthers: Int
+	"(再掲) (Relisted)／団体 Groups"
+	relistedGroups: Int
+	"備付品数 Number of works／映画フィルム Movie films"
+	numberOfWorksMovieFilms: Int
+}
+
+"One row of table 17-11 (5) of the Tokyo Statistical Yearbook of 2024: National Museum, (5) The National Art Center，Tokyo."
+type TokyoNationalMuseumTheNationalArtCenterTokyo {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"開館日数 Number of open days"
+	numberOfOpenDays: Int
+	"企画展 Special exhibition／展覧会数 Number of exhibitions"
+	specialExhibitionNumberOfExhibitions: Int
+	"企画展 Special exhibition／観覧人員 Visitors"
+	specialExhibitionVisitors: Int
+	"公募展 Public exhibition／展覧会数 Number of exhibitions"
+	publicExhibitionNumberOfExhibitions: Int
+	"公募展 Public exhibition／観覧人員 Visitors"
+	publicExhibitionVisitors: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／総数 Total"
+	numberOfCollectionItemsEndOfFiscalYearTotal: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／図書 Books"
+	numberOfCollectionItemsEndOfFiscalYearBooks: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／カタログ Catalogs"
+	numberOfCollectionItemsEndOfFiscalYearCatalogs: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／雑誌 Periodicals 1)"
+	numberOfCollectionItemsEndOfFiscalYearPeriodicals: Int
+}
+
+"One row of table 17-11 (1) a of the Tokyo Statistical Yearbook of 2024: National Museum, (1) Tokyo National Museum, a Number of Works."
+type TokyoNationalMuseumTokyoNationalMuseumNumberOfWorks {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"総数 Total"
+	total: Int
+	"絵画 Paintings"
+	paintings: Int
+	"書跡 Calligraphy"
+	calligraphy: Int
+	"彫刻 Sculptures"
+	sculptures: Int
+	"金工刀剣 Metalwork and swords"
+	metalworkAndSwords: Int
+	"陶磁 Ceramics"
+	ceramics: Int
+	"漆工 Lacquerware"
+	lacquerware: Int
+	"染織 Textile and costumes"
+	textileAndCostumes: Int
+	"考古 Archaeology"
+	archaeology: Int
+	"歴史民族 Historical materials and ethnic artifacts"
+	historicalMaterialsAndEthnicArtifacts: Int
+	"和書 Japanese books and documents"
+	japaneseBooksAndDocuments: Int
+	"準歴史資料 Unregistered historical materials"
+	unregisteredHistoricalMaterials: Int
+	"東洋美術東洋考古 Oriental art and archaeology"
+	orientalArtAndArchaeology: Int
+	"その他 Others"
+	others: Int
+}
+
+"One row of table 17-11 (1) b of the Tokyo Statistical Yearbook of 2024: National Museum, (1) Tokyo National Museum, b Visitors."
+type TokyoNationalMuseumTokyoNationalMuseumVisitors {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"開館日数 Number of open days"
+	numberOfOpenDays: Int
+	"観覧人員 Visitors／総数 Total"
+	visitorsTotal: Int
+	"観覧人員 Visitors／大人 Adults"
+	visitorsAdults: Int
+	"観覧人員 Visitors／学生 Students"
+	visitorsStudents: Int
+	"観覧人員 Visitors／大人団体 Adults(Group rate)"
+	visitorsAdultsGroupRate: Int
+	"観覧人員 Visitors／学生団体 Students (Group rate)"
+	visitorsStudentsGroupRate: Int
+	"観覧人員 Visitors／無料 Free"
+	visitorsFree: Int
+}
+
+"One row of table 17-11 (3) a of the Tokyo Statistical Yearbook of 2024: National Museum, (3) The National Museum of Modern Art, Tokyo, a Number of Works."
+type TokyoNationalMuseumTheNationalMuseumOfModernArtTokyoNumberOfWorks {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"総数 Total"
+	total: Int
+	"絵画 Paintings 1)"
+	paintings: Int
+	"書跡 Calligraphy"
+	calligraphy: Int
+	"彫刻 Sculptures"
+	sculptures: Int
+	"写真 Photographs"
+	photographs: Int
+	"その他 Others 2)"
+	others: Int
+}
+
+"One row of table 17-11 (3) b of the Tokyo Statistical Yearbook of 2024: National Museum, (3) The National Museum of Modern Art, Tokyo, b Visitors."
+type TokyoNationalMuseumTheNationalMuseumOfModernArtTokyoVisitors {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"開館日数 Number of open days"
+	numberOfOpenDays: Int
+	"観覧人員 Visitors／総数 Total"
+	visitorsTotal: Int
+	"観覧人員 Visitors／大人 Adults"
+	visitorsAdults: Int
+	"観覧人員 Visitors／学生 Students1)"
+	visitorsStudents1: Int
+	"観覧人員 Visitors／小人 Children 2)"
+	visitorsChildren: Int
+	"観覧人員 Visitors／その他 Others"
+	visitorsOthers: Int
+	"(再掲) (Relisted)／団体 Groups"
+	relistedGroups: Int
+}
+
+"One row of table 17-12 (1) of the Tokyo Statistical Yearbook of 2024: Tokyo Metropolitan Museums, (1) Tokyo Metropolitan Art Museum."
+type TokyoTokyoMetropolitanMuseumsTokyoMetropolitanArtMuseum {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"開館日数 Number of open days"
+	numberOfOpenDays: Int
+	"主催展 Exhibitions／展覧会数 Number of exhibitions"
+	exhibitionsNumberOfExhibitions: Int
+	"主催展 Exhibitions／観覧人員 Visitors"
+	exhibitionsVisitors: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year )／総数 Total"
+	numberOfCollectionItemsEndOfFiscalYearTotal: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year )／絵画 Paintings"
+	numberOfCollectionItemsEndOfFiscalYearPaintings: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year )／彫刻 Sculptures"
+	numberOfCollectionItemsEndOfFiscalYearSculptures: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year )／版画 Prints"
+	numberOfCollectionItemsEndOfFiscalYearPrints: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year )／その他 Others"
+	numberOfCollectionItemsEndOfFiscalYearOthers: Int
+	"美術団体展 Exhibitions by art groups／展覧会数 Number of exhibitions"
+	exhibitionsByArtGroupsNumberOfExhibitions: Int
+	"美術団体展 Exhibitions by art groups／観覧人員 Visitors"
+	exhibitionsByArtGroupsVisitors: Int
+}
+
+"One row of table 17-12 (2) of the Tokyo Statistical Yearbook of 2024: Tokyo Metropolitan Museums, (2) Museum of Contemporary Art Tokyo."
+type TokyoTokyoMetropolitanMuseumsMuseumOfContemporaryArtTokyo {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"開館日数 Number of open days"
+	numberOfOpenDays: Int
+	"主催展 Exhibitions／展覧会数 Number of exhibitions"
+	exhibitionsNumberOfExhibitions: Int
+	"主催展 Exhibitions／観覧人員 Visitors"
+	exhibitionsVisitors: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year )／総数 Total"
+	numberOfCollectionItemsEndOfFiscalYearTotal: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year )／絵画 Paintings"
+	numberOfCollectionItemsEndOfFiscalYearPaintings: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year )／彫刻 Sculptures"
+	numberOfCollectionItemsEndOfFiscalYearSculptures: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year )／版画 Prints"
+	numberOfCollectionItemsEndOfFiscalYearPrints: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year )／その他 Others"
+	numberOfCollectionItemsEndOfFiscalYearOthers: Int
+}
+
+"One row of table 17-12 (3) of the Tokyo Statistical Yearbook of 2024: Tokyo Metropolitan Museums, (3) Tokyo Photographic Art Museum."
+type TokyoTokyoMetropolitanMuseumsTokyoPhotographicArtMuseum {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"開館日数 Number of open days"
+	numberOfOpenDays: Int
+	"観覧人員 Visitors／総数 Total"
+	visitorsTotal: Int
+	"観覧人員 Visitors／収蔵映像展 Exhibitions from permanent collection"
+	visitorsExhibitionsFromPermanentCollection: Int
+	"観覧人員 Visitors／自主企画展 Special exhibitions"
+	visitorsSpecialExhibitions: Int
+	"観覧人員 Visitors／共催展等 Joint exhibitions"
+	visitorsJointExhibitions: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／総数 Total"
+	numberOfCollectionItemsEndOfFiscalYearTotal: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／写真作品 Photo works"
+	numberOfCollectionItemsEndOfFiscalYearPhotoWorks: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／写真作品 Photo works／海外作品 Overseas works"
+	numberOfCollectionItemsEndOfFiscalYearPhotoWorksOverseasWorks: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／映像作品資料 Video materials"
+	numberOfCollectionItemsEndOfFiscalYearVideoMaterials: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／図書資料 Library books"
+	numberOfCollectionItemsEndOfFiscalYearLibraryBooks: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／写真資料 Photo materials"
+	numberOfCollectionItemsEndOfFiscalYearPhotoMaterials: Int
+}
+
+"One row of table 17-12 (4) of the Tokyo Statistical Yearbook of 2024: Tokyo Metropolitan Museums, (4) Tokyo Metropolitan Teien Art Museum."
+type TokyoTokyoMetropolitanMuseumsTokyoMetropolitanTeienArtMuseum {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"開館日数 Number of open days"
+	numberOfOpenDays: Int
+	"観覧人員 Visitors／総数 Total"
+	visitorsTotal: Int
+	"観覧人員 Visitors／建物公開展 Looking at architecture exhibition"
+	visitorsLookingAtArchitectureExhibition: Int
+	"観覧人員 Visitors／企画展 Special exhibitions"
+	visitorsSpecialExhibitions: Int
+	"観覧人員 Visitors／庭園公開 Garden visitors"
+	visitorsGardenVisitors: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／総数 Total"
+	numberOfCollectionItemsEndOfFiscalYearTotal: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／絵画Paintings"
+	numberOfCollectionItemsEndOfFiscalYearPaintings: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／彫刻Sculptures"
+	numberOfCollectionItemsEndOfFiscalYearSculptures: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／工芸 Crafts"
+	numberOfCollectionItemsEndOfFiscalYearCrafts: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／家具 Furniture"
+	numberOfCollectionItemsEndOfFiscalYearFurniture: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／その他 Others"
+	numberOfCollectionItemsEndOfFiscalYearOthers: Int
+}
+
+"One row of table 17-12 (5) of the Tokyo Statistical Yearbook of 2024: Tokyo Metropolitan Museums, (5) Tokyo Metropolitan Edo-Tokyo Museum."
+type TokyoTokyoMetropolitanMuseumsTokyoMetropolitanEdoTokyoMuseum {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"本館 Main museum ／開館日数 Number of open days 2)"
+	mainMuseumNumberOfOpenDays: Int
+	"本館 Main museum／観覧人員 Visitors／総数 Total 2)"
+	mainMuseumVisitorsTotal: Int
+	"本館 Main museum／観覧人員 Visitors／常設展 Permanent exhibitions 2)"
+	mainMuseumVisitorsPermanentExhibitions: Int
+	"本館 Main museum／観覧人員 Visitors／特別展 Special exhibitions 2)"
+	mainMuseumVisitorsSpecialExhibitions: Int
+	"分館(たてもの園) Affiliate museum (Edo-Tokyo Open-Air Architectural Museum)／開館日数 Number of open days"
+	affiliateMuseumEdoTokyoOpenAirArchitecturalMuseumNumberOfOpenDays: Int
+	"分館(たてもの園) Affiliate museum (Edo-Tokyo Open-Air Architectural Museum)／観覧人員 Visitors"
+	affiliateMuseumEdoTokyoOpenAirArchitecturalMuseumVisitors: Int
+	"分館(たてもの園) Affiliate museum (Edo-Tokyo Open-Air Architectural Museum)／建造物棟数(年度末) Number of reconstructed buildings (end of fiscal year)"
+	affiliateMuseumEdoTokyoOpenAirArchitecturalMuseumNumberOfReconstructedBuildingsEndOfFiscalYear: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／総数 Total"
+	numberOfCollectionItemsEndOfFiscalYearTotal: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／標本 Specimens"
+	numberOfCollectionItemsEndOfFiscalYearSpecimens: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／図書 Books"
+	numberOfCollectionItemsEndOfFiscalYearBooks: Int
+	"収蔵品数(年度末) Number of collection items (end of fiscal year)／映像・音響 Audio-visual materials"
+	numberOfCollectionItemsEndOfFiscalYearAudioVisualMaterials: Int
+}
+
+"One row of table 17-13 of the Tokyo Statistical Yearbook of 2024: Cultural Properties and Monuments Designated by the National Government."
+type TokyoCulturalPropertiesAndMonumentsDesignatedByTheNationalGovernment {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"国宝・重要文化財 National treasures and important cultural properties／総数 Total 1)"
+	nationalTreasuresAndImportantCulturalPropertiesTotal: Int
+	"国宝・重要文化財 National treasures and important cultural properties／美術工芸品 Fine arts and crafts／絵画 Paintings"
+	nationalTreasuresAndImportantCulturalPropertiesFineArtsAndCraftsPaintings: Int
+	"国宝・重要文化財 National treasures and important cultural properties／美術工芸品 Fine arts and crafts／彫刻 Sculptures"
+	nationalTreasuresAndImportantCulturalPropertiesFineArtsAndCraftsSculptures: Int
+	"国宝・重要文化財 National treasures and important cultural properties／美術工芸品 Fine arts and crafts／工芸品 Applied crafts"
+	nationalTreasuresAndImportantCulturalPropertiesFineArtsAndCraftsAppliedCrafts: Int
+	"国宝・重要文化財 National treasures and important cultural properties／美術工芸品 Fine arts and crafts／書跡・典籍・古文書 Calligraphy， books and ancient documents"
+	nationalTreasuresAndImportantCulturalPropertiesFineArtsAndCraftsCalligraphyBooksAndAncientDocuments: Int
+	"国宝・重要文化財 National treasures and important cultural properties／美術工芸品 Fine arts and crafts／考古・歴史資料 Archaeological artifacts and historical resources"
+	nationalTreasuresAndImportantCulturalPropertiesFineArtsAndCraftsArchaeologicalArtifactsAndHistoricalResources: Int
+	"国宝・重要文化財 National treasures and important cultural properties／建造物 Structures／件数 Number of structures"
+	nationalTreasuresAndImportantCulturalPropertiesStructuresNumberOfStructures: Int
+	"国宝・重要文化財 National treasures and important cultural properties／建造物 Structures／棟数 Number of buildings"
+	nationalTreasuresAndImportantCulturalPropertiesStructuresNumberOfBuildings: Int
+	"国宝 National treasures／総数 Total"
+	nationalTreasuresTotal: Int
+	"国宝 National treasures／美術工芸品 Fine arts and crafts／絵画 Paintings 2)"
+	nationalTreasuresFineArtsAndCraftsPaintings: Int
+	"国宝 National treasures／美術工芸品 Fine arts and crafts／彫刻 Sculptures 2)"
+	nationalTreasuresFineArtsAndCraftsSculptures: Int
+	"国宝 National treasures／美術工芸品 Fine arts and crafts／工芸品 Applied crafts 2)"
+	nationalTreasuresFineArtsAndCraftsAppliedCrafts: Int
+	"国宝 National treasures／美術工芸品 Fine arts and crafts／書跡・典籍・古文書 Calligraphy， books and ancient documents 2)"
+	nationalTreasuresFineArtsAndCraftsCalligraphyBooksAndAncientDocuments: Int
+	"国宝 National treasures／美術工芸品 Fine arts and crafts／考古・歴史資料 Archaeological artifacts and historical resources 2)"
+	nationalTreasuresFineArtsAndCraftsArchaeologicalArtifactsAndHistoricalResources: Int
+	"国宝 National treasures／建造物 Structures 2)"
+	nationalTreasuresStructures: Int
+	"史跡名勝天然記念物 Historic sites， places of scenic beauty and natural monuments／史跡 Historic sites"
+	historicSitesPlacesOfScenicBeautyAndNaturalMonumentsHistoricSites: Int
+	"史跡名勝天然記念物 Historic sites， places of scenic beauty and natural monuments／史跡 Historic sites／特別 Specially designated 2)"
+	historicSitesPlacesOfScenicBeautyAndNaturalMonumentsHistoricSitesSpeciallyDesignated: Int
+	"史跡名勝天然記念物 Historic sites， places of scenic beauty and natural monuments／名勝 Places of scenic beauty"
+	historicSitesPlacesOfScenicBeautyAndNaturalMonumentsPlacesOfScenicBeauty: Int
+	"史跡名勝天然記念物 Historic sites， places of scenic beauty and natural monuments／名勝 Places of scenic beauty／特別 Specially designated 2)"
+	historicSitesPlacesOfScenicBeautyAndNaturalMonumentsPlacesOfScenicBeautySpeciallyDesignated: Int
+	"史跡名勝天然記念物 Historic sites， places of scenic beauty and natural monuments／天然記念物 Natural monuments"
+	historicSitesPlacesOfScenicBeautyAndNaturalMonumentsNaturalMonuments: Int
+	"史跡名勝天然記念物 Historic sites， places of scenic beauty and natural monuments／天然記念物 Natural monuments／特別 Specially designated 2)"
+	historicSitesPlacesOfScenicBeautyAndNaturalMonumentsNaturalMonumentsSpeciallyDesignated: Int
+	"重要有形民俗文化財 Important tangible folk cultural properties"
+	importantTangibleFolkCulturalProperties: Int
+	"重要無形民俗文化財 Important intangible folk cultural properties"
+	importantIntangibleFolkCulturalProperties: Int
+	"重要無形文化財 Important intangible cultural properties／各個認定 Individual recognition／芸能 Performing arts"
+	importantIntangibleCulturalPropertiesIndividualRecognitionPerformingArts: Int
+	"重要無形文化財 Important intangible cultural properties／各個認定 Individual recognition／工芸技術 Craft techniques"
+	importantIntangibleCulturalPropertiesIndividualRecognitionCraftTechniques: Int
+	"重要無形文化財 Important intangible cultural properties／保持団体等認定 Group recognition／芸能 Performing arts"
+	importantIntangibleCulturalPropertiesGroupRecognitionPerformingArts: Int
+	"重要無形文化財 Important intangible cultural properties／保持団体等認定 Group recognition／工芸技術 Craft techniques"
+	importantIntangibleCulturalPropertiesGroupRecognitionCraftTechniques: Int
+	"重要伝統的建造物群保存地区 Preservation districts for groups of important traditional buildings"
+	preservationDistrictsForGroupsOfImportantTraditionalBuildings: Int
+}
+
+"One row of table 17-14 of the Tokyo Statistical Yearbook of 2024: Cultural Properties and Monuments Designated by Tokyo Metropolis and Municipalities."
+type TokyoCulturalPropertiesDesignatedByTokyoAndMunicipalities {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"都指定 Designated by the TMG／有形文化財 Tangible properties"
+	designatedByTheTmgTangibleProperties: Int
+	"都指定 Designated by the TMG／無形文化財 Intangible properties"
+	designatedByTheTmgIntangibleProperties: Int
+	"都指定 Designated by the TMG／民俗文化財 Folk cultural properties／有形 Tangible"
+	designatedByTheTmgFolkCulturalPropertiesTangible: Int
+	"都指定 Designated by the TMG／民俗文化財 Folk cultural properties／無形 Intangible"
+	designatedByTheTmgFolkCulturalPropertiesIntangible: Int
+	"都指定 Designated by the TMG／記念物Monuments／史跡 Historic sites"
+	designatedByTheTmgMonumentsHistoricSites: Int
+	"都指定 Designated by the TMG／記念物Monuments／名勝 Places of scenic beauty"
+	designatedByTheTmgMonumentsPlacesOfScenicBeauty: Int
+	"都指定 Designated by the TMG／記念物Monuments／天然記念物 Natural monuments"
+	designatedByTheTmgMonumentsNaturalMonuments: Int
+	"区市町村指定 Designated by the municipalities／有形文化財 Tangible properties"
+	designatedByTheMunicipalitiesTangibleProperties: Int
+	"区市町村指定 Designated by the municipalities／無形文化財 Intangible properties"
+	designatedByTheMunicipalitiesIntangibleProperties: Int
+	"区市町村指定 Designated by the municipalities／民俗文化財 Folk cultural properties／有形 Tangible"
+	designatedByTheMunicipalitiesFolkCulturalPropertiesTangible: Int
+	"区市町村指定 Designated by the municipalities／民俗文化財 Folk cultural properties／無形 Intangible"
+	designatedByTheMunicipalitiesFolkCulturalPropertiesIntangible: Int
+	"区市町村指定 Designated by the municipalities／記念物 Monuments／史跡 Historic sites"
+	designatedByTheMunicipalitiesMonumentsHistoricSites: Int
+	"区市町村指定 Designated by the municipalities／記念物 Monuments／名勝 Places of scenic beauty"
+	designatedByTheMunicipalitiesMonumentsPlacesOfScenicBeauty: Int
+	"区市町村指定 Designated by the municipalities／記念物 Monuments／天然記念物 Natural monuments"
+	designatedByTheMunicipalitiesMonumentsNaturalMonuments: Int
+}
+
+"One row of table 17-15 of the Tokyo Statistical Yearbook of 2024: Industrial Property Rights."
+type TokyoIndustrialPropertyRights {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"総数 Total／出願件数 Number of applications"
+	totalNumberOfApplications: Int
+	"総数 Total／登録件数 Number of registrations"
+	totalNumberOfRegistrations: Int
+	"特許Patents／出願件数 Number of applications 2)"
+	patentsNumberOfApplications: Int
+	"特許 Patents／登録件数 Number of registrations 2)"
+	patentsNumberOfRegistrations: Int
+	"実用新案 Utility models／出願件数 Number of applications 2)"
+	utilityModelsNumberOfApplications: Int
+	"実用新案Utility models／登録件数 Number of registrations 2)"
+	utilityModelsNumberOfRegistrations: Int
+	"意匠 Designs／出願件数 Number of applications 3)"
+	designsNumberOfApplications: Int
+	"意匠 Designs／登録件数 Number of registrations 3)"
+	designsNumberOfRegistrations: Int
+	"商標 Trademarks／出願件数 Number of applications 3)"
+	trademarksNumberOfApplications: Int
+	"商標 Trademarks／登録件数 Number of registrations 3)"
+	trademarksNumberOfRegistrations: Int
+}
+
+"One row of table 17-16 of the Tokyo Statistical Yearbook of 2024: Sports Facilities."
+type TokyoSportsFacilities {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"学校区分"
+	schoolTypesJapanese: String
+	"School types"
+	schoolTypes: String
+	"総数 Total"
+	total: Int
+	"陸上競技場 Athletic field"
+	athleticField: Int
+	"野球・ソフトボール場 Baseball and softball field"
+	baseballAndSoftballField: Int
+	"球技場 Ball field"
+	ballField: Int
+	"多目的運動場 Multi-purpose sports field"
+	multiPurposeSportsField: Int
+	"水泳プール Swimming pool"
+	swimmingPool: Int
+	"体育館 Gymnasium"
+	gymnasium: Int
+	"柔道場 Judo hall"
+	judoHall: Int
+	"剣道場 Kendo hall"
+	kendoHall: Int
+	"柔剣道場 Judo and kendo hall"
+	judoAndKendoHall: Int
+	"バレーボール場 Volleyball court"
+	volleyballCourt: Int
+	"庭球場 Tennis court"
+	tennisCourt: Int
+	"バスケットボール場 Basketball court"
+	basketballCourt: Int
+	"すもう場 Sumo ring"
+	sumoRing: Int
+	"卓球場 Ping-pong court"
+	pingPongCourt: Int
+	"弓道場 Japanese archery range"
+	japaneseArcheryRange: Int
+	"トレーニング場 Physical training facility"
+	physicalTrainingFacility: Int
+	"ダンス場 Dance studio"
+	danceStudio: Int
+	"ゴルフ場 Golf course"
+	golfCourse: Int
+	"ゴルフ練習場 Golf driving range"
+	golfDrivingRange: Int
+	"ゲートボール・クロッケー場 Gateball and croquet court"
+	gateballAndCroquetCourt: Int
+	"キャンプ場 Camping site"
+	campingSite: Int
+	"冒険遊具コース Athletic course"
+	athleticCourse: Int
+	"その他 Others"
+	others: Int
+}
+
+"One row of table 17-17 (1) of the Tokyo Statistical Yearbook of 2024: Use of Tokyo Metropolitan Sports Facilities, (1) Tokyo Metropolitan Gymnasium."
+type TokyoUseOfTokyoMetropolitanSportsFacilitiesTokyoMetropolitanGymnasium {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"貸切使用日数 Group use (number of days)／メインアリーナ Main arena"
+	groupUseNumberOfDaysMainArena: Int
+	"貸切使用日数 Group use (number of days)／サブアリｰナ Sub arena"
+	groupUseNumberOfDaysSubArena: Int
+	"貸切使用日数 Group use (number of days)／屋内プール Indoor swimming pools／50m 2)"
+	groupUseNumberOfDaysIndoorSwimmingPools50m: Int
+	"貸切使用日数 Group use (number of days)／屋内プール Indoor swimming pools／25m 2)"
+	groupUseNumberOfDaysIndoorSwimmingPools25m: Int
+	"貸切使用日数 Group use (number of days)／研修室(4室) Seminar rooms (4)"
+	groupUseNumberOfDays4SeminarRooms4: Int
+	"一般公開利用者数 Individual users／屋内プール、トレーニングルーム Indoor swimming pools or Training gym"
+	individualUsersIndoorSwimmingPoolsOrTrainingGym: Int
+	"一般公開利用者数 Individual users／陸上競技場 Athletic field"
+	individualUsersAthleticField: Int
+	"健康体力相談室 Physical fitness counseling room(人 persons)"
+	physicalFitnessCounselingRoomPersons: Int
+	"講習会等 Workshops and others／回数 Times held"
+	workshopsAndOthersTimesHeld: Int
+	"講習会等 Workshops and others／利用者数 Participants"
+	workshopsAndOthersParticipants: Int
+}
+
+"One row of table 17-17 (2) of the Tokyo Statistical Yearbook of 2024: Use of Tokyo Metropolitan Sports Facilities, (2) Metropolitan Komazawa Olympic Park General Sports Ground."
+type TokyoKomazawaOlympicParkSportsGroundUse {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"貸切利用回数 Group use (number of times)／陸上競技場 Athletic field"
+	groupUseNumberOfTimesAthleticField: Int
+	"貸切利用回数 Group use (number of times)／体育館 Gymnasium"
+	groupUseNumberOfTimesGymnasium: Int
+	"貸切利用回数 Group use (number of times)／屋内球技場 Indoor ball- games court"
+	groupUseNumberOfTimesIndoorBallGamesCourt: Int
+	"貸切利用回数 Group use (number of times)／第1球技場 Ball-games pitch 1"
+	groupUseNumberOfTimesBallGamesPitch1: Int
+	"貸切利用回数 Group use (number of times)／第2球技場 Ball-games pitch 2"
+	groupUseNumberOfTimesBallGamesPitch2: Int
+	"貸切利用回数 Group use (number of times)／補助競技場 Auxiliary stadium"
+	groupUseNumberOfTimesAuxiliaryStadium: Int
+	"貸切利用回数 Group use (number of times)／硬式野球場 Baseball field"
+	groupUseNumberOfTimesBaseballField: Int
+	"貸切利用回数 Group use (number of times)／弓道場 Japanese archery range"
+	groupUseNumberOfTimesJapaneseArcheryRange: Int
+	"貸切利用回数 Group use (number of times)／軟式野球場 Rubber baseball field (時間 hours)"
+	groupUseNumberOfTimesRubberBaseballFieldHours: Int
+	"貸切利用回数 Group use (number of times)／テニスコート Tennis courts (時間 hours)"
+	groupUseNumberOfTimesTennisCourtsHours: Int
+	"一般公開利用者数 Individual users／弓道場 Japanese archery range"
+	individualUsersJapaneseArcheryRange: Int
+	"一般公開利用者数 Individual users／トレーニングルーム Training gym"
+	individualUsersTrainingGym: Int
+	"一般公開利用者数 Individual users／水泳場 Swimming pool 1)"
+	individualUsersSwimmingPool: Int
+	"一般公開利用者数 Individual users／東京オリンピックメモリアルギャラリー Gallery of 1964 Olympic games"
+	individualUsersGalleryOf1964OlympicGames: Int
+	"スポーツ教室 Sports programs／回数 Times held"
+	sportsProgramsTimesHeld: Int
+	"スポーツ教室 Sports programs／人数 Participants"
+	sportsProgramsParticipants: Int
+}
+
+"One row of table 17-17 (3) of the Tokyo Statistical Yearbook of 2024: Use of Tokyo Metropolitan Sports Facilities, (3) Tokyo Budo-kan."
+type TokyoUseOfTokyoMetropolitanSportsFacilitiesTokyoBudoKan {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"貸切使用回数Group use (number of times)／大武道場 Budo arena"
+	groupUseNumberOfTimesBudoArena: Int
+	"貸切使用回数Group use (number of times)／第一武道場 Budojo 1"
+	groupUseNumberOfTimesBudojo1: Int
+	"貸切使用回数Group use (number of times)／第二武道場 Budojo 2"
+	groupUseNumberOfTimesBudojo2: Int
+	"貸切使用回数Group use (number of times)／弓道場 Japanese archery range"
+	groupUseNumberOfTimesJapaneseArcheryRange: Int
+	"一般公開利用者数 Number of individual users／第一武道場 Budojo 1"
+	numberOfIndividualUsersBudojo1: Int
+	"一般公開利用者数 Number of individual users／第二武道場 Budojo 2"
+	numberOfIndividualUsersBudojo2: Int
+	"一般公開利用者数 Number of individual users／弓道場 Japanese Archery Range"
+	numberOfIndividualUsersJapaneseArcheryRange: Int
+	"一般公開利用者数 Number of individual users／トレーニングルーム Training gym"
+	numberOfIndividualUsersTrainingGym: Int
+	"スポーツ教室等 Sports programs， etc.／回数 Times held"
+	sportsProgramsEtcTimesHeld: Int
+	"スポーツ教室等 Sports programs， etc.／人数 Participants"
+	sportsProgramsEtcParticipants: Int
+}
+
+"One row of table 17-17 (4) of the Tokyo Statistical Yearbook of 2024: Use of Tokyo Metropolitan Sports Facilities, (4) Keio Arena Tokyo (Musashino Forest Sport Plaza)."
+type TokyoUseOfTokyoMetropolitanSportsFacilitiesKeioArenaTokyo {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"貸切使用日数 Group use (number of days)／メインアリーナ Main arena"
+	groupUseNumberOfDaysMainArena: Int
+	"貸切使用日数 Group use (number of days)／サブアリーナ Sub arena"
+	groupUseNumberOfDaysSubArena: Int
+	"貸切使用日数 Group use (number of days)／屋内プール Indoor swimming pools"
+	groupUseNumberOfDaysIndoorSwimmingPools: Int
+	"一般公開利用者数 Number of individual users／屋内プール、トレーニングルーム Indoor swimming pools or Training gym"
+	numberOfIndividualUsersIndoorSwimmingPoolsOrTrainingGym: Int
+	"スポーツ教室等 Sports programs， etc.／回数 Times held"
+	sportsProgramsEtcTimesHeld: Int
+	"スポーツ教室等 Sports programs， etc.／人数 Participants"
+	sportsProgramsEtcParticipants: Int
+}
+
+"One row of table 17-18 (5) of the Tokyo Statistical Yearbook of 2024: Status of Tokyo Metropolitan Zoological and Botanical Gardens, (5) Jindai Botanical Gardens."
+type TokyoJindaiBotanicalGardens {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"開園日数 Number of open days"
+	numberOfOpenDays: Int
+	"入園人員 Number of visitors／総数 Total"
+	numberOfVisitorsTotal: Int
+	"入園人員 Number of visitors／有料 Paid／総数 Total"
+	numberOfVisitorsPaidTotal: Int
+	"入園人員 Number of visitors／有料 Paid／普通 General／大人 Adults"
+	numberOfVisitorsPaidGeneralAdults: Int
+	"入園人員Number of visitors／有料 Paid／普通 General／中学生 Junior high school students"
+	numberOfVisitorsPaidGeneralJuniorHighSchoolStudents: Int
+	"入園人員 Number of visitors／有料 Paid／団体 Group／大人 Adults"
+	numberOfVisitorsPaidGroupAdults: Int
+	"入園人員 Number of visitors／有料 Paid／団体 Group／中学生 Junior high school students"
+	numberOfVisitorsPaidGroupJuniorHighSchoolStudents: Int
+	"入園人員 Number of visitors／無料 Free"
+	numberOfVisitorsFree: Int
+	"入園人員 Number of visitors／1日平均 Daily average"
+	numberOfVisitorsDailyAverage: Int
+}
+
+"One row of table 17-18 (6) of the Tokyo Statistical Yearbook of 2024: Status of Tokyo Metropolitan Zoological and Botanical Gardens, (6) Yumenoshima Park."
+type TokyoYumenoshimaPark {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"開園日数 Number of open days"
+	numberOfOpenDays: Int
+	"入園人員 Number of visitors／総数 Total"
+	numberOfVisitorsTotal: Int
+	"入園人員 Number of visitors／有料 Paid／総数 Total"
+	numberOfVisitorsPaidTotal: Int
+	"入園人員 Number of visitors／有料 Paid／普通 General／大人 Adults"
+	numberOfVisitorsPaidGeneralAdults: Int
+	"入園人員Number of visitors／有料 Paid／普通 General／中学生 Junior high school students"
+	numberOfVisitorsPaidGeneralJuniorHighSchoolStudents: Int
+	"入園人員 Number of visitors／有料 Paid／団体 Group／大人 Adults"
+	numberOfVisitorsPaidGroupAdults: Int
+	"入園人員 Number of visitors／有料 Paid／団体 Group／中学生 Junior high school students"
+	numberOfVisitorsPaidGroupJuniorHighSchoolStudents: Int
+	"入園人員 Number of visitors／無料 Free"
+	numberOfVisitorsFree: Int
+	"入園人員 Number of visitors／1日平均 Daily average"
+	numberOfVisitorsDailyAverage: Int
+}
+
+"One row of table 17-20 of the Tokyo Statistical Yearbook of 2024: Parks."
+type TokyoParksByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"A mark the yearbook puts on a row to point to a note."
+	mark: String
+	"計 Total／数 Number"
+	totalNumber: Int
+	"計 Total／面積 Area"
+	totalArea: Int
+	"都市公園 Urban parks／都立公園 Tokyo metropolitan parks／数 Number"
+	urbanParksTokyoMetropolitanParksNumber: Int
+	"都市公園 Urban parks／都立公園 Tokyo metropolitan parks／面積 Area"
+	urbanParksTokyoMetropolitanParksArea: Int
+	"都市公園 Urban parks／区市町村立公園 Municipal parks／数 Number"
+	urbanParksMunicipalParksNumber: Int
+	"都市公園 Urban parks／区市町村立公園 Municipal parks／面積 Area"
+	urbanParksMunicipalParksArea: Int
+	"都市公園 Urban parks／国営公園 National government parks／数 Number"
+	urbanParksNationalGovernmentParksNumber: Int
+	"都市公園 Urban parks／国営公園 National government parks／面積 Area"
+	urbanParksNationalGovernmentParksArea: Int
+	"都市公園以外の都区市町村立公園 Parks other than urban parks／自然ふれあい公園 Nature parks／数 Number"
+	parksOtherThanUrbanParksNatureParksNumber: Int
+	"都市公園以外の都区市町村立公園 Parks other than urban parks／自然ふれあい公園 Nature parks／面積 Area"
+	parksOtherThanUrbanParksNatureParksArea: Int
+	"都市公園以外の都区市町村立公園 Parks other than urban parks／海上公園 Marine Parks／数 Number"
+	parksOtherThanUrbanParksMarineParksNumber: Int
+	"都市公園以外の都区市町村立公園 Parks other than urban parks／海上公園 Marine Parks／面積 Area"
+	parksOtherThanUrbanParksMarineParksArea: Int
+	"都市公園以外の都区市町村立公園 Parks other than urban parks／区市町村立公園 Municipal parks／数 Number"
+	parksOtherThanUrbanParksMunicipalParksNumber: Int
+	"都市公園以外の都区市町村立公園 Parks other than urban parks／区市町村立公園 Municipal parks／面積 Area"
+	parksOtherThanUrbanParksMunicipalParksArea: Int
+	"その他 Others／国民公園等 National parks／数 Number"
+	othersNationalParksNumber: Int
+	"その他 Others／国民公園等 National parks／面積 Area"
+	othersNationalParksArea: Int
+	"その他 Others／公団・公社の設置する公園 Public housing parks／数 Number"
+	othersPublicHousingParksNumber: Int
+	"その他 Others／公団・公社の設置する公園 Public housing parks／面積 Area"
+	othersPublicHousingParksArea: Int
+}

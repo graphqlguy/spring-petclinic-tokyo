@@ -1,0 +1,520 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 1. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Land Area by District. Table 1-1 of the Tokyo Statistical Yearbook of 2024, 1-1 地域別土地面積, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as year, areaKm2, permillage.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "year", order: DESC, limit: 3 returns the three wards with the highest
+	year. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoLandAreaByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLandAreaByDistrict!]
+
+	"""
+	Land Use by District. Table 1-2 of the Tokyo Statistical Yearbook of 2024, 1-2 地域別土地利用面積, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as total, residential, otherUse, otherUseOfWhichAreOpenAir, parksEtc, unusedLandEtc and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "total", order: DESC, limit: 3 returns the three wards with the highest
+	total. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoLandUseByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLandUseByDistrict!]
+
+	"""
+	Land Area by District and Category. Table 1-3 of the Tokyo Statistical Yearbook of 2024, 1-3 地域、地目別土地面積, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as year, total, landForBuildingsTotal, landForBuildingsCommercialDistrict, landForBuildingsIndustrialDistrict, landForBuildingsResidentialDistrict and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "year", order: DESC, limit: 3 returns the three wards with the highest
+	year. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoLandByCategoryAndDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLandByCategoryAndDistrict!]
+
+	"""
+	Land Use by City Planning Areas. Table 1-4 of the Tokyo Statistical Yearbook of 2024, 1-4 都市計画区域別土地利用面積, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as endOfFiscalYear, cityPlanningAreas, urbanizationPromotionAreas, urbanizationControlAreas, useZoningTotal, useZoningCategory1LowRiseExclusiveResidentialDistricts and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three wards with the highest
+	endOfFiscalYear. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoLandUseByPlanningZoneAndDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLandUseByPlanningZoneAndDistrict!]
+
+	"""
+	Land Ownership by Municipality and Owner (All Land Classification). Table 1-5 of the Tokyo Statistical Yearbook of 2024, 1-5 区市別、所有者別土地所有状況（全地目）, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as totalNumberOfOwners, totalArea, individualNumberOfOwners, individualArea, companiesNumberOfOwners, companiesArea.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "totalNumberOfOwners", order: DESC, limit: 3 returns the three wards with the highest
+	totalNumberOfOwners. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoLandOwnershipByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLandOwnershipByDistrict!]
+
+	"""
+	Climate. Table 1-6 of the Tokyo Statistical Yearbook of 2024, 1-6 気象概況, which has
+	33 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, averageAtmosphericPressureSeaLevelHpa, temperatureAverageC, temperatureAverageHighsC and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoClimate(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoClimate!]
+
+	"""
+	Average Temperature by Observatory. Table 1-7 of the Tokyo Statistical Yearbook of 2024, 1-7 観測地別平均気温, which has
+	13 rows. Each row has row, its number in the table, and the columns of the table, such as
+	observatoryJapanese, observatory, n2_2020Average, n3_2021Average, n4_2022Average, n5_2023Average and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "observatoryJapanese", order: DESC, limit: 3 returns the three rows with the highest observatoryJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoAverageTemperatureByObservatory(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoAverageTemperatureByObservatory!]
+
+	"""
+	Precipitation at Local Meteorological Stations. Table 1-8 of the Tokyo Statistical Yearbook of 2024, 1-8 地域気象観測所降水量, which has
+	15 rows. Each row has row, its number in the table, and the columns of the table, such as
+	observatoryJapanese, observatory, mark, total, jan, feb and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "observatoryJapanese", order: DESC, limit: 3 returns the three rows with the highest observatoryJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoPrecipitationAtLocalMeteorologicalStations(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoPrecipitationAtLocalMeteorologicalStations!]
+
+}
+
+"One row of table 1-1 of the Tokyo Statistical Yearbook of 2024: Land Area by District."
+type TokyoLandAreaByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"A mark the yearbook puts on a row to point to a note."
+	mark: String
+	"Year"
+	year: Int
+	"面積 Area (km2)"
+	areaKm2: Float
+	"千分比 Permillage (‰)"
+	permillage: Float
+}
+
+"One row of table 1-2 of the Tokyo Statistical Yearbook of 2024: Land Use by District."
+type TokyoLandUseByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"A mark the yearbook puts on a row to point to a note."
+	mark: String
+	"総数 Total"
+	total: Float
+	"宅地 Residential"
+	residential: Float
+	"その他 Other use"
+	otherUse: Float
+	"その他 Other use／うち屋外利用地 of which are open air"
+	otherUseOfWhichAreOpenAir: Float
+	"公園等 Parks etc."
+	parksEtc: Float
+	"未利用地等 Unused land etc."
+	unusedLandEtc: Float
+	"道路等 Roads and others"
+	roadsAndOthers: Float
+	"道路等 Roads and others／うち道路 of which are roads"
+	roadsAndOthersOfWhichAreRoads: Float
+	"農用地 Farm use"
+	farmUse: Float
+	"水面河川水路 Water space， rivers and canals"
+	waterSpaceRiversAndCanals: Float
+	"森林 Woods and forests"
+	woodsAndForests: Float
+	"原野 Fields"
+	fields: Float
+}
+
+"One row of table 1-3 of the Tokyo Statistical Yearbook of 2024: Land Area by District and Category."
+type TokyoLandByCategoryAndDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Year"
+	year: Int
+	"総数 Total"
+	total: Float
+	"宅地 Land for buildings／計 Total"
+	landForBuildingsTotal: Float
+	"宅地 Land for buildings／商業地区 Commercial district"
+	landForBuildingsCommercialDistrict: Float
+	"宅地 Land for buildings／工業地区 Industrial district"
+	landForBuildingsIndustrialDistrict: Float
+	"宅地 Land for buildings／住宅地区 Residential district"
+	landForBuildingsResidentialDistrict: Float
+	"宅地 Land for buildings／その他 Others 1)"
+	landForBuildingsOthers: Float
+	"田 Paddy fields"
+	paddyFields: Float
+	"畑 Ordinary fields"
+	ordinaryFields: Float
+	"山林 Forests"
+	forests: Float
+	"原野 Waste land"
+	wasteLand: Float
+	"池沼 Ponds and swamps"
+	pondsAndSwamps: Float
+	"雑種地 Miscellaneous land 2)"
+	miscellaneousLand: Float
+	"免税点未満 Land under the legal tax exemption limit 3)"
+	landUnderTheLegalTaxExemptionLimit: Float
+}
+
+"One row of table 1-4 of the Tokyo Statistical Yearbook of 2024: Land Use by City Planning Areas."
+type TokyoLandUseByPlanningZoneAndDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"都市計画区域 City planning areas"
+	cityPlanningAreas: Float
+	"市街化区域 Urbanization promotion areas"
+	urbanizationPromotionAreas: Float
+	"市街化調整区域 Urbanization control areas"
+	urbanizationControlAreas: Float
+	"用途地域 Use zoning／総数 Total"
+	useZoningTotal: Float
+	"用途地域 Use zoning／第1種低層住居専用地域 Category 1 low-rise exclusive residential districts"
+	useZoningCategory1LowRiseExclusiveResidentialDistricts: Float
+	"用途地域 Use zoning／第2種低層住居専用地域 Category 2 low-rise exclusive residential districts"
+	useZoningCategory2LowRiseExclusiveResidentialDistricts: Float
+	"用途地域 Use zoning／第1種中高層住居専用地域 Category 1 mid-high rise exclusive residential districts"
+	useZoningCategory1MidHighRiseExclusiveResidentialDistricts: Float
+	"用途地域 Use zoning／第2種中高層住居専用地域 Category 2 mid-high rise exclusive residential districts"
+	useZoningCategory2MidHighRiseExclusiveResidentialDistricts: Float
+	"用途地域 Use zoning／第1種住居地域 Category 1 residential districts"
+	useZoningCategory1ResidentialDistricts: Float
+	"用途地域 Use zoning／第2種住居地域 Category 2 residential districts"
+	useZoningCategory2ResidentialDistricts: Float
+	"用途地域 Use zoning／準住居地域 Quasiresidential districts"
+	useZoningQuasiresidentialDistricts: Float
+	"用途地域 Use zoning／近隣商業地域 Neighborhood commercial districts"
+	useZoningNeighborhoodCommercialDistricts: Float
+	"用途地域 Use zoning／商業地域 Commercial districts"
+	useZoningCommercialDistricts: Float
+	"用途地域 Use zoning／準工業地域 Quasiindustrial districts"
+	useZoningQuasiindustrialDistricts: Float
+	"用途地域 Use zoning／工業地域 Industrial districts"
+	useZoningIndustrialDistricts: Float
+	"用途地域 Use zoning／工業専用地域 Exclusive industrial districts"
+	useZoningExclusiveIndustrialDistricts: Float
+}
+
+"One row of table 1-5 of the Tokyo Statistical Yearbook of 2024: Land Ownership by Municipality and Owner (All Land Classification)."
+type TokyoLandOwnershipByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"A mark the yearbook puts on a row to point to a note."
+	mark: String
+	"総数 Total／所有者数 Number of owners"
+	totalNumberOfOwners: Int
+	"総数 Total／面積 Area 2)"
+	totalArea: Int
+	"個人 Individual／所有者数 Number of owners"
+	individualNumberOfOwners: Int
+	"個人 Individual／面積 Area 2)"
+	individualArea: Int
+	"法人 Companies／所有者数 Number of owners"
+	companiesNumberOfOwners: Int
+	"法人 Companies／面積 Area 2)"
+	companiesArea: Int
+}
+
+"One row of table 1-6 of the Tokyo Statistical Yearbook of 2024: Climate."
+type TokyoClimate {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"平均海面気圧 Average atmospheric pressure (sea level) (hPa)"
+	averageAtmosphericPressureSeaLevelHpa: Float
+	"気温 Temperature／平均 Average (℃)"
+	temperatureAverageC: Float
+	"気温 Temperature／最高気温平均 Average highs (℃)"
+	temperatureAverageHighsC: Float
+	"気温 Temperature／最低気温平均 Average lows (℃)"
+	temperatureAverageLowsC: Float
+	"湿度 Humidity／平均 Average (%)"
+	humidityAverage: Int
+	"湿度 Humidity／最小湿度 Minimum humidity／湿度 Humidity (%)"
+	humidityMinimumHumidityHumidity: Int
+	"湿度 Humidity／最小湿度 Minimum humidity／年／月／日 Year／Month／Date"
+	humidityMinimumHumidityYearMonthDate: String
+	"平均雲量 Average amount of clouds (0-10)"
+	averageAmountOfClouds0_10: Float
+	"日照 Sunshine／日照時間 Duration of sunshine (hour)"
+	sunshineDurationOfSunshineHour: Float
+	"日照 Sunshine／日照率 Percentage of sunshine (%)"
+	sunshinePercentageOfSunshine: Int
+	"風速 Wind speed／平均 Average (m／s)"
+	windSpeedAverageMS: Float
+	"風速 Wind speed／最大風速 Maximum wind speed／風速 Speed (m／s)"
+	windSpeedMaximumWindSpeedSpeedMS: Float
+	"風速 Wind speed／最大風速 Maximum wind speed／方向 Direction"
+	windSpeedMaximumWindSpeedDirection: String
+	"風速 Wind speed／最大風速 Maximum wind speed／年／月／日 Year／Month／Date"
+	windSpeedMaximumWindSpeedYearMonthDate: String
+	"降水 Precipitation／総数 Total precipitation (mm)"
+	precipitationTotalPrecipitationMm: Float
+	"降水 Precipitation／最大日量 Maximum daily precipitation／降水量 Precipitation (mm)"
+	precipitationMaximumDailyPrecipitationPrecipitationMm: Float
+	"降水 Precipitation／最大日量 Maximum daily precipitation／年／月／日 Year／Month／Date"
+	precipitationMaximumDailyPrecipitationYearMonthDate: String
+	"降水 Precipitation／日数 Number of days／≧0.5mm"
+	precipitationNumberOfDays0_5mm: Int
+	"降水 Precipitation／日数 Number of days／≧1.0mm"
+	precipitationNumberOfDays1_0mm: Int
+	"降水 Precipitation／日数 Number of days／≧10mm"
+	precipitationNumberOfDays10mm: Int
+	"降水 Precipitation／日数 Number of days／≧30mm"
+	precipitationNumberOfDays30mm: Int
+	"天気日数 Weather days／快晴 Clear"
+	weatherDaysClear: Int
+	"天気日数 Weather days／曇天 Cloudy"
+	weatherDaysCloudy: Int
+	"天気日数 Weather days／雨 Rainy"
+	weatherDaysRainy: Int
+	"天気日数 Weather days／雪 Snowy"
+	weatherDaysSnowy: Int
+	"天気日数 Weather days／積雪 Snow cover"
+	weatherDaysSnowCover: Int
+	"天気日数 Weather days／霧 Fog"
+	weatherDaysFog: Int
+	"天気日数 Weather days／雷 Thunder storm"
+	weatherDaysThunderStorm: Int
+	"天気日数 Weather days／不照 No sunshine"
+	weatherDaysNoSunshine: Int
+	"天気日数 Weather days／風速10m以上 Maximum wind speed 10m／s or more"
+	weatherDaysMaximumWindSpeed10mSOrMore: Int
+	"地震回数（震度1以上） Earthquakes on record (seismic intensity of one or greater)"
+	n1EarthquakesOnRecordSeismicIntensityOfOneOrGreater: Int
+}
+
+"One row of table 1-7 of the Tokyo Statistical Yearbook of 2024: Average Temperature by Observatory."
+type TokyoAverageTemperatureByObservatory {
+	"The number of the row in the table, from 1."
+	row: Int
+	"観測地"
+	observatoryJapanese: String
+	"Observatory"
+	observatory: String
+	"令和2年 2020 平均 Average"
+	n2_2020Average: Float
+	"令和3年 2021 平均 Average"
+	n3_2021Average: Float
+	"令和4年 2022 平均 Average"
+	n4_2022Average: Float
+	"令和5年 2023 平均 Average"
+	n5_2023Average: Float
+	"令和6年 2024 平均 Average"
+	n6_2024Average: Float
+	"令和6年 2024 平均 Average／1月 Jan."
+	averageJan: Float
+	"令和6年 2024 平均 Average／2月 Feb."
+	averageFeb: Float
+	"令和6年 2024平均 Average／3月 Mar."
+	averageMar: Float
+	"令和6年 2024 平均 Average／4月 Apr."
+	averageApr: Float
+	"令和6年 2024 平均 Average／5月 May"
+	averageMay: Float
+	"令和6年 2024 平均 Average／6月 June"
+	averageJune: Float
+	"令和6年 2024 平均 Average／7月 July"
+	averageJuly: Float
+	"令和6年 2024 平均 Average／8月 Aug."
+	averageAug: Float
+	"令和6年 2024 平均 Average／9月 Sept."
+	averageSept: Float
+	"令和6年 2024 平均 Average／10月 Oct."
+	averageOct: Float
+	"令和6年 2024 平均 Average／11月 Nov."
+	averageNov: Float
+	"令和6年 2024 平均 Average／12月 Dec."
+	averageDec: Float
+}
+
+"One row of table 1-8 of the Tokyo Statistical Yearbook of 2024: Precipitation at Local Meteorological Stations."
+type TokyoPrecipitationAtLocalMeteorologicalStations {
+	"The number of the row in the table, from 1."
+	row: Int
+	"観測地"
+	observatoryJapanese: String
+	"Observatory"
+	observatory: String
+	"マーク Mark"
+	mark: String
+	"総数 Total"
+	total: Float
+	"1月 Jan."
+	jan: Float
+	"2月 Feb."
+	feb: Float
+	"3月 Mar."
+	mar: Float
+	"4月 Apr."
+	apr: Float
+	"5月 May"
+	may: Float
+	"6月 June"
+	june: Float
+	"7月 July"
+	july: Float
+	"8月 Aug."
+	aug: Float
+	"9月 Sept."
+	sept: Float
+	"10月 Oct."
+	oct: Float
+	"11月 Nov."
+	nov: Float
+	"12月 Dec."
+	dec: Float
+}

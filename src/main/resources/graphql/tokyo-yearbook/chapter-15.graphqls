@@ -1,0 +1,837 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 15. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Bank Deposits, Vault Cash, and Loans and Bills Discounted. Table 15-1 of the Tokyo Statistical Yearbook of 2024, 15-1 銀行の預金・現金・貸出金, which has
+	17 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, endOfMonthJapanese, endOfMonth, deposits, depositsHouseholdAndCorporations, depositsHouseholdAndCorporationsDemandDeposits and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoBankDepositsVaultCashAndLoansAndBillsDiscounted(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoBankDepositsVaultCashAndLoansAndBillsDiscounted!]
+
+	"""
+	Deposits, Vault Cash, and Loans and Bills Discounted of Financial Institutions for Small Businesses, (1) Shinkin Banks. Table 15-2 (1) of the Tokyo Statistical Yearbook of 2024, 15-2 中小企業金融機関の預金・現金・貸出金 (1) 信用金庫, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, loansAndBillsDiscounted, loansAndBillsDiscountedBillsDiscounted, loansAndBillsDiscountedLoans, cash, depositsTotal and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoDepositsAndLoansOfShinkinBanks(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoDepositsAndLoansOfShinkinBanks!]
+
+	"""
+	Deposits, Vault Cash, and Loans and Bills Discounted of Financial Institutions for Small Businesses, (2) Shoko Chukin Bank, Credit Co-operatives and Labour Banks. Table 15-2 (2) of the Tokyo Statistical Yearbook of 2024, 15-2 中小企業金融機関の預金・現金・貸出金 (2) 商工組合中央金庫、信用組合及び労働金庫, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, shokoChukinBankDeposits, shokoChukinBankLoans, creditCoOperativesDeposits, creditCoOperativesLoans, labourBanksDeposits and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoDepositsAndLoansOfShokoChukinBankCreditCooperativesAndLabourBanks(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoDepositsAndLoansOfShokoChukinBankCreditCooperativesAndLabourBanks!]
+
+	"""
+	Operation Status of The Credit Guarantee Corporation. Table 15-3 of the Tokyo Statistical Yearbook of 2024, 15-3 信用保証協会事業状況, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, basicProperties, guaranteesAcceptedDuringTheFiscalYearCases, guaranteesAcceptedDuringTheFiscalYearValue, paymentInSubrogationDuringTheFiscalYearCases, paymentInSubrogationDuringTheFiscalYearValue and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoOperationStatusOfTheCreditGuaranteeCorporation(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoOperationStatusOfTheCreditGuaranteeCorporation!]
+
+	"""
+	Contract Amount of Life Insurance Companies, (1) Individual Insurance. Table 15-4 (1) of the Tokyo Statistical Yearbook of 2024, 15-4 生命保険会社契約高 (1) 個人保険, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, newPoliciesNumber, newPoliciesValue, convertedPoliciesNumber, convertedPoliciesValue, policiesInForceNumber and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoContractAmountOfLifeInsuranceCompaniesIndividualInsurance(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoContractAmountOfLifeInsuranceCompaniesIndividualInsurance!]
+
+	"""
+	Contract Amount of Life Insurance Companies, (2) Individual Annuity Insurance. Table 15-4 (2) of the Tokyo Statistical Yearbook of 2024, 15-4 生命保険会社契約高 (2) 個人年金保険, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, newPoliciesNumber, newPoliciesValue, convertedPoliciesNumber, convertedPoliciesValue, policiesInForcePoliciesNotYetInPaymentNumber and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoContractAmountOfLifeInsuranceCompaniesIndividualAnnuityInsurance(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoContractAmountOfLifeInsuranceCompaniesIndividualAnnuityInsurance!]
+
+	"""
+	Contract Amount of Life Insurance Companies, (3) Group Insurance. Table 15-4 (3) of the Tokyo Statistical Yearbook of 2024, 15-4 生命保険会社契約高 (3) 団体保険, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, newPoliciesNumber, newPoliciesPersonsInsured, newPoliciesValue, policiesInForceNumber, policiesInForcePersonsInsured and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoContractAmountOfLifeInsuranceCompaniesGroupInsurance(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoContractAmountOfLifeInsuranceCompaniesGroupInsurance!]
+
+	"""
+	Fire and Automobile Insurance, (1) Fire and Earthquake Insurance. Table 15-5 (1) of the Tokyo Statistical Yearbook of 2024, 15-5 火災及び自動車保険等状況 (1) 火災及び地震保険, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, fireInsuranceContractsNoOfPolicies, fireInsuranceContractsInsuredAmountsMillionYen, fireInsuranceContractsPremiumsWrittenThousandYen, fireInsuranceClaimsNoOfClaims, fireInsuranceClaimsClaimsPaidThousandYen and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoFireAndAutomobileInsuranceFireAndEarthquakeInsurance(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoFireAndAutomobileInsuranceFireAndEarthquakeInsurance!]
+
+	"""
+	Fire and Automobile Insurance, (2) Automobile Insurance, a Automobile Insurance Premiums and Claims. Table 15-5 (2) a of the Tokyo Statistical Yearbook of 2024, 15-5 火災及び自動車保険等状況 (2) 自動車保険 a 自動車保険収支, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, compulsoryAutomobileLiabilityInsuranceContractsNoOfVehicles, compulsoryAutomobileLiabilityInsuranceContractsPremiumsWrittenThousandYen, compulsoryAutomobileLiabilityInsuranceClaimsNoOfClaims, compulsoryAutomobileLiabilityInsuranceClaimsClaimsPaidThousandYen, voluntaryAutomobileInsuranceContractsNoOfVehicles and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoAutomobileInsurancePremiumsAndClaims(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoAutomobileInsurancePremiumsAndClaims!]
+
+	"""
+	Fire and Automobile Insurance, (2) Automobile Insurance, b Penetration Rate of Voluntary Automobile Insurance. Table 15-5 (2) b of the Tokyo Statistical Yearbook of 2024, 15-5 火災及び自動車保険等状況 (2) 自動車保険 b 任意自動車保険普及率, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, noOfVehiclesRegistered, bodilyInjuryLiabilityNoOfVehiclesInsured, bodilyInjuryLiabilityDiffusionRate, propertyDamageLiabilityNoOfVehiclesInsured, propertyDamageLiabilityDiffusionRate and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoVoluntaryAutomobileInsurancePenetrationRate(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoVoluntaryAutomobileInsurancePenetrationRate!]
+
+	"""
+	Transactions of Stock(Tokyo Stock Exchange, Inc.), (1) Prime. Table 15-6 (1) of the Tokyo Statistical Yearbook of 2024, 15-6 株式取引状況（東京証券取引所） (1) プライム, which has
+	15 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, tradingDays, numberOfListedCompaniesEndOfYM, marketCapitalizationEndOfYMMillionYen and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTransactionsOfStockPrime(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTransactionsOfStockPrime!]
+
+	"""
+	Transactions of Stock(Tokyo Stock Exchange, Inc.), (2) Standard. Table 15-6 (2) of the Tokyo Statistical Yearbook of 2024, 15-6 株式取引状況（東京証券取引所） (2) スタンダード, which has
+	15 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, tradingDays, numberOfListedCompaniesEndOfYM, marketCapitalizationEndOfYMMillionYen and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTransactionsOfStockStandard(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTransactionsOfStockStandard!]
+
+	"""
+	Transactions of Stock(Tokyo Stock Exchange, Inc.), (3) Growth. Table 15-6 (3) of the Tokyo Statistical Yearbook of 2024, 15-6 株式取引状況（東京証券取引所） (3) グロース, which has
+	15 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, tradingDays, numberOfListedCompaniesEndOfYM, marketCapitalizationEndOfYMMillionYen and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTransactionsOfStockGrowth(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTransactionsOfStockGrowth!]
+
+	"""
+	Sales Volume by Type of Trading(Tokyo Stock Exchange, Inc.), (1) Prime. Table 15-7 (1) of the Tokyo Statistical Yearbook of 2024, 15-7 取引種類別売買株数（東京証券取引所） (1) プライム, which has
+	15 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, total, auctionTradesTotal, auctionTradesRegularWay and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoSalesVolumeByTypeOfTradingPrime(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoSalesVolumeByTypeOfTradingPrime!]
+
+	"""
+	Sales Volume by Type of Trading(Tokyo Stock Exchange, Inc.), (2) Standard. Table 15-7 (2) of the Tokyo Statistical Yearbook of 2024, 15-7 取引種類別売買株数（東京証券取引所） (2) スタンダード, which has
+	15 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, total, auctionTradesTotal, auctionTradesRegularWay and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoSalesVolumeByTypeOfTradingStandard(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoSalesVolumeByTypeOfTradingStandard!]
+
+	"""
+	Sales Volume by Type of Trading(Tokyo Stock Exchange, Inc.), (3) Growth. Table 15-7 (3) of the Tokyo Statistical Yearbook of 2024, 15-7 取引種類別売買株数（東京証券取引所） (3) グロース, which has
+	15 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, total, auctionTradesTotal, auctionTradesRegularWay and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoSalesVolumeByTypeOfTradingGrowth(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoSalesVolumeByTypeOfTradingGrowth!]
+
+	"""
+	Company Bankruptcies. Table 15-8 of the Tokyo Statistical Yearbook of 2024, 15-8 企業倒産状況, which has
+	17 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, total, liabilitiesMillionYen, numberOfCasesByIndustryConstruction and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCompanyBankruptcies(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCompanyBankruptcies!]
+
+}
+
+"One row of table 15-1 of the Tokyo Statistical Yearbook of 2024: Bank Deposits, Vault Cash, and Loans and Bills Discounted."
+type TokyoBankDepositsVaultCashAndLoansAndBillsDiscounted {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"月末"
+	endOfMonthJapanese: String
+	"End of month"
+	endOfMonth: String
+	"預金 Deposits"
+	deposits: Int
+	"預金 Deposits／一般預金 Household and corporations"
+	depositsHouseholdAndCorporations: Int
+	"預金 Deposits／一般預金 Household and corporations／要求払預金Demand deposits"
+	depositsHouseholdAndCorporationsDemandDeposits: Int
+	"預金 Deposits／一般預金 Household and corporations／定期性預金 Time and savings deposits"
+	depositsHouseholdAndCorporationsTimeAndSavingsDeposits: Int
+	"預金 Deposits／一般預金 Household and corporations／その他預金 Other deposits 1)"
+	depositsHouseholdAndCorporationsOtherDeposits: Int
+	"預金 Deposits／一般預金 Household and corporations／（再掲）個人預金 ( Relisted ) Households"
+	depositsHouseholdAndCorporationsRelistedHouseholds: Int
+	"預金 Deposits／公金預金 Local governments and local public enterprises"
+	depositsLocalGovernmentsAndLocalPublicEnterprises: Int
+	"預金 Deposits／金融機関預金 Financial institutions"
+	depositsFinancialInstitutions: Int
+	"預金 Deposits／政府関係預り金 Central government"
+	depositsCentralGovernment: Int
+	"譲渡性預金 Negotiable certificates of deposit"
+	negotiableCertificatesOfDeposit: Int
+	"金融機関保有現金 Vault cash held by financial institutions"
+	vaultCashHeldByFinancialInstitutions: Int
+	"金融機関保有現金 Vault cash held by financial institutions／日本銀行券、貨幣 Banknotes and coins"
+	vaultCashHeldByFinancialInstitutionsBanknotesAndCoins: Int
+	"金融機関保有現金 Vault cash held by financial institutions／切手手形 Checks and bills"
+	vaultCashHeldByFinancialInstitutionsChecksAndBills: Int
+	"貸出金 Loans and bills discounted"
+	loansAndBillsDiscounted: Int
+}
+
+"One row of table 15-2 (1) of the Tokyo Statistical Yearbook of 2024: Deposits, Vault Cash, and Loans and Bills Discounted of Financial Institutions for Small Businesses, (1) Shinkin Banks."
+type TokyoDepositsAndLoansOfShinkinBanks {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"貸出金 Loans and bills discounted"
+	loansAndBillsDiscounted: Int
+	"貸出金 Loans and bills discounted／割引手形 Bills discounted"
+	loansAndBillsDiscountedBillsDiscounted: Int
+	"貸出金 Loans and bills discounted／貸付金 Loans 1)"
+	loansAndBillsDiscountedLoans: Int
+	"現金 Cash"
+	cash: Int
+	"預金 Deposits／総額 Total"
+	depositsTotal: Int
+	"預金 Deposits／当座預金 Current deposits"
+	depositsCurrentDeposits: Int
+	"預金 Deposits／普通預金 Ordinary deposits"
+	depositsOrdinaryDeposits: Int
+	"預金 Deposits／定期預金 Time deposits"
+	depositsTimeDeposits: Int
+	"預金 Deposits／定期積金 Installment savings 2)"
+	depositsInstallmentSavings: Int
+	"預金 Deposits／その他の預金 Other deposits"
+	depositsOtherDeposits: Int
+}
+
+"One row of table 15-2 (2) of the Tokyo Statistical Yearbook of 2024: Deposits, Vault Cash, and Loans and Bills Discounted of Financial Institutions for Small Businesses, (2) Shoko Chukin Bank, Credit Co-operatives and Labour Banks."
+type TokyoDepositsAndLoansOfShokoChukinBankCreditCooperativesAndLabourBanks {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"商工組合中央金庫 Shoko Chukin Bank／預金 Deposits"
+	shokoChukinBankDeposits: Int
+	"商工組合中央金庫 Shoko Chukin Bank／貸出 Loans"
+	shokoChukinBankLoans: Int
+	"信用組合 Credit Co-operatives／預金 Deposits"
+	creditCoOperativesDeposits: Int
+	"信用組合 Credit Co-operatives／貸出 Loans"
+	creditCoOperativesLoans: Int
+	"労働金庫 Labour Banks／預金 Deposits"
+	labourBanksDeposits: Int
+	"労働金庫 Labour Banks／貸出 Loans"
+	labourBanksLoans: Int
+}
+
+"One row of table 15-3 of the Tokyo Statistical Yearbook of 2024: Operation Status of The Credit Guarantee Corporation."
+type TokyoOperationStatusOfTheCreditGuaranteeCorporation {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"基本財産 Basic properties"
+	basicProperties: Int
+	"保証承諾 (年度中) Guarantees accepted (during the fiscal year)／件数 Cases"
+	guaranteesAcceptedDuringTheFiscalYearCases: Int
+	"保証承諾 (年度中) Guarantees accepted (during the fiscal year)／金額 Value"
+	guaranteesAcceptedDuringTheFiscalYearValue: Int
+	"代位弁済 (年度中) Payment in subrogation (during the fiscal year)／件数 Cases 1)"
+	paymentInSubrogationDuringTheFiscalYearCases: Int
+	"代位弁済 (年度中) Payment in subrogation (during the fiscal year)／金額 Value 1)"
+	paymentInSubrogationDuringTheFiscalYearValue: Int
+	"求償権残高 Right of recourse amount outstanding／件数 Cases"
+	rightOfRecourseAmountOutstandingCases: Int
+	"求償権残高 Right of recourse amount outstanding／金額 Value"
+	rightOfRecourseAmountOutstandingValue: Int
+	"保証債務残高 Outstanding guarantee liabilities／件数 Cases"
+	outstandingGuaranteeLiabilitiesCases: Int
+	"保証債務残高 Outstanding guarantee liabilities／金額 Value"
+	outstandingGuaranteeLiabilitiesValue: Int
+}
+
+"One row of table 15-4 (1) of the Tokyo Statistical Yearbook of 2024: Contract Amount of Life Insurance Companies, (1) Individual Insurance."
+type TokyoContractAmountOfLifeInsuranceCompaniesIndividualInsurance {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"新契約 New Policies／件数 Number"
+	newPoliciesNumber: Int
+	"新契約 New Policies／金額 Value"
+	newPoliciesValue: Int
+	"転換契約 Converted Policies／件数 Number 1)"
+	convertedPoliciesNumber: Int
+	"転換契約 Converted Policies／金額 Value 1)"
+	convertedPoliciesValue: Int
+	"保有契約 Policies In Force／件数 Number"
+	policiesInForceNumber: Int
+	"保有契約 Policies In Force／金額 Value"
+	policiesInForceValue: Int
+}
+
+"One row of table 15-4 (2) of the Tokyo Statistical Yearbook of 2024: Contract Amount of Life Insurance Companies, (2) Individual Annuity Insurance."
+type TokyoContractAmountOfLifeInsuranceCompaniesIndividualAnnuityInsurance {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"新契約 New Policies／件数 Number"
+	newPoliciesNumber: Int
+	"新契約 New Policies／金額 Value"
+	newPoliciesValue: Int
+	"転換契約 Converted Policies／件数 Number"
+	convertedPoliciesNumber: Int
+	"転換契約 Converted Policies／金額 Value"
+	convertedPoliciesValue: Int
+	"保有契約 Policies In Force／年金開始前 Policies not yet in payment／件数 Number"
+	policiesInForcePoliciesNotYetInPaymentNumber: Int
+	"保有契約 Policies In Force／年金開始前 Policies not yet in payment／金額 Value"
+	policiesInForcePoliciesNotYetInPaymentValue: Int
+	"保有契約 Policies In Force／年金開始後 Policies in payment／件数 Number"
+	policiesInForcePoliciesInPaymentNumber: Int
+	"保有契約 Policies In Force／年金開始後 Policies in payment／金額 Value"
+	policiesInForcePoliciesInPaymentValue: Int
+}
+
+"One row of table 15-4 (3) of the Tokyo Statistical Yearbook of 2024: Contract Amount of Life Insurance Companies, (3) Group Insurance."
+type TokyoContractAmountOfLifeInsuranceCompaniesGroupInsurance {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"新契約 New Policies／団体数 Number"
+	newPoliciesNumber: Int
+	"新契約 New Policies／被保険者数 Persons insured"
+	newPoliciesPersonsInsured: Int
+	"新契約 New Policies／金額 Value"
+	newPoliciesValue: Int
+	"保有契約 Policies In Force／団体数 Number"
+	policiesInForceNumber: Int
+	"保有契約 Policies In Force／被保険者数 Persons insured"
+	policiesInForcePersonsInsured: Int
+	"保有契約 Policies In Force／金額 Value"
+	policiesInForceValue: Int
+}
+
+"One row of table 15-5 (1) of the Tokyo Statistical Yearbook of 2024: Fire and Automobile Insurance, (1) Fire and Earthquake Insurance."
+type TokyoFireAndAutomobileInsuranceFireAndEarthquakeInsurance {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"火災保険 Fire Insurance／新契約 Contracts／件数 No. of Policies 1)"
+	fireInsuranceContractsNoOfPolicies: Int
+	"火災保険 Fire Insurance／新契約 Contracts／保険金額 (百万円) Insured Amounts (million yen)"
+	fireInsuranceContractsInsuredAmountsMillionYen: Int
+	"火災保険 Fire Insurance／新契約 Contracts／保険料 (千円) Premiums Written (thousand yen) 3)"
+	fireInsuranceContractsPremiumsWrittenThousandYen: Int
+	"火災保険 Fire Insurance／支払 Claims／件数 No. of Claims 2)"
+	fireInsuranceClaimsNoOfClaims: Int
+	"火災保険 Fire Insurance／支払 Claims／保険金 (千円) Claims Paid (thousand yen)"
+	fireInsuranceClaimsClaimsPaidThousandYen: Int
+	"地震保険 Earthquake Insurance／新契約 Contracts／件数 No. of Policies 1)"
+	earthquakeInsuranceContractsNoOfPolicies: Int
+	"地震保険 Earthquake Insurance／新契約 Contracts／保険金額 (百万円) Insured Amounts (million yen)"
+	earthquakeInsuranceContractsInsuredAmountsMillionYen: Int
+	"地震保険 Earthquake Insurance／新契約 Contracts／保険料 (千円) Premiums Written (thousand yen) 3)"
+	earthquakeInsuranceContractsPremiumsWrittenThousandYen: Int
+	"地震保険 Earthquake Insurance／保有 Policies in Force／件数 No. of Policies 1)"
+	earthquakeInsurancePoliciesInForceNoOfPolicies: Int
+	"地震保険 Earthquake Insurance／保有 Policies in Force／保険金額 (百万円) Insured Amounts (million yen)"
+	earthquakeInsurancePoliciesInForceInsuredAmountsMillionYen: Int
+}
+
+"One row of table 15-5 (2) a of the Tokyo Statistical Yearbook of 2024: Fire and Automobile Insurance, (2) Automobile Insurance, a Automobile Insurance Premiums and Claims."
+type TokyoAutomobileInsurancePremiumsAndClaims {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"自賠責保険 Compulsory Automobile Liability Insurance／契約 Contracts／台数 No. of Vehicles"
+	compulsoryAutomobileLiabilityInsuranceContractsNoOfVehicles: Int
+	"自賠責保険 Compulsory Automobile Liability Insurance／契約 Contracts／保険料 (千円) Premiums Written (thousand yen)"
+	compulsoryAutomobileLiabilityInsuranceContractsPremiumsWrittenThousandYen: Int
+	"自賠責保険 Compulsory Automobile Liability Insurance／支払 Claims／件数 No. of Claims"
+	compulsoryAutomobileLiabilityInsuranceClaimsNoOfClaims: Int
+	"自賠責保険 Compulsory Automobile Liability Insurance／支払 Claims／保険金 (千円) Claims Paid (thousand yen)"
+	compulsoryAutomobileLiabilityInsuranceClaimsClaimsPaidThousandYen: Int
+	"任意自動車保険 Voluntary Automobile Insurance／契約 Contracts／台数 No. of Vehicles 2)"
+	voluntaryAutomobileInsuranceContractsNoOfVehicles: Int
+	"任意自動車保険 Voluntary Automobile Insurance／契約 Contracts／保険料 (千円) Premiums Written (thousand yen)"
+	voluntaryAutomobileInsuranceContractsPremiumsWrittenThousandYen: Int
+	"任意自動車保険 Voluntary Automobile Insurance／支払 Claims／件数 No. of Claims"
+	voluntaryAutomobileInsuranceClaimsNoOfClaims: Int
+	"任意自動車保険 Voluntary Automobile Insurance／支払 Claims／保険金 (千円) Claims Paid (thousand yen)"
+	voluntaryAutomobileInsuranceClaimsClaimsPaidThousandYen: Int
+}
+
+"One row of table 15-5 (2) b of the Tokyo Statistical Yearbook of 2024: Fire and Automobile Insurance, (2) Automobile Insurance, b Penetration Rate of Voluntary Automobile Insurance."
+type TokyoVoluntaryAutomobileInsurancePenetrationRate {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"保有車両数 No. of Vehicles Registered"
+	noOfVehiclesRegistered: Int
+	"対人賠償 Bodily Injury Liability／付保台数 No. of Vehicles Insured"
+	bodilyInjuryLiabilityNoOfVehiclesInsured: Int
+	"対人賠償 Bodily Injury Liability／普及率 Diffusion Rate (%)"
+	bodilyInjuryLiabilityDiffusionRate: Float
+	"対物賠償 Property Damage Liability／付保台数 No. of Vehicles Insured"
+	propertyDamageLiabilityNoOfVehiclesInsured: Int
+	"対物賠償 Property Damage Liability／普及率 Diffusion Rate (%)"
+	propertyDamageLiabilityDiffusionRate: Float
+	"人傷実損払 Bodily Injury Indemnity (actual-cost)／付保台数 No. of Vehicles Insured"
+	bodilyInjuryIndemnityActualCostNoOfVehiclesInsured: Int
+	"人傷実損払 Bodily Injury Indemnity (actual-cost)／普及率 Diffusion Rate (%)"
+	bodilyInjuryIndemnityActualCostDiffusionRate: Float
+	"人傷定額払 Bodily Injury Indemnity (fixed-amount)／付保台数 No. of Vehicles Insured"
+	bodilyInjuryIndemnityFixedAmountNoOfVehiclesInsured: Int
+	"人傷定額払 Bodily Injury Indemnity (fixed-amount)／普及率 Diffusion Rate (%)"
+	bodilyInjuryIndemnityFixedAmountDiffusionRate: Float
+	"車両 Damage to Own Vehicle／付保台数 No. of Vehicles Insured"
+	damageToOwnVehicleNoOfVehiclesInsured: Int
+	"車両 Damage to Own Vehicle／普及率 Diffusion Rate (%)"
+	damageToOwnVehicleDiffusionRate: Float
+}
+
+"One row of table 15-6 (1) of the Tokyo Statistical Yearbook of 2024: Transactions of Stock(Tokyo Stock Exchange, Inc.), (1) Prime."
+type TokyoTransactionsOfStockPrime {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"立会日数 Trading days"
+	tradingDays: Int
+	"上場会社数(年・月末) Number of listed companies (End of y.& m.)"
+	numberOfListedCompaniesEndOfYM: Int
+	"時価総額(年・月末)(百万円) Market Capitalization (End of y.& m.) (million yen)"
+	marketCapitalizationEndOfYMMillionYen: Int
+	"一日平均売買株数(千株) Daily average trading volume (thousand shares)"
+	dailyAverageTradingVolumeThousandShares: Int
+	"売買回転率 Turnover ratio (%)"
+	turnoverRatio: Float
+	"東証プライム市場指数平均 TSE Prime market index average"
+	tsePrimeMarketIndexAverage: Float
+	"単純株価平均 (円) Arithmetic stock price average (yen)"
+	arithmeticStockPriceAverageYen: Float
+	"単純平均利回り Average yield (%)"
+	averageYield: Float
+}
+
+"One row of table 15-6 (2) of the Tokyo Statistical Yearbook of 2024: Transactions of Stock(Tokyo Stock Exchange, Inc.), (2) Standard."
+type TokyoTransactionsOfStockStandard {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"立会日数 Trading days"
+	tradingDays: Int
+	"上場会社数 (年・月末) Number of listed companies (End of y.& m.)"
+	numberOfListedCompaniesEndOfYM: Int
+	"時価総額 (年・月末）(百万円) Market Capitalization (End of y.& m.) (million yen)"
+	marketCapitalizationEndOfYMMillionYen: Int
+	"一日平均売買株数 (千株) Daily average trading volume (thousand shares)"
+	dailyAverageTradingVolumeThousandShares: Int
+	"売買回転率 Turnover ratio (%)"
+	turnoverRatio: Float
+	"東証スタンダード市場指数平均 TSE Standard market index average"
+	tseStandardMarketIndexAverage: Float
+	"単純株価平均 (円) Arithmetic stock price average (yen)"
+	arithmeticStockPriceAverageYen: Float
+	"単純平均利回り Average yield (%)"
+	averageYield: Float
+}
+
+"One row of table 15-6 (3) of the Tokyo Statistical Yearbook of 2024: Transactions of Stock(Tokyo Stock Exchange, Inc.), (3) Growth."
+type TokyoTransactionsOfStockGrowth {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"立会日数 Trading days"
+	tradingDays: Int
+	"上場会社数 (年・月末) Number of listed companies (End of y.& m.)"
+	numberOfListedCompaniesEndOfYM: Int
+	"時価総額 (年・月末）(百万円) Market Capitalization (End of y.& m.) (million yen)"
+	marketCapitalizationEndOfYMMillionYen: Int
+	"一日平均売買株数 (千株) Daily average trading volume (thousand shares)"
+	dailyAverageTradingVolumeThousandShares: Int
+	"売買回転率 Turnover ratio (%)"
+	turnoverRatio: Float
+	"東証グロース市場指数平均 TSE Growth market index average"
+	tseGrowthMarketIndexAverage: Float
+	"単純株価平均 (円) Arithmetic stock price average (yen)"
+	arithmeticStockPriceAverageYen: Float
+	"単純平均利回り Average yield (%)"
+	averageYield: Float
+}
+
+"One row of table 15-7 (1) of the Tokyo Statistical Yearbook of 2024: Sales Volume by Type of Trading(Tokyo Stock Exchange, Inc.), (1) Prime."
+type TokyoSalesVolumeByTypeOfTradingPrime {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"総数 Total"
+	total: Int
+	"立会市場 Auction Trades／計 Total"
+	auctionTradesTotal: Int
+	"立会市場 Auction Trades／普通取引 Regular way"
+	auctionTradesRegularWay: Int
+	"立会市場 Auction Trades／発行日取引 When-issued"
+	auctionTradesWhenIssued: Int
+	"立会市場 Auction Trades／立会外分売 Off-floor sell"
+	auctionTradesOffFloorSell: Int
+	"ToSTNeT市場 ToSTNeT"
+	tostnet: Int
+}
+
+"One row of table 15-7 (2) of the Tokyo Statistical Yearbook of 2024: Sales Volume by Type of Trading(Tokyo Stock Exchange, Inc.), (2) Standard."
+type TokyoSalesVolumeByTypeOfTradingStandard {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"総数 Total"
+	total: Int
+	"立会市場 Auction Trades／計 Total"
+	auctionTradesTotal: Int
+	"立会市場 Auction Trades／普通取引 Regular way"
+	auctionTradesRegularWay: Int
+	"立会市場 Auction Trades／発行日取引 When-issued"
+	auctionTradesWhenIssued: Int
+	"立会市場 Auction Trades／立会外分売 Off-floor sell"
+	auctionTradesOffFloorSell: Int
+	"ToSTNeT市場 ToSTNeT"
+	tostnet: Int
+}
+
+"One row of table 15-7 (3) of the Tokyo Statistical Yearbook of 2024: Sales Volume by Type of Trading(Tokyo Stock Exchange, Inc.), (3) Growth."
+type TokyoSalesVolumeByTypeOfTradingGrowth {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"総数 Total"
+	total: Int
+	"立会市場 Auction Trades／計 Total"
+	auctionTradesTotal: Int
+	"立会市場 Auction Trades／普通取引 Regular way"
+	auctionTradesRegularWay: Int
+	"立会市場 Auction Trades／発行日取引 When-issued"
+	auctionTradesWhenIssued: Int
+	"立会市場 Auction Trades／立会外分売 Off-floor sell"
+	auctionTradesOffFloorSell: Int
+	"ToSTNeT市場 ToSTNeT"
+	tostnet: Int
+}
+
+"One row of table 15-8 of the Tokyo Statistical Yearbook of 2024: Company Bankruptcies."
+type TokyoCompanyBankruptcies {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"件数 Total"
+	total: Int
+	"負債額 (百万円) Liabilities (million yen)"
+	liabilitiesMillionYen: Int
+	"業種別件数 Number of cases by industry／建設業 Construction"
+	numberOfCasesByIndustryConstruction: Int
+	"業種別件数 Number of cases by industry／製造業 Manufacturing"
+	numberOfCasesByIndustryManufacturing: Int
+	"業種別件数 Number of cases by industry／情報通信業 Information and communications"
+	numberOfCasesByIndustryInformationAndCommunications: Int
+	"業種別件数 Number of cases by industry／運輸業、郵便業 Transport and postal services"
+	numberOfCasesByIndustryTransportAndPostalServices: Int
+	"業種別件数 Number of cases by industry／卸売業 Wholesale"
+	numberOfCasesByIndustryWholesale: Int
+	"業種別件数 Number of cases by industry／小売業 Retail"
+	numberOfCasesByIndustryRetail: Int
+	"業種別件数 Number of cases by industry／不動産業 Real estate"
+	numberOfCasesByIndustryRealEstate: Int
+	"業種別件数 Number of cases by industry／宿泊業、飲食サービス業 Accommodations， eating and drinking services"
+	numberOfCasesByIndustryAccommodationsEatingAndDrinkingServices: Int
+	"業種別件数 Number of cases by industry／教育、学習支援業・医療、福祉 Education， learning support， medical， health care and welfare"
+	numberOfCasesByIndustryEducationLearningSupportMedicalHealthCareAndWelfare: Int
+	"業種別件数 Number of cases by industry／サービス業 Services"
+	numberOfCasesByIndustryServices: Int
+	"業種別件数 Number of cases by industry／その他 Others"
+	numberOfCasesByIndustryOthers: Int
+	"原因別件数 Number of cases by cause／販売不振 Sluggish sales"
+	numberOfCasesByCauseSluggishSales: Int
+	"原因別件数 Number of cases by cause／既往のしわ寄せ (赤字累積) Accumulating deficits"
+	numberOfCasesByCauseAccumulatingDeficits: Int
+	"原因別件数 Number of cases by cause／売掛金等回収難 Trouble with account receivable collection"
+	numberOfCasesByCauseTroubleWithAccountReceivableCollection: Int
+	"原因別件数 Number of cases by cause／放漫経営 Lax management"
+	numberOfCasesByCauseLaxManagement: Int
+	"原因別件数 Number of cases by cause／過小資本 Insufficient capital"
+	numberOfCasesByCauseInsufficientCapital: Int
+	"原因別件数 Number of cases by cause／他社倒産の余波 Impact of another company's bankruptcy"
+	numberOfCasesByCauseImpactOfAnotherCompanySBankruptcy: Int
+	"原因別件数 Number of cases by cause／信用性低下 Declining credibility"
+	numberOfCasesByCauseDecliningCredibility: Int
+	"原因別件数 Number of cases by cause／在庫状態悪化 Poor inventory control"
+	numberOfCasesByCausePoorInventoryControl: Int
+	"原因別件数 Number of cases by cause／設備投資過大 Excessive capital investment"
+	numberOfCasesByCauseExcessiveCapitalInvestment: Int
+	"原因別件数 Number of cases by cause／その他 Others"
+	numberOfCasesByCauseOthers: Int
+}

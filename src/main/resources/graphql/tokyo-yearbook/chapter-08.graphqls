@@ -1,0 +1,248 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 8. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Establishments and Employees by Gender by District, Business Organization, and Industry (Division). Table 8-1 of the Tokyo Statistical Yearbook of 2024, 8-1 地域、経営組織、産業（大分類）別事業所数及び男女別従業者数, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as totalNumberOfEstablishments, totalNumberOfEmployees, totalNumberOfEmployeesMale, totalNumberOfEmployeesFemale, privatelyOwnedTotalNumberOfEstablishments, privatelyOwnedTotalNumberOfEmployees and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "totalNumberOfEstablishments", order: DESC, limit: 3 returns the three wards with the highest
+	totalNumberOfEstablishments. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoEstablishmentsByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoEstablishmentsByDistrict!]
+
+	"""
+	Foreign Enterprise Establishments and Employees by Gender by Industry (Division), and District. Table 8-3 of the Tokyo Statistical Yearbook of 2024, 8-3 外国の会社の地域、産業 (大分類) 別事業所数及び男女別従業者数, which has
+	22 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, industryDivision, districtAndIndustryDivisionJapanese, districtAndIndustryDivision, numberOfEstablishments, numberOfEmployees and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoForeignEnterpriseEstablishmentsAndEmployees(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoForeignEnterpriseEstablishmentsAndEmployees!]
+
+}
+
+"One row of table 8-1 of the Tokyo Statistical Yearbook of 2024: Establishments and Employees by Gender by District, Business Organization, and Industry (Division)."
+type TokyoEstablishmentsByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"総数 Total／事業所数 Number of establishments"
+	totalNumberOfEstablishments: Int
+	"総数 Total／従業者数 Number of employees 1)"
+	totalNumberOfEmployees: Int
+	"総数 Total／従業者数 Number of employees／男 Male 1)"
+	totalNumberOfEmployeesMale: Int
+	"総数 Total／従業者数 Number of employees／女 Female 1)"
+	totalNumberOfEmployeesFemale: Int
+	"民営 Privately owned／総数 Total／事業所数 Number of establishments"
+	privatelyOwnedTotalNumberOfEstablishments: Int
+	"民営 Privately owned／総数 Total／従業者数 Number of employees 1)"
+	privatelyOwnedTotalNumberOfEmployees: Int
+	"民営 Privately owned／総数 Total／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedTotalNumberOfEmployeesMale: Int
+	"民営 Privately owned／総数 Total／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedTotalNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ａ農業、林業・Ｂ漁業 Agriculture， forestry and fisheries／事業所数 Number of establishments"
+	privatelyOwnedAgricultureForestryAndFisheriesNumberOfEstablishments: Int
+	"民営 Privately owned／Ａ農業、林業・Ｂ漁業 Agriculture， forestry and fisheries／従業者数 Number of employees 1)"
+	privatelyOwnedAgricultureForestryAndFisheriesNumberOfEmployees: Int
+	"民営 Privately owned／Ａ農業、林業・Ｂ漁業 Agriculture， forestry and fisheries／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedAgricultureForestryAndFisheriesNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ａ農業、林業・Ｂ漁業 Agriculture， forestry and fisheries／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedAgricultureForestryAndFisheriesNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ｃ鉱業、採石業、砂利採取業 Mining and quarrying of stone and gravel／事業所数 Number of establishments"
+	privatelyOwnedMiningAndQuarryingOfStoneAndGravelNumberOfEstablishments: Int
+	"民営 Privately owned／Ｃ鉱業、採石業、砂利採取業 Mining and quarrying of stone and gravel／従業者数 Number of employees 1)"
+	privatelyOwnedMiningAndQuarryingOfStoneAndGravelNumberOfEmployees: Int
+	"民営 Privately owned／Ｃ鉱業、採石業、砂利採取業 Mining and quarrying of stone and gravel／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedMiningAndQuarryingOfStoneAndGravelNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ｃ鉱業、採石業、砂利採取業 Mining and quarrying of stone and gravel／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedMiningAndQuarryingOfStoneAndGravelNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ｄ建設業 Construction／事業所数 Number of establishments"
+	privatelyOwnedConstructionNumberOfEstablishments: Int
+	"民営 Privately owned／Ｄ建設業 Construction／従業者数 Number of employees 1)"
+	privatelyOwnedConstructionNumberOfEmployees: Int
+	"民営 Privately owned／Ｄ建設業 Construction／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedConstructionNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ｄ建設業 Construction／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedConstructionNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ｅ製造業 Manufacturing／事業所数 Number of establishments"
+	privatelyOwnedManufacturingNumberOfEstablishments: Int
+	"民営 Privately owned／Ｅ製造業 Manufacturing／従業者数 Number of employees 1)"
+	privatelyOwnedManufacturingNumberOfEmployees: Int
+	"民営 Privately owned／Ｅ製造業 Manufacturing／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedManufacturingNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ｅ製造業 Manufacturing／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedManufacturingNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ｆ電気・ガス・熱供給・水道業 Electricity， gas， heat supply and water／事業所数 Number of establishments"
+	privatelyOwnedElectricityGasHeatSupplyAndWaterNumberOfEstablishments: Int
+	"民営 Privately owned／Ｆ電気・ガス・熱供給・水道業 Electricity， gas， heat supply and water／従業者数 Number of employees 1)"
+	privatelyOwnedElectricityGasHeatSupplyAndWaterNumberOfEmployees: Int
+	"民営 Privately owned／Ｆ電気・ガス・熱供給・水道業 Electricity， gas， heat supply and water／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedElectricityGasHeatSupplyAndWaterNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ｆ電気・ガス・熱供給・水道業 Electricity， gas， heat supply and water／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedElectricityGasHeatSupplyAndWaterNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ｇ情報通信業 Information and communications／事業所数 Number of establishments"
+	privatelyOwnedInformationAndCommunicationsNumberOfEstablishments: Int
+	"民営 Privately owned／Ｇ情報通信業 Information and communications／従業者数 Number of employees 1)"
+	privatelyOwnedInformationAndCommunicationsNumberOfEmployees: Int
+	"民営 Privately owned／Ｇ情報通信業 Information and communications／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedInformationAndCommunicationsNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ｇ情報通信業 Information and communications／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedInformationAndCommunicationsNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ｈ運輸業、郵便業 Transport and postal activities／事業所数 Number of establishments"
+	privatelyOwnedTransportAndPostalActivitiesNumberOfEstablishments: Int
+	"民営 Privately owned／Ｈ運輸業、郵便業 Transport and postal activities／従業者数 Number of employees 1)"
+	privatelyOwnedTransportAndPostalActivitiesNumberOfEmployees: Int
+	"民営 Privately owned／Ｈ運輸業、郵便業 Transport and postal activities／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedTransportAndPostalActivitiesNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ｈ運輸業、郵便業 Transport and postal activities／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedTransportAndPostalActivitiesNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ｉ卸売業、小売業 Wholesale and retail trade／事業所数 Number of establishments"
+	privatelyOwnedWholesaleAndRetailTradeNumberOfEstablishments: Int
+	"民営 Privately owned／Ｉ卸売業、小売業 Wholesale and retail trade／従業者数 Number of employees 1)"
+	privatelyOwnedWholesaleAndRetailTradeNumberOfEmployees: Int
+	"民営 Privately owned／Ｉ卸売業、小売業 Wholesale and retail trade／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedWholesaleAndRetailTradeNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ｉ卸売業、小売業 Wholesale and retail trade／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedWholesaleAndRetailTradeNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ｊ金融業、保険業 Finance and insurance／事業所数 Number of establishments"
+	privatelyOwnedFinanceAndInsuranceNumberOfEstablishments: Int
+	"民営 Privately owned／Ｊ金融業、保険業 Finance and insurance／従業者数 Number of employees 1)"
+	privatelyOwnedFinanceAndInsuranceNumberOfEmployees: Int
+	"民営 Privately owned／Ｊ金融業、保険業 Finance and insurance／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedFinanceAndInsuranceNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ｊ金融業、保険業 Finance and insurance／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedFinanceAndInsuranceNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ｋ不動産業、物品賃貸業 Real estate and goods rental and leasing／事業所数 Number of establishments"
+	privatelyOwnedRealEstateAndGoodsRentalAndLeasingNumberOfEstablishments: Int
+	"民営 Privately owned／Ｋ不動産業、物品賃貸業 Real estate and goods rental and leasing／従業者数 Number of employees 1)"
+	privatelyOwnedRealEstateAndGoodsRentalAndLeasingNumberOfEmployees: Int
+	"民営 Privately owned／Ｋ不動産業、物品賃貸業 Real estate and goods rental and leasing／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedRealEstateAndGoodsRentalAndLeasingNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ｋ不動産業、物品賃貸業 Real estate and goods rental and leasing／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedRealEstateAndGoodsRentalAndLeasingNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ｌ学術研究、専門・技術サービス業 Scientific research， professional and technical services／事業所数 Number of establishments"
+	privatelyOwnedScientificResearchProfessionalAndTechnicalServicesNumberOfEstablishments: Int
+	"民営 Privately owned／Ｌ学術研究、専門・技術サービス業 Scientific research， professional and technical services／従業者数 Number of employees 1)"
+	privatelyOwnedScientificResearchProfessionalAndTechnicalServicesNumberOfEmployees: Int
+	"民営 Privately owned／Ｌ学術研究、専門・技術サービス業 Scientific research， professional and technical services／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedScientificResearchProfessionalAndTechnicalServicesNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ｌ学術研究、専門・技術サービス業 Scientific research， professional and technical services／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedScientificResearchProfessionalAndTechnicalServicesNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ｍ宿泊業、飲食サービス業 Accommodations， eating and drinking services／事業所数 Number of establishments"
+	privatelyOwnedAccommodationsEatingAndDrinkingServicesNumberOfEstablishments: Int
+	"民営 Privately owned／Ｍ宿泊業、飲食サービス業 Accommodations， eating and drinking services／従業者数 Number of employees 1)"
+	privatelyOwnedAccommodationsEatingAndDrinkingServicesNumberOfEmployees: Int
+	"民営 Privately owned／Ｍ宿泊業、飲食サービス業 Accommodations， eating and drinking services／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedAccommodationsEatingAndDrinkingServicesNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ｍ宿泊業、飲食サービス業 Accommodations， eating and drinking services／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedAccommodationsEatingAndDrinkingServicesNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ｎ生活関連サービス業、娯楽業 Living-related and personal services and amusement services／事業所数 Number of establishments"
+	privatelyOwnedLivingRelatedAndPersonalServicesAndAmusementServicesNumberOfEstablishments: Int
+	"民営 Privately owned／Ｎ生活関連サービス業、娯楽業 Living-related and personal services and amusement services／従業者数 Number of employees 1)"
+	privatelyOwnedLivingRelatedAndPersonalServicesAndAmusementServicesNumberOfEmployees: Int
+	"民営 Privately owned／Ｎ生活関連サービス業、娯楽業 Living-related and personal services and amusement services／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedLivingRelatedAndPersonalServicesAndAmusementServicesNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ｎ生活関連サービス業、娯楽業 Living-related and personal services and amusement services／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedLivingRelatedAndPersonalServicesAndAmusementServicesNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ｏ教育、学習支援業 Education， learning support／事業所数 Number of establishments"
+	privatelyOwnedEducationLearningSupportNumberOfEstablishments: Int
+	"民営 Privately owned／Ｏ教育、学習支援業 Education， learning support／従業者数 Number of employees 1)"
+	privatelyOwnedEducationLearningSupportNumberOfEmployees: Int
+	"民営 Privately owned／Ｏ教育、学習支援業 Education， learning support／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedEducationLearningSupportNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ｏ教育、学習支援業 Education， learning support／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedEducationLearningSupportNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ｐ医療、福祉 Medical， health care and welfare／事業所数 Number of establishments"
+	privatelyOwnedMedicalHealthCareAndWelfareNumberOfEstablishments: Int
+	"民営 Privately owned／Ｐ医療、福祉 Medical， health care and welfare／従業者数 Number of employees 1)"
+	privatelyOwnedMedicalHealthCareAndWelfareNumberOfEmployees: Int
+	"民営 Privately owned／Ｐ医療、福祉 Medical， health care and welfare／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedMedicalHealthCareAndWelfareNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ｐ医療、福祉 Medical， health care and welfare／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedMedicalHealthCareAndWelfareNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ｑ複合サービス事業 Compound services／事業所数 Number of establishments"
+	privatelyOwnedCompoundServicesNumberOfEstablishments: Int
+	"民営 Privately owned／Ｑ複合サービス事業 Compound services／従業者数 Number of employees 1)"
+	privatelyOwnedCompoundServicesNumberOfEmployees: Int
+	"民営 Privately owned／Ｑ複合サービス事業 Compound services／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedCompoundServicesNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ｑ複合サービス事業 Compound services／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedCompoundServicesNumberOfEmployeesFemale: Int
+	"民営 Privately owned／Ｒサービス業 (他に分類されないもの) Services， n.e.c.／事業所数 Number of establishments"
+	privatelyOwnedServicesNECNumberOfEstablishments: Int
+	"民営 Privately owned／Ｒサービス業 (他に分類されないもの) Services， n.e.c.／従業者数 Number of employees 1)"
+	privatelyOwnedServicesNECNumberOfEmployees: Int
+	"民営 Privately owned／Ｒサービス業 (他に分類されないもの) Services， n.e.c.／従業者数 Number of employees／男 Male 1)"
+	privatelyOwnedServicesNECNumberOfEmployeesMale: Int
+	"民営 Privately owned／Ｒサービス業 (他に分類されないもの) Services， n.e.c.／従業者数 Number of employees／女 Female 1)"
+	privatelyOwnedServicesNECNumberOfEmployeesFemale: Int
+	"国、地方公共団体 National and local governments／事業所数 Number of establishments"
+	nationalAndLocalGovernmentsNumberOfEstablishments: Int
+	"国、地方公共団体 National and local governments／従業者数 Number of employees 1)"
+	nationalAndLocalGovernmentsNumberOfEmployees: Int
+	"国、地方公共団体 National and local governments／従業者数 Number of employees／男 Male 1)"
+	nationalAndLocalGovernmentsNumberOfEmployeesMale: Int
+	"国、地方公共団体 National and local governments／従業者数 Number of employees／女 Female 1)"
+	nationalAndLocalGovernmentsNumberOfEmployeesFemale: Int
+}
+
+"One row of table 8-3 of the Tokyo Statistical Yearbook of 2024: Foreign Enterprise Establishments and Employees by Gender by Industry (Division), and District."
+type TokyoForeignEnterpriseEstablishmentsAndEmployees {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"産業 (大分類) Industry (Division)"
+	industryDivision: String
+	"地域、産業 (大分類）"
+	districtAndIndustryDivisionJapanese: String
+	"District and industry (Division)"
+	districtAndIndustryDivision: String
+	"事業所数 Number of establishments"
+	numberOfEstablishments: Int
+	"従業者数 Number of employees 1)"
+	numberOfEmployees: Int
+	"従業者数 Number of employees／男 Male 1)"
+	numberOfEmployeesMale: Int
+	"従業者数 Number of employees／女 Female 1)"
+	numberOfEmployeesFemale: Int
+	"従業者数 Number of employees／（うち) 常雇 (of which) Regular employees 1)"
+	numberOfEmployeesOfWhichRegularEmployees: Int
+}

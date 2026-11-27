@@ -1,0 +1,984 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 3. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Four-Story or Higher Buildings and Buildings with Basements by Number of Floors. Table 3-1 of the Tokyo Statistical Yearbook of 2024, 3-1 階数別4階以上及び地階を有する建築物数, which has
+	84 rows. Each row has row, its number in the table, and the columns of the table, such as
+	districtJapanese, district, fireStationWithJurisdictionJapanese, fireStationWithJurisdiction, mark, fourStoryOrHigherBuildingsTotal and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "districtJapanese", order: DESC, limit: 3 returns the three rows with the highest districtJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoBuildingsOfFourStoriesOrMoreByNumberOfFloors(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoBuildingsOfFourStoriesOrMoreByNumberOfFloors!]
+
+	"""
+	Number of Buildings and Total Floor Space by District, Building Type, and Structure. Table 3-2 of the Tokyo Statistical Yearbook of 2024, 3-2 地域、種類、構造別家屋の棟数及び床面積, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as year, woodenBuildingsTotalNumber, woodenBuildingsTotalFloorSpaceM2, woodenBuildingsExclusiveDwellingsNumber, woodenBuildingsExclusiveDwellingsFloorSpaceM2, woodenBuildingsMultiUseDwellingsNumber and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "year", order: DESC, limit: 3 returns the three wards with the highest
+	year. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoBuildingsByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoBuildingsByDistrict!]
+
+	"""
+	Dwellings by District, Type of Dwelling, Tenure of Dwelling, Type of Building, and Construction Material. Table 3-3 of the Tokyo Statistical Yearbook of 2024, 3-3 地域、住宅の種類、所有関係、建て方、構造別住宅数, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as year, total, typeOfDwellingUsedExclusivelyForLiving, typeOfDwellingUsedAlsoForCommerceOrOtherPurposes, tenureOfDwellingOwnedHouses, tenureOfDwellingRentedHousesTotal and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "year", order: DESC, limit: 3 returns the three wards with the highest
+	year. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoDwellingsByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoDwellingsByDistrict!]
+
+	"""
+	Dwellings, Households, Household Members, Dwelling Rooms per Dwelling, Tatami Units of Dwelling Rooms per Dwelling, Area of Floor Space per Dwelling, Tatami Units of Dwelling Rooms per Person,and Persons per Room by District and Tenure of Dwelling. Table 3-4 of the Tokyo Statistical Yearbook of 2024, 3-4 地域、住宅の所有関係別住宅数、世帯数、世帯人員、1住宅当たり居住室数、1住宅当たり居住室の畳数、1住宅当たり延べ面積、1人当たり居住室の畳数及び1室当たり人員, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as year, totalDwellings, totalHouseholds, totalHouseholdMembers, totalDwellingRoomsPerDwelling, totalTatamiUnitsOfDwellingRoomsPerDwelling and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "year", order: DESC, limit: 3 returns the three wards with the highest
+	year. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoDwellingsByTenureAndDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoDwellingsByTenureAndDistrict!]
+
+	"""
+	Rental Housing Units by Type of Management. Table 3-5 of the Tokyo Statistical Yearbook of 2024, 3-5 都営・区市町村・公社・都市機構等賃貸住宅管理戸数, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as endOfFiscalYear, total, metropolitanHousing, welfareHousingEtc, tokyoMetropolitanTominHousingBuiltByTmg, tokyoMetropolitanTominHousingOthers and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three wards with the highest
+	endOfFiscalYear. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoPublicRentalHousingByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoPublicRentalHousingByDistrict!]
+
+	"""
+	Enterprises, Value of Construction Work Completed by Form of Organization and Contractor Classification. Table 3-6 of the Tokyo Statistical Yearbook of 2024, 3-6 経営組織、業種別による企業数、完成工事高, which has
+	32 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, licensorContractorClassification1OrganizationAndSizeOfCapitalJapanese, licensorContractorClassification1OrganizationAndSizeOfCapital, contractorClassification2EtcJapanese, contractorClassification2Etc, enterprises and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoConstructionEnterprisesAndValueOfWorkCompleted(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoConstructionEnterprisesAndValueOfWorkCompleted!]
+
+	"""
+	Building Construction Starts by District and Structure. Table 3-7 of the Tokyo Statistical Yearbook of 2024, 3-7 地域別構造別着工建築物, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as totalNumber, totalTotalFloorSpace, totalEstimatedConstructionCost, woodenNumber, woodenTotalFloorSpace, woodenEstimatedConstructionCost and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "totalNumber", order: DESC, limit: 3 returns the three wards with the highest
+	totalNumber. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoBuildingStartsByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoBuildingStartsByDistrict!]
+
+	"""
+	Building Construction Starts by Building Use. Table 3-8 of the Tokyo Statistical Yearbook of 2024, 3-8 用途別着工建築物, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, totalNumber, totalTotalFloorSpace, totalEstimatedConstructionCost, exclusivelyForDwellingNumber, exclusivelyForDwellingTotalFloorSpace and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoBuildingConstructionStartsByBuildingUse(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoBuildingConstructionStartsByBuildingUse!]
+
+	"""
+	Building Construction Starts by Building Owner. Table 3-9 of the Tokyo Statistical Yearbook of 2024, 3-9 建築主別着工建築物, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, totalNumber, totalTotalFloorSpace, totalEstimatedConstructionCost, centralGovernmentNumber, centralGovernmentTotalFloorSpace and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoBuildingConstructionStartsByBuildingOwner(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoBuildingConstructionStartsByBuildingOwner!]
+
+	"""
+	New Dwelling Construction Starts. Table 3-10 of the Tokyo Statistical Yearbook of 2024, 3-10 着工新設住宅数, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, totalDetachedNumber, totalDetachedTotalFloorSpace, totalTenementNumber, totalTenementTotalFloorSpace, totalApartmentNumber and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNewDwellingConstructionStarts(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNewDwellingConstructionStarts!]
+
+	"""
+	Dwelling Construction Starts by District. Table 3-11 of the Tokyo Statistical Yearbook of 2024, 3-11 地域別着工住宅数, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as totalFloorSpace, newlyConstructedTotalNumber, newlyConstructedTotalTotalFloorSpace, newlyConstructedOwnerSDwellingNumber, newlyConstructedOwnerSDwellingTotalFloorSpace, newlyConstructedForRentNumber and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "totalFloorSpace", order: DESC, limit: 3 returns the three wards with the highest
+	totalFloorSpace. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoHousingStartsByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoHousingStartsByDistrict!]
+
+	"""
+	Dwellings by District and Floor Space Area, and Principal Households by Tenure of Dwelling. Table 3-12 of the Tokyo Statistical Yearbook of 2024, 3-12 地域別、延べ面積別住宅数、住宅の所有関係別主世帯数, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as areaOfFloorSpace29m2AndUnder, areaOfFloorSpace30_49m2, areaOfFloorSpace50_69m2, areaOfFloorSpace70_99m2, areaOfFloorSpace100_149m2, areaOfFloorSpaceAndOver and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "areaOfFloorSpace29m2AndUnder", order: DESC, limit: 3 returns the three wards with the highest
+	areaOfFloorSpace29m2AndUnder. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoDwellingsByFloorAreaAndDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoDwellingsByFloorAreaAndDistrict!]
+
+}
+
+"One row of table 3-1 of the Tokyo Statistical Yearbook of 2024: Four-Story or Higher Buildings and Buildings with Basements by Number of Floors."
+type TokyoBuildingsOfFourStoriesOrMoreByNumberOfFloors {
+	"The number of the row in the table, from 1."
+	row: Int
+	"地域"
+	districtJapanese: String
+	"District"
+	district: String
+	"管轄消防署"
+	fireStationWithJurisdictionJapanese: String
+	"Fire station with jurisdiction"
+	fireStationWithJurisdiction: String
+	"マーク Mark"
+	mark: String
+	"4階以上の建築物数 Four-story or higher buildings／総数 Total"
+	fourStoryOrHigherBuildingsTotal: Int
+	"4階以上の建築物数 Four-story or higher buildings／4階 4 Stories"
+	fourStoryOrHigherBuildings4Stories: Int
+	"4階以上の建築物数 Four-story or higher buildings／5階 5 Stories"
+	fourStoryOrHigherBuildings5Stories: Int
+	"4階以上の建築物数 Four-story or higher buildings／6階 6 Stories"
+	fourStoryOrHigherBuildings6Stories: Int
+	"4階以上の建築物数 Four-story or higher buildings／7階 7 Stories"
+	fourStoryOrHigherBuildings7Stories: Int
+	"4階以上の建築物数 Four-story or higher buildings／8階 8 Stories"
+	fourStoryOrHigherBuildings8Stories: Int
+	"4階以上の建築物数 Four-story or higher buildings／9階 9 Stories"
+	fourStoryOrHigherBuildings9Stories: Int
+	"4階以上の建築物数 Four-story or higher buildings／10階 10 Stories"
+	fourStoryOrHigherBuildings10Stories: Int
+	"4階以上の建築物数 Four-story or higher buildings／11階 11 Stories"
+	fourStoryOrHigherBuildings11Stories: Int
+	"4階以上の建築物数 Four-story or higher buildings／12階 12 Stories"
+	fourStoryOrHigherBuildings12Stories: Int
+	"4階以上の建築物数 Four-story or higher buildings／13～29階 13-29 Stories"
+	fourStoryOrHigherBuildings13_29Stories: Int
+	"4階以上の建築物数 Four-story or higher buildings／30階以上 30 Stories and higher"
+	fourStoryOrHigherBuildings30StoriesAndHigher: Int
+	"地階を有する建築物数 Buildings with basements／総数 Total"
+	buildingsWithBasementsTotal: Int
+	"地階を有する建築物数 Buildings with basements／地下1階 1 Basement level"
+	buildingsWithBasements1BasementLevel: Int
+	"地階を有する建築物数 Buildings with basements／地下2階 2 Basement levels"
+	buildingsWithBasements2BasementLevels: Int
+	"地階を有する建築物数 Buildings with basements／地下3階 3 Basement levels"
+	buildingsWithBasements3BasementLevels: Int
+	"地階を有する建築物数 Buildings with basements／地下4階以下 4 Basement levels and lower"
+	buildingsWithBasements4BasementLevelsAndLower: Int
+}
+
+"One row of table 3-2 of the Tokyo Statistical Yearbook of 2024: Number of Buildings and Total Floor Space by District, Building Type, and Structure."
+type TokyoBuildingsByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Year"
+	year: Int
+	"木造家屋 Wooden buildings／総数 Total／棟数 Number"
+	woodenBuildingsTotalNumber: Int
+	"木造家屋 Wooden buildings／総数 Total／床面積 Floor space (m2)"
+	woodenBuildingsTotalFloorSpaceM2: Int
+	"木造家屋 Wooden buildings／専用住宅 Exclusive dwellings／棟数 Number"
+	woodenBuildingsExclusiveDwellingsNumber: Int
+	"木造家屋 Wooden buildings／専用住宅 Exclusive dwellings／床面積 Floor space (m2)"
+	woodenBuildingsExclusiveDwellingsFloorSpaceM2: Int
+	"木造家屋 Wooden buildings／併用住宅 Multi-use dwellings／棟数 Number"
+	woodenBuildingsMultiUseDwellingsNumber: Int
+	"木造家屋 Wooden buildings／併用住宅 Multi-use dwellings／床面積 Floor space (m2)"
+	woodenBuildingsMultiUseDwellingsFloorSpaceM2: Int
+	"木造家屋 Wooden buildings／アパート Apartment houses／棟数 Number"
+	woodenBuildingsApartmentHousesNumber: Int
+	"木造家屋 Wooden buildings／アパート Apartment houses／床面積 Floor space (m2)"
+	woodenBuildingsApartmentHousesFloorSpaceM2: Int
+	"木造家屋 Wooden buildings／その他 Others／棟数 Number"
+	woodenBuildingsOthersNumber: Int
+	"木造家屋 Wooden buildings／その他 Others／床面積 Floor space (m2)"
+	woodenBuildingsOthersFloorSpaceM2: Int
+	"種類別非木造家屋 Non-wooden buildings by type／総数 Total／棟数 Number"
+	nonWoodenBuildingsByTypeTotalNumber: Int
+	"種類別非木造家屋 Non-wooden buildings by type／総数 Total／床面積 Floor space (m2)"
+	nonWoodenBuildingsByTypeTotalFloorSpaceM2: Int
+	"種類別非木造家屋 Non-wooden buildings by type／事務所、店舗 Offices， stores／棟数 Number 1)"
+	nonWoodenBuildingsByTypeOfficesStoresNumber: Int
+	"種類別非木造家屋 Non-wooden buildings by type／事務所、店舗 Offices， stores／床面積 Floor space (m2) 1)"
+	nonWoodenBuildingsByTypeOfficesStoresFloorSpaceM2: Int
+	"種類別非木造家屋 Non-wooden buildings by type／住宅用建物 Residential buildings／棟数 Number"
+	nonWoodenBuildingsByTypeResidentialBuildingsNumber: Int
+	"種類別非木造家屋 Non-wooden buildings by type／住宅用建物 Residential buildings／床面積 Floor space (m2)"
+	nonWoodenBuildingsByTypeResidentialBuildingsFloorSpaceM2: Int
+	"種類別非木造家屋 Non-wooden buildings by type／病院、ホテルHospitals， hotels／棟数 Number"
+	nonWoodenBuildingsByTypeHospitalsHotelsNumber: Int
+	"種類別非木造家屋 Non-wooden buildings by type／病院、ホテルHospitals， hotels／床面積 Floor space (m2)"
+	nonWoodenBuildingsByTypeHospitalsHotelsFloorSpaceM2: Int
+	"種類別非木造家屋 Non-wooden buildings by type／工場、倉庫 Factories，storehouses／棟数 Number 2)"
+	nonWoodenBuildingsByTypeFactoriesStorehousesNumber: Int
+	"種類別非木造家屋 Non-wooden buildings by type／工場、倉庫 Factories， storehouses／床面積 Floor space (m2) 2)"
+	nonWoodenBuildingsByTypeFactoriesStorehousesFloorSpaceM2: Int
+	"種類別非木造家屋 Non-wooden buildings by type／その他 Others／棟数 Number"
+	nonWoodenBuildingsByTypeOthersNumber: Int
+	"種類別非木造家屋 Non-wooden buildings by type／その他 Others／床面積 Floor space (m2)"
+	nonWoodenBuildingsByTypeOthersFloorSpaceM2: Int
+	"構造別非木造家屋 Non-wooden buildings by structure／鉄骨鉄筋コンクリート造 Steel reinforced concrete／棟数 Number"
+	nonWoodenBuildingsByStructureSteelReinforcedConcreteNumber: Int
+	"構造別非木造家屋 Non-wooden buildings by structure／鉄骨鉄筋コンクリート造 Steel reinforced concrete／床面積 Floor space (m2)"
+	nonWoodenBuildingsByStructureSteelReinforcedConcreteFloorSpaceM2: Int
+	"構造別非木造家屋 Non-wooden buildings by structure／鉄筋コンクリート造 Reinforced concrete／棟数 Number"
+	nonWoodenBuildingsByStructureReinforcedConcreteNumber: Int
+	"構造別非木造家屋 Non-wooden buildings by structure／鉄筋コンクリート造 Reinforced concrete／床面積 Floor space (m2)"
+	nonWoodenBuildingsByStructureReinforcedConcreteFloorSpaceM2: Int
+	"構造別非木造家屋 Non-wooden buildings by structure／鉄骨造 Steel-framed／棟数 Number"
+	nonWoodenBuildingsByStructureSteelFramedNumber: Int
+	"構造別非木造家屋 Non-wooden buildings by structure／鉄骨造 Steel-framed／床面積 Floor space (m2)"
+	nonWoodenBuildingsByStructureSteelFramedFloorSpaceM2: Int
+	"構造別非木造家屋 Non-wooden buildings by structure／軽量鉄骨造 Light gauge steel／棟数 Number"
+	nonWoodenBuildingsByStructureLightGaugeSteelNumber: Int
+	"構造別非木造家屋 Non-wooden buildings by structure／軽量鉄骨造 Light gauge steel／床面積 Floor space (m2)"
+	nonWoodenBuildingsByStructureLightGaugeSteelFloorSpaceM2: Int
+	"構造別非木造家屋 Non-wooden buildings by structure／れんが造、コンクリートブロック造等 Brick， concrete-block，etc.／棟数 Number"
+	nonWoodenBuildingsByStructureBrickConcreteBlockEtcNumber: Int
+	"構造別非木造家屋 Non-wooden buildings by structure／れんが造、コンクリートブロック造等 Brick， concrete-block， etc.／床面積 Floor space (m2)"
+	nonWoodenBuildingsByStructureBrickConcreteBlockEtcFloorSpaceM2: Int
+	"構造別非木造家屋 Non-wooden buildings by structure／その他 Others／棟数 Number"
+	nonWoodenBuildingsByStructureOthersNumber: Int
+	"構造別非木造家屋 Non-wooden buildings by structure／その他 Others／床面積 Floor space (m2)"
+	nonWoodenBuildingsByStructureOthersFloorSpaceM2: Int
+}
+
+"One row of table 3-3 of the Tokyo Statistical Yearbook of 2024: Dwellings by District, Type of Dwelling, Tenure of Dwelling, Type of Building, and Construction Material."
+type TokyoDwellingsByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Year"
+	year: Int
+	"総数 Total 1)"
+	total: Int
+	"住宅の種類 Type of dwelling／専用住宅 Used exclusively for living"
+	typeOfDwellingUsedExclusivelyForLiving: Int
+	"住宅の種類 Type of dwelling／店舗、その他の併用住宅 Used also for commerce or other purposes"
+	typeOfDwellingUsedAlsoForCommerceOrOtherPurposes: Int
+	"所有関係 Tenure of dwelling／持ち家 Owned houses"
+	tenureOfDwellingOwnedHouses: Int
+	"所有関係 Tenure of dwelling／借家 Rented houses／計 Total"
+	tenureOfDwellingRentedHousesTotal: Int
+	"所有関係 Tenure of dwelling／借家 Rented houses／公営の借家 Owned by local government"
+	tenureOfDwellingRentedHousesOwnedByLocalGovernment: Int
+	"所有関係 Tenure of dwelling／借家 Rented houses／都市再生機構(UR）・公社の借家 Owned by Urban Renaissance Agency or public corporation"
+	tenureOfDwellingRentedHousesOwnedByUrbanRenaissanceAgencyOrPublicCorporation: Int
+	"所有関係 Tenure of dwelling／借家 Rented houses／民営借家 Owned privately"
+	tenureOfDwellingRentedHousesOwnedPrivately: Int
+	"所有関係 Tenure of dwelling／借家 Rented houses／給与住宅 Issued houses"
+	tenureOfDwellingRentedHousesIssuedHouses: Int
+	"建て方 Type of building／一戸建 Detached houses"
+	typeOfBuildingDetachedHouses: Int
+	"建て方 Type of building／長屋建 Tenement houses"
+	typeOfBuildingTenementHouses: Int
+	"建て方 Type of building／共同住宅 Apartments／計 Total"
+	typeOfBuildingApartmentsTotal: Int
+	"建て方 Type of building／共同住宅 Apartments／1～2階 1-2 Stories"
+	typeOfBuildingApartments1_2Stories: Int
+	"建て方 Type of building／共同住宅 Apartments／3～5階 3-5 Stories"
+	typeOfBuildingApartments3_5Stories: Int
+	"建て方 Type of building／共同住宅 Apartments／6～10階 6-10 Stories"
+	typeOfBuildingApartments6_10Stories: Int
+	"建て方 Type of building／共同住宅 Apartments／11階以上 11 Stories and higher"
+	typeOfBuildingApartments11StoriesAndHigher: Int
+	"建て方 Type of building／その他 Others"
+	typeOfBuildingOthers: Int
+	"構造 Construction material／木造 Wooden"
+	constructionMaterialWooden: Int
+	"構造 Construction material／非木造 Non-wooden／計Total"
+	constructionMaterialNonWoodenTotal: Int
+	"構造 Construction material／非木造 Non-wooden／鉄筋・鉄骨コンクリート造 Reinforced concrete，steel reinforced concrete"
+	constructionMaterialNonWoodenReinforcedConcreteSteelReinforcedConcrete: Int
+	"構造 Construction material／非木造 Non-wooden／鉄骨造 Steel framed"
+	constructionMaterialNonWoodenSteelFramed: Int
+	"構造 Construction material／非木造 Non-wooden／その他 Others"
+	constructionMaterialNonWoodenOthers: Int
+}
+
+"One row of table 3-4 of the Tokyo Statistical Yearbook of 2024: Dwellings, Households, Household Members, Dwelling Rooms per Dwelling, Tatami Units of Dwelling Rooms per Dwelling, Area of Floor Space per Dwelling, Tatami Units of Dwelling Rooms per Person,and Persons per Room by District and Tenure of Dwelling."
+type TokyoDwellingsByTenureAndDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Year"
+	year: Int
+	"総数 Total／住宅数 Dwellings 1)"
+	totalDwellings: Int
+	"総数 Total／世帯数 Households 1)"
+	totalHouseholds: Int
+	"総数 Total／世帯人員 Household members 1)"
+	totalHouseholdMembers: Int
+	"総数 Total／1住宅当たり居住室数 Dwelling rooms per dwelling 1)"
+	totalDwellingRoomsPerDwelling: Float
+	"総数 Total／1住宅当たり居住室の畳数 Tatami units of dwelling rooms per dwelling 1)"
+	totalTatamiUnitsOfDwellingRoomsPerDwelling: Float
+	"総数 Total／1住宅当たり延べ面積 Area of floor space per dwelling(m2) 1)"
+	totalAreaOfFloorSpacePerDwellingM2: Float
+	"総数 Total／1人当たり居住室の畳数 Tatami units of dwelling rooms per person 1)"
+	totalTatamiUnitsOfDwellingRoomsPerPerson: Float
+	"総数 Total／1室当たり人員 Persons per room 1)"
+	totalPersonsPerRoom: Float
+	"持ち家 Owned houses／住宅数 Dwellings"
+	ownedHousesDwellings: Int
+	"持ち家 Owned houses／世帯数 Households"
+	ownedHousesHouseholds: Int
+	"持ち家 Owned houses／世帯人員 Household members"
+	ownedHousesHouseholdMembers: Int
+	"持ち家 Owned houses／1住宅当たり居住室数 Dwelling rooms per dwelling"
+	ownedHousesDwellingRoomsPerDwelling: Float
+	"持ち家 Owned houses／1住宅当たり居住室の畳数 Tatami units of dwelling rooms per dwelling"
+	ownedHousesTatamiUnitsOfDwellingRoomsPerDwelling: Float
+	"持ち家 Owned houses／1住宅当たり延べ面積 Area of floor space per dwelling(m2)"
+	ownedHousesAreaOfFloorSpacePerDwellingM2: Float
+	"持ち家 Owned houses／1人当たり居住室の畳数 Tatami units of dwelling rooms per person"
+	ownedHousesTatamiUnitsOfDwellingRoomsPerPerson: Float
+	"持ち家 Owned houses／1室当たり人員 Persons per room"
+	ownedHousesPersonsPerRoom: Float
+	"借家 Rented houses／住宅数 Dwellings"
+	rentedHousesDwellings: Int
+	"借家 Rented houses／世帯数 Households"
+	rentedHousesHouseholds: Int
+	"借家 Rented houses／世帯人員 Household members"
+	rentedHousesHouseholdMembers: Int
+	"借家 Rented houses／1住宅当たり居住室数 Dwelling rooms per dwelling"
+	rentedHousesDwellingRoomsPerDwelling: Float
+	"借家 Rented houses／1住宅当たり居住室の畳数 Tatami units of dwelling rooms per dwelling"
+	rentedHousesTatamiUnitsOfDwellingRoomsPerDwelling: Float
+	"借家 Rented houses／1住宅当たり延べ面積 Area of floor space per dwelling(m2)"
+	rentedHousesAreaOfFloorSpacePerDwellingM2: Float
+	"借家 Rented houses／1人当たり居住室の畳数 Tatami units of dwelling rooms per person"
+	rentedHousesTatamiUnitsOfDwellingRoomsPerPerson: Float
+	"借家 Rented houses／1室当たり人員 Persons per room"
+	rentedHousesPersonsPerRoom: Float
+}
+
+"One row of table 3-5 of the Tokyo Statistical Yearbook of 2024: Rental Housing Units by Type of Management."
+type TokyoPublicRentalHousingByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"A mark the yearbook puts on a row to point to a note."
+	mark: String
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"総数 Total"
+	total: Int
+	"都営住宅 Metropolitan housing"
+	metropolitanHousing: Int
+	"福祉住宅等 Welfare housing etc. 2)"
+	welfareHousingEtc: Int
+	"都民住宅 Tokyo Metropolitan Tomin housing／都施行 Built by TMG"
+	tokyoMetropolitanTominHousingBuiltByTmg: Int
+	"都民住宅 Tokyo Metropolitan Tomin housing／その他 Others"
+	tokyoMetropolitanTominHousingOthers: Int
+	"区市町村住宅 Municipal housing ／公営 Public 4)"
+	municipalHousingPublic: Int
+	"区市町村住宅 Municipal housing ／その他 Others 4)"
+	municipalHousingOthers: Int
+	"高齢者向け優良賃貸住宅 Good quality rental housing for the elderly／都施行 Built by TMG"
+	goodQualityRentalHousingForTheElderlyBuiltByTmg: Int
+	"高齢者向け優良賃貸住宅 Good quality rental housing for the elderly／区市施行 Built by municipalities"
+	goodQualityRentalHousingForTheElderlyBuiltByMunicipalities: Int
+	"公社一般賃貸住宅 Tokyo Metropolitan Public housing Corporation housing"
+	tokyoMetropolitanPublicHousingCorporationHousing: Int
+	"都市機構賃貸住宅 Urban Renaissance Agency housing 1)"
+	urbanRenaissanceAgencyHousing: Int
+}
+
+"One row of table 3-6 of the Tokyo Statistical Yearbook of 2024: Enterprises, Value of Construction Work Completed by Form of Organization and Contractor Classification."
+type TokyoConstructionEnterprisesAndValueOfWorkCompleted {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"許可，業種1，組織及び資本金階層"
+	licensorContractorClassification1OrganizationAndSizeOfCapitalJapanese: String
+	"Licensor， contractor classification 1， organization and size of capital"
+	licensorContractorClassification1OrganizationAndSizeOfCapital: String
+	"業種2 等"
+	contractorClassification2EtcJapanese: String
+	"Contractor classification 2 etc，"
+	contractorClassification2Etc: String
+	"企業数 Enterprises"
+	enterprises: Int
+	"完成工事高 Value of construction work completed／元請 Original contract／総数 Total"
+	valueOfConstructionWorkCompletedOriginalContractTotal: Int
+	"完成工事高 Value of construction work completed／元請 Original contract／民間発注 Private contract／総数 Total"
+	valueOfConstructionWorkCompletedOriginalContractPrivateContractTotal: Int
+	"完成工事高 Value of construction work completed／元請 Original contract／民間発注 Private contract／土木 Civil engineering"
+	valueOfConstructionWorkCompletedOriginalContractPrivateContractCivilEngineering: Int
+	"完成工事高 Value of construction work completed／元請 Original contract／民間発注 Private contract／建築 Building construction"
+	valueOfConstructionWorkCompletedOriginalContractPrivateContractBuildingConstruction: Int
+	"完成工事高 Value of construction work completed／元請 Original contract／民間発注 Private contract／機械 Machinery"
+	valueOfConstructionWorkCompletedOriginalContractPrivateContractMachinery: Int
+	"完成工事高 Value of construction work completed／元請 Original contract／公共発注 Public contract／総数 Total"
+	valueOfConstructionWorkCompletedOriginalContractPublicContractTotal: Int
+	"完成工事高 Value of construction work completed／元請 Original contract／公共発注 Public contract／土木 Civil engineering"
+	valueOfConstructionWorkCompletedOriginalContractPublicContractCivilEngineering: Int
+	"完成工事高 Value of construction work completed／元請 Original contract／公共発注 Public contract／建築 Building construction"
+	valueOfConstructionWorkCompletedOriginalContractPublicContractBuildingConstruction: Int
+	"完成工事高 Value of construction work completed／元請 Original contract／公共発注 Public contract／機械 Machinery"
+	valueOfConstructionWorkCompletedOriginalContractPublicContractMachinery: Int
+	"完成工事高 Value of construction work completed／下請 Subcontract／総数 Total"
+	valueOfConstructionWorkCompletedSubcontractTotal: Int
+	"完成工事高 Value of construction work completed／下請 Subcontract／土木 Civil engineering"
+	valueOfConstructionWorkCompletedSubcontractCivilEngineering: Int
+	"完成工事高 Value of construction work completed／下請 Subcontract／建築 Building construction"
+	valueOfConstructionWorkCompletedSubcontractBuildingConstruction: Int
+	"完成工事高 Value of construction work completed／下請 Subcontract／機械 Machinery"
+	valueOfConstructionWorkCompletedSubcontractMachinery: Int
+}
+
+"One row of table 3-7 of the Tokyo Statistical Yearbook of 2024: Building Construction Starts by District and Structure."
+type TokyoBuildingStartsByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"総数 Total／棟数 Number"
+	totalNumber: Int
+	"総数 Total／床面積の合計 Total floor space"
+	totalTotalFloorSpace: Int
+	"総数 Total／工事費予定額 Estimated construction cost"
+	totalEstimatedConstructionCost: Int
+	"木造 Wooden／棟数 Number"
+	woodenNumber: Int
+	"木造 Wooden／床面積の合計 Total floor space"
+	woodenTotalFloorSpace: Int
+	"木造 Wooden／工事費予定額 Estimated construction cost"
+	woodenEstimatedConstructionCost: Int
+	"鉄骨鉄筋コンクリート造 Steel reinforced concrete／棟数 Number"
+	steelReinforcedConcreteNumber: Int
+	"鉄骨鉄筋コンクリート造 Steel reinforced concrete／床面積の合計 Total floor space"
+	steelReinforcedConcreteTotalFloorSpace: Int
+	"鉄骨鉄筋コンクリート造 Steel reinforced concrete／工事費予定額 Estimated construction cost"
+	steelReinforcedConcreteEstimatedConstructionCost: Int
+	"鉄筋コンクリート造 Reinforced concrete／棟数 Number"
+	reinforcedConcreteNumber: Int
+	"鉄筋コンクリート造 Reinforced concrete／床面積の合計 Total floor space"
+	reinforcedConcreteTotalFloorSpace: Int
+	"鉄筋コンクリート造 Reinforced concrete／工事費予定額 Estimated construction cost"
+	reinforcedConcreteEstimatedConstructionCost: Int
+	"鉄骨造 Steel-framed／棟数 Number"
+	steelFramedNumber: Int
+	"鉄骨造 Steel-framed／床面積の合計 Total floor space"
+	steelFramedTotalFloorSpace: Int
+	"鉄骨造 Steel-framed／工事費予定額 Estimated construction cost"
+	steelFramedEstimatedConstructionCost: Int
+	"コンクリートブロック造 Concrete-block／棟数 Number"
+	concreteBlockNumber: Int
+	"コンクリートブロック造 Concrete-block／床面積の合計 Total floor space"
+	concreteBlockTotalFloorSpace: Int
+	"コンクリートブロック造 Concrete-block／工事費予定額 Estimated construction cost"
+	concreteBlockEstimatedConstructionCost: Int
+	"その他 Others／棟数 Number"
+	othersNumber: Int
+	"その他 Others／床面積の合計 Total floor space"
+	othersTotalFloorSpace: Int
+	"その他 Others／工事費予定額 Estimated construction cost"
+	othersEstimatedConstructionCost: Int
+}
+
+"One row of table 3-8 of the Tokyo Statistical Yearbook of 2024: Building Construction Starts by Building Use."
+type TokyoBuildingConstructionStartsByBuildingUse {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"総数 Total／建築物の数 Number"
+	totalNumber: Int
+	"総数 Total／床面積の合計 Total floor space"
+	totalTotalFloorSpace: Int
+	"総数 Total／工事費予定額 Estimated construction cost"
+	totalEstimatedConstructionCost: Int
+	"居住専用住宅 Exclusively for dwelling／建築物の数 Number"
+	exclusivelyForDwellingNumber: Int
+	"居住専用住宅 Exclusively for dwelling／床面積の合計 Total floor space"
+	exclusivelyForDwellingTotalFloorSpace: Int
+	"居住専用住宅 Exclusively for dwelling／工事費予定額 Estimated construction cost"
+	exclusivelyForDwellingEstimatedConstructionCost: Int
+	"居住専用準住宅 Dormitories／建築物の数 Number"
+	dormitoriesNumber: Int
+	"居住専用準住宅 Dormitories／床面積の合計 Total floor space"
+	dormitoriesTotalFloorSpace: Int
+	"居住専用準住宅 Dormitories／工事費予定額 Estimated construction cost"
+	dormitoriesEstimatedConstructionCost: Int
+	"居住産業併用 Dwelling and business mixed use／建築物の数 Number"
+	dwellingAndBusinessMixedUseNumber: Int
+	"居住産業併用 Dwelling and business mixed use／床面積の合計 Total floor space"
+	dwellingAndBusinessMixedUseTotalFloorSpace: Int
+	"居住産業併用 Dwelling and business mixed use／工事費予定額 Estimated construction cost"
+	dwellingAndBusinessMixedUseEstimatedConstructionCost: Int
+	"農林水産業用 Agriculture， forestry and fisheries／建築物の数 Number"
+	agricultureForestryAndFisheriesNumber: Int
+	"農林水産業用 Agriculture， forestry and fisheries／床面積の合計 Total floor space"
+	agricultureForestryAndFisheriesTotalFloorSpace: Int
+	"農林水産業用 Agriculture， forestry and fisheries／工事費予定額 Estimated construction cost"
+	agricultureForestryAndFisheriesEstimatedConstructionCost: Int
+	"鉱・採石・砂利採取・建設業用 Mining， quarrying of stone， gravel and construction／建築物の数 Number"
+	miningQuarryingOfStoneGravelAndConstructionNumber: Int
+	"鉱・採石・砂利採取・建設業用 Mining， quarrying of stone， gravel and construction／床面積の合計 Total floor space"
+	miningQuarryingOfStoneGravelAndConstructionTotalFloorSpace: Int
+	"鉱・採石・砂利採取・建設業用 Mining， quarrying of stone， gravel and construction／工事費予定 額Estimated construction cost"
+	miningQuarryingOfStoneGravelAndConstructionEstimatedConstructionCost: Int
+	"製造業用 Manufacturing／建築物の数 Number"
+	manufacturingNumber: Int
+	"製造業用 Manufacturing／床面積の合計 Total floor space"
+	manufacturingTotalFloorSpace: Int
+	"製造業用 Manufacturing／工事費予定額 Estimated construction cost"
+	manufacturingEstimatedConstructionCost: Int
+	"電気・ガス・熱供給・水道業用 Electricity， gas， heat supply and water／建築物の数 Number"
+	electricityGasHeatSupplyAndWaterNumber: Int
+	"電気・ガス・熱供給・水道業用 Electricity， gas， heat supply and water／床面積の合計 Total floor space"
+	electricityGasHeatSupplyAndWaterTotalFloorSpace: Int
+	"電気・ガス・熱供給・水道業用 Electricity， gas， heat supply and water／工事費予定額 Estimated construction cost"
+	electricityGasHeatSupplyAndWaterEstimatedConstructionCost: Int
+	"情報通信業用 Information and communications／建築物の数 Number"
+	informationAndCommunicationsNumber: Int
+	"情報通信業用 Information and communications／床面積の合計 Total floor space"
+	informationAndCommunicationsTotalFloorSpace: Int
+	"情報通信業用 Information and communications／工事費予定額 Estimated construction cost"
+	informationAndCommunicationsEstimatedConstructionCost: Int
+	"運輸業用 Transport／建築物の数 Number"
+	transportNumber: Int
+	"運輸業用 Transport／床面積の合計 Total floor space"
+	transportTotalFloorSpace: Int
+	"運輸業用 Transport／工事費予定額 Estimated construction cost"
+	transportEstimatedConstructionCost: Int
+	"卸売・小売業用 Wholesale and retail trade／建築物の数 Number"
+	wholesaleAndRetailTradeNumber: Int
+	"卸売・小売業用 Wholesale and retail trade／床面積の合計 Total floor space"
+	wholesaleAndRetailTradeTotalFloorSpace: Int
+	"卸売・小売業用 Wholesale and retail trade／工事費予定額 Estimated construction cost"
+	wholesaleAndRetailTradeEstimatedConstructionCost: Int
+	"金融・保険業用 Finance and Insurance／建築物の数 Number"
+	financeAndInsuranceNumber: Int
+	"金融・保険業用 Finance and Insurance／床面積の合計 Total floor space"
+	financeAndInsuranceTotalFloorSpace: Int
+	"金融・保険業用 Finance and Insurance／工事費予定額 Estimated construction cost"
+	financeAndInsuranceEstimatedConstructionCost: Int
+	"不動産業用 Real estate／建築物の数 Number"
+	realEstateNumber: Int
+	"不動産業用 Real estate／床面積の合計 Total floor space"
+	realEstateTotalFloorSpace: Int
+	"不動産業用 Real estate／工事費予定額 Estimated construction cost"
+	realEstateEstimatedConstructionCost: Int
+	"宿泊・飲食サービス業用 Accommodations， eating and drinking services／建築物の数 Number"
+	accommodationsEatingAndDrinkingServicesNumber: Int
+	"宿泊・飲食サービス業用 Accommodations， eating and drinking services／床面積の合計 Total floor space"
+	accommodationsEatingAndDrinkingServicesTotalFloorSpace: Int
+	"宿泊・飲食サービス業用 Accommodations， eating and drinking services／工事費予定額 Estimated construction cost"
+	accommodationsEatingAndDrinkingServicesEstimatedConstructionCost: Int
+	"教育、学習支援業用 Education， learning support／建築物の数 Number"
+	educationLearningSupportNumber: Int
+	"教育、学習支援業用 Education， learning support／床面積の合計 Total floor space"
+	educationLearningSupportTotalFloorSpace: Int
+	"教育、学習支援業用 Education， learning support／工事費予定額 Estimated construction cost"
+	educationLearningSupportEstimatedConstructionCost: Int
+	"医療、福祉用 Medical， healthcare and welfare／建築物の数 Number"
+	medicalHealthcareAndWelfareNumber: Int
+	"医療、福祉用 Medical， healthcare and welfare／床面積の合計 Total floor space"
+	medicalHealthcareAndWelfareTotalFloorSpace: Int
+	"医療、福祉用 Medical， healthcare and welfare／工事費予定額 Estimated construction cost"
+	medicalHealthcareAndWelfareEstimatedConstructionCost: Int
+	"その他のサービス業用 Other services／建築物の数 Number"
+	otherServicesNumber: Int
+	"その他のサービス業用 Other services／床面積の合計 Total floor space"
+	otherServicesTotalFloorSpace: Int
+	"その他のサービス業用 Other services／工事費予定額 Estimated construction cost"
+	otherServicesEstimatedConstructionCost: Int
+	"公務用 Government／建築物の数 Number"
+	governmentNumber: Int
+	"公務用 Government／床面積の合計 Total floor space"
+	governmentTotalFloorSpace: Int
+	"公務用 Government／工事費予定額 Estimated construction cost"
+	governmentEstimatedConstructionCost: Int
+	"他に分類されない Industries unable to classify／建築物の数 Number"
+	industriesUnableToClassifyNumber: Int
+	"他に分類されない Industries unable to classify／床面積の合計 Total floor space"
+	industriesUnableToClassifyTotalFloorSpace: Int
+	"他に分類されない Industries unable to classify／工事費予定額 Estimated construction cost"
+	industriesUnableToClassifyEstimatedConstructionCost: Int
+}
+
+"One row of table 3-9 of the Tokyo Statistical Yearbook of 2024: Building Construction Starts by Building Owner."
+type TokyoBuildingConstructionStartsByBuildingOwner {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"総数 Total／建築物の数 Number"
+	totalNumber: Int
+	"総数 Total／床面積の合計 Total floor space"
+	totalTotalFloorSpace: Int
+	"総数 Total／工事費予定額 Estimated construction cost"
+	totalEstimatedConstructionCost: Int
+	"国 Central Government／建築物の数 Number"
+	centralGovernmentNumber: Int
+	"国 Central Government／床面積の合計 Total floor space"
+	centralGovernmentTotalFloorSpace: Int
+	"国 Central Government／工事費予定額 Estimated construction cost"
+	centralGovernmentEstimatedConstructionCost: Int
+	"都道府県 Prefectures／建築物の数 Number"
+	prefecturesNumber: Int
+	"都道府県 Prefectures／床面積の合計 Total floor space"
+	prefecturesTotalFloorSpace: Int
+	"都道府県 Prefectures／工事費予定額 Estimated construction cost"
+	prefecturesEstimatedConstructionCost: Int
+	"区市町村 Ku，Shi，Machi and Mura／建築物の数 Number"
+	kuShiMachiAndMuraNumber: Int
+	"区市町村 Ku， Shi， Machi and Mura／床面積の合計 Total floor space"
+	kuShiMachiAndMuraTotalFloorSpace: Int
+	"区市町村 Ku， Shi， Machi and Mura／工事費予定額 Estimated construction cost"
+	kuShiMachiAndMuraEstimatedConstructionCost: Int
+	"会社 Companies／建築物の数 Number"
+	companiesNumber: Int
+	"会社 Companies／床面積の合計 Total floor space"
+	companiesTotalFloorSpace: Int
+	"会社 Companies／工事費予定額 Estimated construction cost"
+	companiesEstimatedConstructionCost: Int
+	"会社でない団体 Organization other than companies／建築物の数 Number"
+	organizationOtherThanCompaniesNumber: Int
+	"会社でない団体 Organization other than companies／床面積の合計 Total floor space"
+	organizationOtherThanCompaniesTotalFloorSpace: Int
+	"会社でない団体 Organization other than companies／工事費予定額 Estimated construction cost"
+	organizationOtherThanCompaniesEstimatedConstructionCost: Int
+	"個人 Individuals／建築物の数 Number"
+	individualsNumber: Int
+	"個人 Individuals／床面積の合計 Total floor space"
+	individualsTotalFloorSpace: Int
+	"個人 Individuals／工事費予定額 Estimated construction cost"
+	individualsEstimatedConstructionCost: Int
+}
+
+"One row of table 3-10 of the Tokyo Statistical Yearbook of 2024: New Dwelling Construction Starts."
+type TokyoNewDwellingConstructionStarts {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"総数 Total／一戸建 Detached／戸数 Number"
+	totalDetachedNumber: Int
+	"総数 Total／一戸建 Detached／床面積の合計 Total floor space"
+	totalDetachedTotalFloorSpace: Int
+	"総数 Total／長屋建 Tenement／戸数 Number"
+	totalTenementNumber: Int
+	"総数 Total／長屋建 Tenement／床面積の合計 Total floor space"
+	totalTenementTotalFloorSpace: Int
+	"総数 Total／共同 Apartment／戸数 Number"
+	totalApartmentNumber: Int
+	"総数 Total／共同 Apartment／床面積の合計 Total floor space"
+	totalApartmentTotalFloorSpace: Int
+	"専用住宅 Exclusive dwellings／一戸建 Detached／戸数 Number"
+	exclusiveDwellingsDetachedNumber: Int
+	"専用住宅 Exclusive dwellings／一戸建 Detached／床面積の合計 Total floor space"
+	exclusiveDwellingsDetachedTotalFloorSpace: Int
+	"専用住宅 Exclusive dwellings／長屋建 Tenement／戸数 Number"
+	exclusiveDwellingsTenementNumber: Int
+	"専用住宅 Exclusive dwellings／長屋建 Tenement／床面積の合計 Total floor space"
+	exclusiveDwellingsTenementTotalFloorSpace: Int
+	"専用住宅 Exclusive dwellings／共同 Apartment／戸数 Number"
+	exclusiveDwellingsApartmentNumber: Int
+	"専用住宅 Exclusive dwellings／共同 Apartment／床面積の合計 Total floor space"
+	exclusiveDwellingsApartmentTotalFloorSpace: Int
+	"併用住宅 Multi-use dwellings／一戸建 Detached／戸数 Number"
+	multiUseDwellingsDetachedNumber: Int
+	"併用住宅 Multi-use dwellings／一戸建 Detached／床面積の合計 Total floor space"
+	multiUseDwellingsDetachedTotalFloorSpace: Int
+	"併用住宅 Multi-use dwellings／長屋建 Tenement／戸数 Number"
+	multiUseDwellingsTenementNumber: Int
+	"併用住宅 Multi-use dwellings／長屋建 Tenement／床面積の合計 Total floor space"
+	multiUseDwellingsTenementTotalFloorSpace: Int
+	"併用住宅 Multi-use dwellings／共同 Apartment／戸数 Number"
+	multiUseDwellingsApartmentNumber: Int
+	"併用住宅 Multi-use dwellings／共同 Apartment／床面積の合計 Total floor space"
+	multiUseDwellingsApartmentTotalFloorSpace: Int
+	"その他の住宅 Others／一戸建 Detached／戸数 Number"
+	othersDetachedNumber: Int
+	"その他の住宅 Others／一戸建 Detached／床面積の合計 Total floor space"
+	othersDetachedTotalFloorSpace: Int
+	"その他の住宅 Others／長屋建 Tenement／戸数 Number"
+	othersTenementNumber: Int
+	"その他の住宅 Others／長屋建 Tenement／床面積の合計 Total floor space"
+	othersTenementTotalFloorSpace: Int
+	"その他の住宅 Others／共同 Apartment／戸数 Number"
+	othersApartmentNumber: Int
+	"その他の住宅 Others／共同 Apartment／床面積の合計 Total floor space"
+	othersApartmentTotalFloorSpace: Int
+}
+
+"One row of table 3-11 of the Tokyo Statistical Yearbook of 2024: Dwelling Construction Starts by District."
+type TokyoHousingStartsByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"総床面積 Total floor space"
+	totalFloorSpace: Int
+	"新設 Newly constructed／総数 Total／戸数 Number"
+	newlyConstructedTotalNumber: Int
+	"新設 Newly constructed／総数 Total／総床面積 Total floor space"
+	newlyConstructedTotalTotalFloorSpace: Int
+	"新設 Newly constructed／持家 Owner's dwelling ／戸数 Number"
+	newlyConstructedOwnerSDwellingNumber: Int
+	"新設 Newly constructed／持家 Owner's dwelling ／総床面積 Total floor space"
+	newlyConstructedOwnerSDwellingTotalFloorSpace: Int
+	"新設 Newly constructed／貸家 For rent／戸数 Number"
+	newlyConstructedForRentNumber: Int
+	"新設 Newly constructed／貸家 For rent／総床面積 Total floor space"
+	newlyConstructedForRentTotalFloorSpace: Int
+	"新設 Newly constructed／給与住宅 Issued dwelling／戸数 Number"
+	newlyConstructedIssuedDwellingNumber: Int
+	"新設 Newly constructed／給与住宅 Issued dwelling／総床面積 Total floor space"
+	newlyConstructedIssuedDwellingTotalFloorSpace: Int
+	"新設 Newly constructed／分譲住宅 For sale／戸数 Number"
+	newlyConstructedForSaleNumber: Int
+	"新設 Newly constructed／分譲住宅 For sale／総床面積 Total floor space"
+	newlyConstructedForSaleTotalFloorSpace: Int
+	"その他 Others／総数 Total／件数 Number"
+	othersTotalNumber: Int
+	"その他 Others／総数 Total／総床面積 Total floor space"
+	othersTotalTotalFloorSpace: Int
+	"その他 Others／持家 Owner's dwelling ／件数 Number"
+	othersOwnerSDwellingNumber: Int
+	"その他 Others／持家 Owner's dwelling ／総床面積 Total floor space"
+	othersOwnerSDwellingTotalFloorSpace: Int
+	"その他 Others／貸家 For rent／件数 Number"
+	othersForRentNumber: Int
+	"その他 Others／貸家 For rent／総床面積 Total floor space"
+	othersForRentTotalFloorSpace: Int
+	"その他 Others／給与住宅 Issued dwelling／件数 Number"
+	othersIssuedDwellingNumber: Int
+	"その他 Others／給与住宅 Issued dwelling／総床面積 Total floor space"
+	othersIssuedDwellingTotalFloorSpace: Int
+	"その他 Others／分譲住宅 For sale／件数 Number"
+	othersForSaleNumber: Int
+	"その他 Others／分譲住宅 For sale／総床面積 Total floor space"
+	othersForSaleTotalFloorSpace: Int
+}
+
+"One row of table 3-12 of the Tokyo Statistical Yearbook of 2024: Dwellings by District and Floor Space Area, and Principal Households by Tenure of Dwelling."
+type TokyoDwellingsByFloorAreaAndDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"延べ面積 Area of floor space／29m2以下 29m2 and under 1)"
+	areaOfFloorSpace29m2AndUnder: Int
+	"延べ面積 Area of floor space／30～49m2 1)"
+	areaOfFloorSpace30_49m2: Int
+	"延べ面積 Area of floor space／50～69m2 1)"
+	areaOfFloorSpace50_69m2: Int
+	"延べ面積 Area of floor space／70～99m2 1)"
+	areaOfFloorSpace70_99m2: Int
+	"延べ面積 Area of floor space／100～149m2 1)"
+	areaOfFloorSpace100_149m2: Int
+	"延べ面積 Area of floor space／150m2以上 and over 1)"
+	areaOfFloorSpaceAndOver: Int
+	"所有関係別主世帯数 Principal households by tenure of dwelling／持ち家 Owner's dwelling"
+	principalHouseholdsByTenureOfDwellingOwnerSDwelling: Int
+	"所有関係別主世帯数 Principal households by tenure of dwelling／借家 Rented dwelling"
+	principalHouseholdsByTenureOfDwellingRentedDwelling: Int
+}

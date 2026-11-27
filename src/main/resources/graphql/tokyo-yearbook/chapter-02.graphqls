@@ -1,0 +1,850 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 2. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Changes in Population. Table 2-1 of the Tokyo Statistical Yearbook of 2024, 2-1 人口の推移, which has
+	153 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, mark, population, rateOfPopulationChange, percentageOfNationalPopulation.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoChangesInPopulation(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoChangesInPopulation!]
+
+	"""
+	Population by District. Table 2-3 of the Tokyo Statistical Yearbook of 2024, 2-3 地域別人口, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as oct1_1920Census, oct1_1925Census, oct1_1930Census, oct1_1935Census, oct1_1940Census, feb22_1944Survey and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "oct1_1920Census", order: DESC, limit: 3 returns the three wards with the highest
+	oct1_1920Census. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoPopulationByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoPopulationByDistrict!]
+
+	"""
+	Foreign Residents by District and Nationality. Table 2-4 of the Tokyo Statistical Yearbook of 2024, 2-4 地域、国籍別外国人人口, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as year, levelCode, total, china, repOfKorea, vietNam and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "year", order: DESC, limit: 3 returns the three wards with the highest
+	year. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoForeignResidentsByDistrictAndNationality(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoForeignResidentsByDistrictAndNationality!]
+
+	"""
+	Changes in Population Migration. Table 2-5 of the Tokyo Statistical Yearbook of 2024, 2-5 移動人口の推移, which has
+	69 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, interPrefectureMigrationNetSocialIncreaseDecrease, interPrefectureMigrationInMigration, interPrefectureMigrationOutMigration.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoChangesInPopulationMigration(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoChangesInPopulationMigration!]
+
+	"""
+	Population Migration by District. Table 2-6 of the Tokyo Statistical Yearbook of 2024, 2-6 地域別移動人口, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as interPrefectureMigrationNetSocialIncreaseDecrease, interPrefectureMigrationInMigration, interPrefectureMigrationOutMigration, netMigrationWithinTokyo.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "interPrefectureMigrationNetSocialIncreaseDecrease", order: DESC, limit: 3 returns the three wards with the highest
+	interPrefectureMigrationNetSocialIncreaseDecrease. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoPopulationMovementByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoPopulationMovementByDistrict!]
+
+	"""
+	Vital Statistics, (1) Overview. Table 2-7 (1) of the Tokyo Statistical Yearbook of 2024, 2-7 人口動態 (1) 総括, which has
+	119 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, liveBirthsNumber, liveBirthsRate, deathsNumber, deathsRate, naturalChangeNumber and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoVitalStatisticsOverview(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoVitalStatisticsOverview!]
+
+	"""
+	Vital Statistics, (2) By Year, Month, and Gender. Table 2-7 (2) of the Tokyo Statistical Yearbook of 2024, 2-7 人口動態 (2) 年、月別及び男女別, which has
+	43 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, liveBirthsTotal, liveBirthsMale, liveBirthsFemale and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoVitalStatisticsByYearMonthAndGender(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoVitalStatisticsByYearMonthAndGender!]
+
+	"""
+	Vital Statistics, (3) By District and Gender. Table 2-7 (3) of the Tokyo Statistical Yearbook of 2024, 2-7 人口動態 (3) 地域、男女別, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as liveBirthsTotal, liveBirthsMale, liveBirthsFemale, deathsTotal, deathsMale, deathsFemale and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "liveBirthsTotal", order: DESC, limit: 3 returns the three wards with the highest
+	liveBirthsTotal. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoVitalStatisticsByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoVitalStatisticsByDistrict!]
+
+	"""
+	Vital Statistics, (4) Deaths by Single Years of Age and Gender. Table 2-7 (4) of the Tokyo Statistical Yearbook of 2024, 2-7 人口動態 (4) 年齢、男女別死亡者数, which has
+	132 rows. Each row has row, its number in the table, and the columns of the table, such as
+	level, ageYearsOldJapanese, ageYearsOld, total, male, female.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "level", order: DESC, limit: 3 returns the three rows with the highest level.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoVitalStatisticsDeathsBySingleYearsOfAgeAndGender(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoVitalStatisticsDeathsBySingleYearsOfAgeAndGender!]
+
+	"""
+	Life Expectancy. Table 2-8 of the Tokyo Statistical Yearbook of 2024, 2-8 平均余命, which has
+	20 rows. Each row has row, its number in the table, and the columns of the table, such as
+	ageYearsOld, tokyoTo2010PrefecturalLifeTables2010Male, tokyoTo2010PrefecturalLifeTables2010Female, tokyoTo2015PrefecturalLifeTables2015Male, tokyoTo2015PrefecturalLifeTables2015Female, tokyoTo2020PrefecturalLifeTables2020Male and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "ageYearsOld", order: DESC, limit: 3 returns the three rows with the highest ageYearsOld.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoLifeExpectancy(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLifeExpectancy!]
+
+	"""
+	Population 15 Years of Age and Over, by Marital Status (4 Groups), Age (FiveーYear Groups) and Gender. Table 2-9 of the Tokyo Statistical Yearbook of 2024, 2-9 配偶関係（4区分）、年齢（5歳階級）、男女別15歳以上人口, which has
+	16 rows. Each row has row, its number in the table, and the columns of the table, such as
+	ageGroupsYearsOldJapanese, ageGroupsYearsOld, maleTotal, maleNeverMarried, maleMarried, maleWidowed and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "ageGroupsYearsOldJapanese", order: DESC, limit: 3 returns the three rows with the highest ageGroupsYearsOldJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoPopulation15YearsOfAgeAndOverByMaritalStatusAgeAndGender(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoPopulation15YearsOfAgeAndOverByMaritalStatusAgeAndGender!]
+
+	"""
+	Private Households by District, Number of Household Members, and Family Type of Household. Table 2-10 of the Tokyo Statistical Yearbook of 2024, 2-10 一般世帯の地域、世帯人員、世帯の家族類型別世帯数, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as privateHouseholdsTotal, privateHouseholdsHouseholdsByNumberOfHouseholdMembersPerson, privateHouseholdsHouseholdsByNumberOfHouseholdMembers2Persons, privateHouseholdsHouseholdsByNumberOfHouseholdMembers3Persons, privateHouseholdsHouseholdsByNumberOfHouseholdMembers4Persons, privateHouseholdsHouseholdsByNumberOfHouseholdMembersAndOver and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "privateHouseholdsTotal", order: DESC, limit: 3 returns the three wards with the highest
+	privateHouseholdsTotal. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoHouseholdsByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoHouseholdsByDistrict!]
+
+	"""
+	Changes in Daytime and De Jure Population by District. Table 2-11 of the Tokyo Statistical Yearbook of 2024, 2-11 地域別昼間・常住人口の推移, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as daytimePopulationYear1990, daytimePopulationYear1995, daytimePopulationYear2000, daytimePopulationYear2005, daytimePopulationYear2010, daytimePopulationYear2015 and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "daytimePopulationYear1990", order: DESC, limit: 3 returns the three wards with the highest
+	daytimePopulationYear1990. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoDaytimePopulationTrendByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoDaytimePopulationTrendByDistrict!]
+
+	"""
+	Changes in Daytime Population and Population Inflow and Outflow by District. Table 2-12 of the Tokyo Statistical Yearbook of 2024, 2-12 地域別昼間人口及び流入・流出人口, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as daytimePopulation, deJurePopulation, bCNetInflowOfPopulationTotal, bCNetInflowOfPopulation15Commuters15yearsOldAndOver, bCNetInflowOfPopulationPupilsAndStudents, populationInflowTotal and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "daytimePopulation", order: DESC, limit: 3 returns the three wards with the highest
+	daytimePopulation. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoDaytimePopulationByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoDaytimePopulationByDistrict!]
+
+}
+
+"One row of table 2-1 of the Tokyo Statistical Yearbook of 2024: Changes in Population."
+type TokyoChangesInPopulation {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"マーク Mark"
+	mark: String
+	"人口 Population"
+	population: Int
+	"人口増減率 Rate of population change (%)"
+	rateOfPopulationChange: Float
+	"対全国比 Percentage of National population (%)"
+	percentageOfNationalPopulation: Float
+}
+
+"One row of table 2-3 of the Tokyo Statistical Yearbook of 2024: Population by District."
+type TokyoPopulationByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"A mark the yearbook puts on a row to point to a note."
+	mark: String
+	"大正9年10月1日（国勢調査）Oct.1， 1920(Census)"
+	oct1_1920Census: Int
+	"大正14年10月1日（国勢調査）Oct.1， 1925(Census)"
+	oct1_1925Census: Int
+	"昭和5年10月1日（国勢調査）Oct.1， 1930(Census)"
+	oct1_1930Census: Int
+	"昭和10年10月1日（国勢調査）Oct.1， 1935(Census)"
+	oct1_1935Census: Int
+	"昭和15年10月1日（国勢調査）Oct.1， 1940(Census)"
+	oct1_1940Census: Int
+	"昭和19年2月22日（人口調査） Feb.22， 1944(Survey) 1)"
+	feb22_1944Survey: Int
+	"昭和20年11月1日（人口調査）Nov.1， 1945(Survey)"
+	nov1_1945Survey: Int
+	"昭和21年4月26日（人口調査）Apr.26， 1946(Survey)"
+	apr26_1946Survey: Int
+	"昭和22年10月1日（国勢調査）Oct.1， 1947(Census)"
+	oct1_1947Census: Int
+	"昭和23年8月1日（常住人口調査）Aug.1， 1948(Survey)"
+	aug1_1948Survey: Int
+	"昭和25年10月1日（国勢調査）Oct.1， 1950(Census)"
+	oct1_1950Census: Int
+	"昭和30年10月1日（国勢調査）Oct.1， 1955(Census)"
+	oct1_1955Census: Int
+	"昭和35年10月1日（国勢調査）Oct.1， 1960(Census)"
+	oct1_1960Census: Int
+	"昭和40年10月1日（国勢調査）Oct.1， 1965(Census)"
+	oct1_1965Census: Int
+	"昭和45年10月1日（国勢調査）Oct.1， 1970(Census)"
+	oct1_1970Census: Int
+	"昭和50年10月1日（国勢調査）Oct.1， 1975(Census)"
+	oct1_1975Census: Int
+	"昭和55年10月1日（国勢調査）Oct.1， 1980(Census)"
+	oct1_1980Census: Int
+	"昭和60年10月1日（国勢調査）Oct.1， 1985(Census)"
+	oct1_1985Census: Int
+	"平成2年10月1日（国勢調査）Oct.1， 1990(Census)"
+	oct1_1990Census: Int
+	"平成7年10月1日（国勢調査）Oct.1， 1995(Census)"
+	oct1_1995Census: Int
+	"平成12年10月1日（国勢調査）Oct.1， 2000(Census)"
+	oct1_2000Census: Int
+	"平成17年10月1日（国勢調査）Oct.1， 2005(Census)"
+	oct1_2005Census: Int
+	"平成22年10月1日（国勢調査）Oct.1， 2010(Census)"
+	oct1_2010Census: Int
+	"平成27年10月1日(国勢調査) Oct.1， 2015 (Census)"
+	oct1_2015Census: Int
+	"令和元年10月1日(推計(補正)) Oct. 1， 2019 (Estimate(adjusted))"
+	oct1_2019EstimateAdjusted: Int
+	"令和2年10月1日（国勢調査） Oct. 1， 2020 (Census)"
+	oct1_2020Census: Int
+	"令和3年10月1日(推計) Oct. 1， 2021 (Estimate)"
+	oct1_2021Estimate: Int
+	"令和4年10月1日(推計) Oct. 1， 2022 (Estimate)"
+	oct1_2022Estimate: Int
+	"令和5年10月1日(推計) Oct. 1， 2023 (Estimate)"
+	oct1_2023Estimate: Int
+	"令和6年10月1日(推計) Oct. 1， 2024 (Estimate)"
+	oct1_2024Estimate: Int
+}
+
+"One row of table 2-4 of the Tokyo Statistical Yearbook of 2024: Foreign Residents by District and Nationality."
+type TokyoForeignResidentsByDistrictAndNationality {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Year"
+	year: Int
+	"階層コード"
+	levelCode: Int
+	"総数 Total"
+	total: Int
+	"中国 China"
+	china: Int
+	"韓国 Rep. of Korea"
+	repOfKorea: Int
+	"ベトナム Viet Nam"
+	vietNam: Int
+	"フィリピン Philippines"
+	philippines: Int
+	"ネパール Nepal"
+	nepal: Int
+	"台湾 Taiwan"
+	taiwan: Int
+	"米国 United States of America"
+	unitedStatesOfAmerica: Int
+	"ミャンマー Myanmar"
+	myanmar: Int
+	"イ ン ド India"
+	india: Int
+	"インドネシア Indonesia"
+	indonesia: Int
+	"その他 Others"
+	others: Int
+}
+
+"One row of table 2-5 of the Tokyo Statistical Yearbook of 2024: Changes in Population Migration."
+type TokyoChangesInPopulationMigration {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"他県との移動 Inter-prefecture migration／社会増減 Net social increase／decrease"
+	interPrefectureMigrationNetSocialIncreaseDecrease: Int
+	"他県との移動 Inter-prefecture migration／転入 In-migration"
+	interPrefectureMigrationInMigration: Int
+	"他県との移動 Inter-prefecture migration／転出 Out-migration"
+	interPrefectureMigrationOutMigration: Int
+}
+
+"One row of table 2-6 of the Tokyo Statistical Yearbook of 2024: Population Migration by District."
+type TokyoPopulationMovementByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"他県との移動 Inter-prefecture migration／社会増減 Net social increase／decrease"
+	interPrefectureMigrationNetSocialIncreaseDecrease: Int
+	"他県との移動 Inter-prefecture migration／転入 In-migration"
+	interPrefectureMigrationInMigration: Int
+	"他県との移動 Inter-prefecture migration／転出 Out-migration"
+	interPrefectureMigrationOutMigration: Int
+	"都内間の移動増減数 Net migration within Tokyo"
+	netMigrationWithinTokyo: Int
+}
+
+"One row of table 2-7 (1) of the Tokyo Statistical Yearbook of 2024: Vital Statistics, (1) Overview."
+type TokyoVitalStatisticsOverview {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"出生 Live births／実数 Number"
+	liveBirthsNumber: Int
+	"出生 Live births／率 Rate 1)"
+	liveBirthsRate: Float
+	"死亡 Deaths／実数 Number"
+	deathsNumber: Int
+	"死亡 Deaths／率 Rate 1)"
+	deathsRate: Float
+	"自然増減 Natural change／実数 Number"
+	naturalChangeNumber: Int
+	"自然増減 Natural change／率 Rate 1)"
+	naturalChangeRate: Float
+	"（再掲）乳児死亡 (Relisted) Infant deaths／実数 Number"
+	relistedInfantDeathsNumber: Int
+	"（再掲）乳児死亡 (Relisted) Infant deaths／率 Rate 2)"
+	relistedInfantDeathsRate: Float
+	"死産 Foetal deaths／実数 Number"
+	foetalDeathsNumber: Int
+	"死産 Foetal deaths／率 Rate 3)"
+	foetalDeathsRate: Float
+	"婚姻 Marriages／実数 Number"
+	marriagesNumber: Int
+	"婚姻 Marriages／率 Rate 1)"
+	marriagesRate: Float
+	"離婚 Divorces／実数 Number"
+	divorcesNumber: Int
+	"離婚 Divorces／率 Rate 1)"
+	divorcesRate: Float
+	"合計特殊出生率 Total fertility rate／率 Rate"
+	totalFertilityRateRate: Float
+}
+
+"One row of table 2-7 (2) of the Tokyo Statistical Yearbook of 2024: Vital Statistics, (2) By Year, Month, and Gender."
+type TokyoVitalStatisticsByYearMonthAndGender {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"出生 Live births／計 Total"
+	liveBirthsTotal: Int
+	"出生 Live births／男 Male"
+	liveBirthsMale: Int
+	"出生 Live births／女 Female"
+	liveBirthsFemale: Int
+	"死亡 Deaths／計 Total"
+	deathsTotal: Int
+	"死亡 Deaths／男 Male"
+	deathsMale: Int
+	"死亡 Deaths／女 Female"
+	deathsFemale: Int
+	"自然増減 Natural change／計 Total"
+	naturalChangeTotal: Int
+	"自然増減 Natural change／男 Male"
+	naturalChangeMale: Int
+	"自然増減 Natural change／女 Female"
+	naturalChangeFemale: Int
+	"(再掲）乳児死亡 (Relisted) Infant deaths／計 Total"
+	relistedInfantDeathsTotal: Int
+	"(再掲)乳児死亡 (Relisted) Infant deaths／男 Male"
+	relistedInfantDeathsMale: Int
+	"(再掲)乳児死亡 (Relisted) Infant deaths／女 Female"
+	relistedInfantDeathsFemale: Int
+	"(再掲)乳児死亡 (relisted) Infant deaths／(うち)新生児(生後4週未満)死亡 (of which) Deaths of the newborn babies (under 4 weeks)／計 Total"
+	relistedInfantDeathsOfWhichDeathsOfTheNewbornBabiesUnder4WeeksTotal: Int
+	"(再掲)乳児死亡 (relisted) Infant deaths／(うち)新生児(生後4週未満)死亡 (of which) Deaths of the newborn babies (under 4 weeks)／男 Male"
+	relistedInfantDeathsOfWhichDeathsOfTheNewbornBabiesUnder4WeeksMale: Int
+	"(再掲)乳児死亡 (relisted) Infant deaths／(うち)新生児(生後4週未満)死亡 (of which) Deaths of the newborn babies (under 4 weeks)／女 Female"
+	relistedInfantDeathsOfWhichDeathsOfTheNewbornBabiesUnder4WeeksFemale: Int
+	"死産 Foetal deaths／計 Total"
+	foetalDeathsTotal: Int
+	"死産 Foetal deaths／自然 Spontaneous"
+	foetalDeathsSpontaneous: Int
+	"死産 Foetal deaths／人工 Artificial"
+	foetalDeathsArtificial: Int
+	"婚姻 Marriages"
+	marriages: Int
+	"離婚 Divorces"
+	divorces: Int
+}
+
+"One row of table 2-7 (3) of the Tokyo Statistical Yearbook of 2024: Vital Statistics, (3) By District and Gender."
+type TokyoVitalStatisticsByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"出生 Live births／計 Total"
+	liveBirthsTotal: Int
+	"出生 Live births／男 Male"
+	liveBirthsMale: Int
+	"出生 Live births／女 Female"
+	liveBirthsFemale: Int
+	"死亡 Deaths／計 Total"
+	deathsTotal: Int
+	"死亡 Deaths／男 Male"
+	deathsMale: Int
+	"死亡 Deaths／女 Female"
+	deathsFemale: Int
+	"自然増減 Natural change／計 Total"
+	naturalChangeTotal: Int
+	"自然増減 Natural change／男 Male"
+	naturalChangeMale: Int
+	"自然増減 Natural change／女 Female"
+	naturalChangeFemale: Int
+	"(再掲)乳児死亡 (relisted) Infant deaths／計 Total"
+	relistedInfantDeathsTotal: Int
+	"(再掲)乳児死亡 (relisted) Infant deaths／男 Male"
+	relistedInfantDeathsMale: Int
+	"(再掲)乳児死亡 (relisted) Infant deaths／女 Female"
+	relistedInfantDeathsFemale: Int
+	"(再掲)乳児死亡 (relisted) Infant deaths／(うち)新生児(生後4週未満)死亡 (of which) Deaths of the newborn babies (under 4 weeks)／計 Total"
+	relistedInfantDeathsOfWhichDeathsOfTheNewbornBabiesUnder4WeeksTotal: Int
+	"(再掲)乳児死亡 (relisted) Infant deaths／(うち)新生児(生後4週未満)死亡 (of which) Deaths of the newborn babies (under 4 weeks)／男 Male"
+	relistedInfantDeathsOfWhichDeathsOfTheNewbornBabiesUnder4WeeksMale: Int
+	"(再掲)乳児死亡 (relisted) Infant deaths／(うち)新生児(生後4週未満)死亡 (of which) Deaths of the newborn babies (under 4 weeks)／女 Female"
+	relistedInfantDeathsOfWhichDeathsOfTheNewbornBabiesUnder4WeeksFemale: Int
+	"死産 Foetal deaths／計 Total"
+	foetalDeathsTotal: Int
+	"死産 Foetal deaths／自然 Spontaneous"
+	foetalDeathsSpontaneous: Int
+	"死産 Foetal deaths／人工 Artificial"
+	foetalDeathsArtificial: Int
+	"合計特殊出生率 Total fertility rate"
+	totalFertilityRate: Float
+	"婚姻 Marriages"
+	marriages: Int
+	"離婚 Divorces"
+	divorces: Int
+}
+
+"One row of table 2-7 (4) of the Tokyo Statistical Yearbook of 2024: Vital Statistics, (4) Deaths by Single Years of Age and Gender."
+type TokyoVitalStatisticsDeathsBySingleYearsOfAgeAndGender {
+	"The number of the row in the table, from 1."
+	row: Int
+	"年齢階層"
+	level: Int
+	"年齢 (歳)"
+	ageYearsOldJapanese: String
+	"Age (years old)"
+	ageYearsOld: String
+	"計 Total"
+	total: Int
+	"男 Male"
+	male: Int
+	"女 Female"
+	female: Int
+}
+
+"One row of table 2-8 of the Tokyo Statistical Yearbook of 2024: Life Expectancy."
+type TokyoLifeExpectancy {
+	"The number of the row in the table, from 1."
+	row: Int
+	"年齢 (歳) Age (years old)"
+	ageYearsOld: Int
+	"東京都 Tokyo-to／平成22年(都道府県別生命表) 2010 (Prefectural life tables) 2010／男 Male"
+	tokyoTo2010PrefecturalLifeTables2010Male: Float
+	"東京都 Tokyo-to／平成22年(都道府県別生命表) 2010 (Prefectural life tables) 2010／女 Female"
+	tokyoTo2010PrefecturalLifeTables2010Female: Float
+	"東京都 Tokyo-to／平成27年(都道府県別生命表) 2015 (Prefectural life tables) 2015／男 Male"
+	tokyoTo2015PrefecturalLifeTables2015Male: Float
+	"東京都 Tokyo-to／平成27年(都道府県別生命表) 2015 (Prefectural life tables) 2015／女 Female"
+	tokyoTo2015PrefecturalLifeTables2015Female: Float
+	"東京都 Tokyo-to／令和2年(都道府県別生命表) 2020 (Prefectural life tables) 2020／男 Male"
+	tokyoTo2020PrefecturalLifeTables2020Male: Float
+	"東京都 Tokyo-to／令和2年(都道府県別生命表) 2020 (Prefectural life tables) 2020／女 Female"
+	tokyoTo2020PrefecturalLifeTables2020Female: Float
+	"全国 Japan／平成22年(第21回生命表) 2010 (The 21st Life tables) 2010／男 Male"
+	japan21_2010The21stLifeTables2010Male: Float
+	"全国 Japan／平成22年(第21回生命表) 2010 (The 21st Life tables) 2010／女 Female"
+	japan21_2010The21stLifeTables2010Female: Float
+	"全国 Japan／平成27年(第22回生命表) 2015 (The 22nd Life tables) 2015／男 Male"
+	japan22_2015The22ndLifeTables2015Male: Float
+	"全国 Japan／平成27年(第22回生命表) 2015 (The 22nd Life tables) 2015／女 Female"
+	japan22_2015The22ndLifeTables2015Female: Float
+	"全国 Japan／令和2年(第23回生命表) 2020(The 23rd Life tables) 2020／男 Male"
+	japan23_2020The23rdLifeTables2020Male: Float
+	"全国 Japan／令和2年(第23回生命表) 2020(The 23rd Life tables) 2020／女 Female"
+	japan23_2020The23rdLifeTables2020Female: Float
+}
+
+"One row of table 2-9 of the Tokyo Statistical Yearbook of 2024: Population 15 Years of Age and Over, by Marital Status (4 Groups), Age (FiveーYear Groups) and Gender."
+type TokyoPopulation15YearsOfAgeAndOverByMaritalStatusAgeAndGender {
+	"The number of the row in the table, from 1."
+	row: Int
+	"年齢階級"
+	ageGroupsYearsOldJapanese: String
+	"Age groups (years old)"
+	ageGroupsYearsOld: String
+	"男 Male／計 Total 1)"
+	maleTotal: Int
+	"男 Male／未婚 Never married"
+	maleNeverMarried: Int
+	"男 Male／有配偶 Married"
+	maleMarried: Int
+	"男 Male／死別 Widowed"
+	maleWidowed: Int
+	"男 Male／離別 Divorced"
+	maleDivorced: Int
+	"女 Female／計 Total 1)"
+	femaleTotal: Int
+	"女 Female／未婚 Never married"
+	femaleNeverMarried: Int
+	"女 Female／有配偶 Married"
+	femaleMarried: Int
+	"女 Female／死別 Widowed"
+	femaleWidowed: Int
+	"女 Female／離別 Divorced"
+	femaleDivorced: Int
+}
+
+"One row of table 2-10 of the Tokyo Statistical Yearbook of 2024: Private Households by District, Number of Household Members, and Family Type of Household."
+type TokyoHouseholdsByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"一般世帯 Private households／総数 Total 1)"
+	privateHouseholdsTotal: Int
+	"一般世帯 Private households／世帯人員別世帯数 Households by number of household members／1人 Person"
+	privateHouseholdsHouseholdsByNumberOfHouseholdMembersPerson: Int
+	"一般世帯 Private households／世帯人員別世帯数 Households by number of household members／2人 Persons"
+	privateHouseholdsHouseholdsByNumberOfHouseholdMembers2Persons: Int
+	"一般世帯 Private households／世帯人員別世帯数 Households by number of household members／3人 Persons"
+	privateHouseholdsHouseholdsByNumberOfHouseholdMembers3Persons: Int
+	"一般世帯 Private households／世帯人員別世帯数 Households by number of household members／4人 Persons"
+	privateHouseholdsHouseholdsByNumberOfHouseholdMembers4Persons: Int
+	"一般世帯 Private households／世帯人員別世帯数 Households by number of household members／5人以上 and over"
+	privateHouseholdsHouseholdsByNumberOfHouseholdMembersAndOver: Int
+	"一般世帯 Private households／1世帯当たり人員 Members per household"
+	privateHouseholdsMembersPerHousehold: Float
+	"一般世帯 Private households／総数 Total 1) 1"
+	privateHouseholdsTotal1: Int
+	"一般世帯 Private households／親族のみの世帯 Relative households／総数 Total"
+	privateHouseholdsRelativeHouseholdsTotal: Int
+	"一般世帯 Private households／親族のみの世帯 Relative households／1 核家族世帯 Nuclear family／計 Total"
+	privateHouseholdsRelativeHouseholdsNuclearFamilyTotal: Int
+	"一般世帯 Private households／親族のみの世帯 Relative households／1 核家族世帯 Nuclear family／夫婦のみの世帯 Married couple only"
+	privateHouseholdsRelativeHouseholdsNuclearFamilyMarriedCoupleOnly: Int
+	"一般世帯 Private households／親族のみの世帯 Relative households／1 核家族世帯 Nuclear family／夫婦と子供から成る世帯 Married couple and child(ren)"
+	privateHouseholdsRelativeHouseholdsNuclearFamilyMarriedCoupleAndChildRen: Int
+	"一般世帯 Private households／親族のみの世帯 Relative households／1 核家族世帯 Nuclear family／男親と子供から成る世帯 Single-father family"
+	privateHouseholdsRelativeHouseholdsNuclearFamilySingleFatherFamily: Int
+	"一般世帯 Private households／親族のみの世帯 Relative households／1 核家族世帯 Nuclear family／女親と子供から成る世帯 Single-mother family"
+	privateHouseholdsRelativeHouseholdsNuclearFamilySingleMotherFamily: Int
+	"一般世帯 Private households／親族のみの世帯 Relative households／2 その他の親族世帯 Other relative households"
+	privateHouseholdsRelativeHouseholdsOtherRelativeHouseholds: Int
+	"一般世帯 Private households／非親族を含む世帯 Non-relative households"
+	privateHouseholdsNonRelativeHouseholds: Int
+	"一般世帯 Private households／単独世帯 One-person households"
+	privateHouseholdsOnePersonHouseholds: Int
+}
+
+"One row of table 2-11 of the Tokyo Statistical Yearbook of 2024: Changes in Daytime and De Jure Population by District."
+type TokyoDaytimePopulationTrendByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"昼間人口 Daytime population／平成2年 1990"
+	daytimePopulationYear1990: Int
+	"昼間人口 Daytime population／平成7年 1995"
+	daytimePopulationYear1995: Int
+	"昼間人口 Daytime population／平成12年 2000"
+	daytimePopulationYear2000: Int
+	"昼間人口 Daytime population／平成17年 2005 2)"
+	daytimePopulationYear2005: Int
+	"昼間人口 Daytime population／平成22年 2010 2)"
+	daytimePopulationYear2010: Int
+	"昼間人口 Daytime population／平成27年 2015"
+	daytimePopulationYear2015: Int
+	"昼間人口 Daytime population／令和2年 2020"
+	daytimePopulationYear2020: Int
+	"昼間人口 Daytime population／令和2年 2020／男 Male"
+	daytimePopulationYear2020Male: Int
+	"昼間人口 Daytime population／令和2年 2020／女 Female"
+	daytimePopulationYear2020Female: Int
+	"常住人口 De jure population ／平成2年 1990 1)"
+	deJurePopulationYear1990: Int
+	"常住人口 De jure population ／平成7年 1995 1)"
+	deJurePopulationYear1995: Int
+	"常住人口 De jure population ／平成12年 2000 1)"
+	deJurePopulationYear2000: Int
+	"常住人口 De jure population ／平成17年 2005 1)2)"
+	deJurePopulationYear2005: Int
+	"常住人口 De jure population ／平成22年 2010 1)2)"
+	deJurePopulationYear2010: Int
+	"常住人口 De jure population ／平成27年 2015 1)"
+	deJurePopulationYear2015: Int
+	"常住人口 De jure population ／令和2年 2020 1)"
+	deJurePopulationYear2020: Int
+	"常住人口 De jure population／令和2年 2020／男 Male 1)"
+	deJurePopulationYear2020Male: Int
+	"常住人口 De jure population／令和2年 2020／女 Female 1)"
+	deJurePopulationYear2020Female: Int
+}
+
+"One row of table 2-12 of the Tokyo Statistical Yearbook of 2024: Changes in Daytime Population and Population Inflow and Outflow by District."
+type TokyoDaytimePopulationByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"昼間人口 Daytime population"
+	daytimePopulation: Int
+	"常住人口 De jure population"
+	deJurePopulation: Int
+	"(A)流入超過人口(=B-C) Net inflow of population／計 Total"
+	bCNetInflowOfPopulationTotal: Int
+	"(A)流入超過人口(=B-C) Net inflow of population／通勤者(15歳以上) Commuters (15years old and over)"
+	bCNetInflowOfPopulation15Commuters15yearsOldAndOver: Int
+	"(A)流入超過人口(=B-C) Net inflow of population／通学者 Pupils and students"
+	bCNetInflowOfPopulationPupilsAndStudents: Int
+	"(B)流入人口 Population inflow／計 Total"
+	populationInflowTotal: Int
+	"(B)流入人口 Population inflow／通勤者(15歳以上)Commuters (15years old and over)"
+	populationInflow15Commuters15yearsOldAndOver: Int
+	"(B)流入人口 Population inflow／通学者 Pupils and students"
+	populationInflowPupilsAndStudents: Int
+	"(C)流出人口 Population outflow／計 Total"
+	populationOutflowTotal: Int
+	"(C)流出人口 Population outflow／通勤者(15歳以上) Commuters (15years old and over)"
+	populationOutflow15Commuters15yearsOldAndOver: Int
+	"(C)流出人口 Population outflow／通学者 Pupils and students"
+	populationOutflowPupilsAndStudents: Int
+	"面積 Area (km2) 1)"
+	areaKm2: Float
+	"昼間人口密度(1km2につき) Daytime population density per sq. km"
+	n1km2DaytimePopulationDensityPerSqKm: Float
+	"昼夜間人口比率 Ratio of daytime population to nighttime population 2)"
+	ratioOfDaytimePopulationToNighttimePopulation: Float
+}

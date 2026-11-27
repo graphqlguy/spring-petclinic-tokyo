@@ -13,9 +13,9 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.graphql.execution.RuntimeWiringConfigurer;
 
 /**
- * Serves the tables of the Tokyo Statistical Yearbook of 2024 that have a row for each
- * ward, one root field for each table. A generator wrote the fields and their types in
- * <code>graphql/tokyo-yearbook.graphqls</code> and the table of operations in
+ * Serves the tables of the Tokyo Statistical Yearbook of 2024, one root field for each
+ * table. A generator wrote the fields and their types in the folder
+ * <code>graphql/tokyo-yearbook</code> and the table of operations in
  * <code>tokyo-yearbook/tables.json</code> from the answers of the tables, and one
  * {@link TokyoYearbookFetcher} for each field reads its table.
  */
@@ -50,15 +50,22 @@ class TokyoYearbookTables {
 	 * One table of the yearbook.
 	 *
 	 * @param field the root field that returns the table
+	 * @param shape district for a table with a row for each district of Tokyo, and plain
+	 * for every other table
 	 * @param apiId the id of the table in the Tokyo open data catalogue
 	 * @param table the number of the table in the yearbook, such as 19-7
-	 * @param title the title in English, a translation made for this project
-	 * @param japaneseTitle the title as the catalogue has it
-	 * @param mark whether the table has the column マーク Mark
-	 * @param columns the columns of the table, after the ones every table shares
+	 * @param title the title in English, as the yearbook prints it
+	 * @param japaneseTitle the title in Japanese
+	 * @param mark whether a table by district has the column マーク Mark
+	 * @param columns the columns of the table, after the ones the tables by district
+	 * share
 	 */
-	record Table(String field, String apiId, String table, String title, String japaneseTitle, boolean mark,
-			List<Column> columns) {
+	record Table(String field, String shape, String apiId, String table, String title, String japaneseTitle,
+			boolean mark, List<Column> columns) {
+
+		boolean byDistrict() {
+			return "district".equals(this.shape);
+		}
 
 	}
 

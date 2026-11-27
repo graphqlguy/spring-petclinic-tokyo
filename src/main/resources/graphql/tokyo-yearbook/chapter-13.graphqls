@@ -1,0 +1,568 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 13. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Consumer Price Index in Ku-area of Tokyo. Table 13-1 of the Tokyo Statistical Yearbook of 2024, 13-1 東京都区部の消費者物価指数, which has
+	57 rows. Each row has row, its number in the table, and the columns of the table, such as
+	yearAndKindJapanese, yearAndKind, monthJapanese, month, allItems, allItemsAllItemsLessFreshFood and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "yearAndKindJapanese", order: DESC, limit: 3 returns the three rows with the highest yearAndKindJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoConsumerPriceIndexInKuAreaOfTokyo(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoConsumerPriceIndexInKuAreaOfTokyo!]
+
+	"""
+	Corporate Goods Price Index (Japan), (1) Producer Price Index. Table 13-2 (1) of the Tokyo Statistical Yearbook of 2024, 13-2 企業物価指数（全国） (1) 国内企業物価指数, which has
+	7 rows. Each row has row, its number in the table, and the columns of the table, such as
+	yearAvAndKindJapanese, yearAvAndKind, allCommodities, manufacturingIndustryProducts, agricultureForestryAndFisheryProducts, minerals and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "yearAvAndKindJapanese", order: DESC, limit: 3 returns the three rows with the highest yearAvAndKindJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCorporateGoodsPriceIndexProducerPriceIndex(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCorporateGoodsPriceIndexProducerPriceIndex!]
+
+	"""
+	Corporate Goods Price Index (Japan), (2) Export Price Index. Table 13-2 (2) of the Tokyo Statistical Yearbook of 2024, 13-2 企業物価指数（全国） (2) 輸出物価指数, which has
+	12 rows. Each row has row, its number in the table, and the columns of the table, such as
+	yearAvAndKindJapanese, yearAvAndKind, classificationJapanese, classification, allCommodities, textiles and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "yearAvAndKindJapanese", order: DESC, limit: 3 returns the three rows with the highest yearAvAndKindJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCorporateGoodsPriceIndexExportPriceIndex(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCorporateGoodsPriceIndexExportPriceIndex!]
+
+	"""
+	Corporate Goods Price Index (Japan), (3) Import Price Index. Table 13-2 (3) of the Tokyo Statistical Yearbook of 2024, 13-2 企業物価指数（全国） (3) 輸入物価指数, which has
+	12 rows. Each row has row, its number in the table, and the columns of the table, such as
+	yearAvAndKindJapanese, yearAvAndKind, classificationJapanese, classification, allCommodities, textiles and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "yearAvAndKindJapanese", order: DESC, limit: 3 returns the three rows with the highest yearAvAndKindJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCorporateGoodsPriceIndexImportPriceIndex(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCorporateGoodsPriceIndexImportPriceIndex!]
+
+	"""
+	Corporate Goods Price Index (Japan), (4) Prewar Base Price Index （Indexes by Groups). Table 13-2 (4) of the Tokyo Statistical Yearbook of 2024, 13-2 企業物価指数（全国） (4) 戦前基準指数（類別指数）, which has
+	49 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, allCommodities, foodstuffs, textiles, woodLumberAndRelatedProducts, pulpPaperAndRelatedProducts and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCorporateGoodsPriceIndexPrewarBasePriceIndex(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCorporateGoodsPriceIndexPrewarBasePriceIndex!]
+
+	"""
+	Retail Prices of Principal Items in Ku-area of Tokyo. Table 13-3 of the Tokyo Statistical Yearbook of 2024, 13-3 東京都区部の主要品目小売価格, which has
+	59 rows. Each row has row, its number in the table, and the columns of the table, such as
+	itemJapanese, item, classificationJapanese, classification, classification1Japanese, classification1 and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "itemJapanese", order: DESC, limit: 3 returns the three rows with the highest itemJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoRetailPricesOfPrincipalItemsInKuAreaOfTokyo(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoRetailPricesOfPrincipalItemsInKuAreaOfTokyo!]
+
+	"""
+	Changes in Average Posted Land Prices (Residential Land). Table 13-4 of the Tokyo Statistical Yearbook of 2024, 13-4 地価公示の平均価格の推移（住宅地）, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as year2017, year2018, year2019, year2020, year2021, year2022 and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "year2017", order: DESC, limit: 3 returns the three wards with the highest
+	year2017. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoResidentialLandPricesByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoResidentialLandPricesByDistrict!]
+
+	"""
+	Changes in Average Posted Land Prices (Commercial Land). Table 13-5 of the Tokyo Statistical Yearbook of 2024, 13-5 地価公示の平均価格の推移（商業地）, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as year2017, year2018, year2019, year2020, year2021, year2022 and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "year2017", order: DESC, limit: 3 returns the three wards with the highest
+	year2017. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoCommercialLandPricesByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCommercialLandPricesByDistrict!]
+
+}
+
+"One row of table 13-1 of the Tokyo Statistical Yearbook of 2024: Consumer Price Index in Ku-area of Tokyo."
+type TokyoConsumerPriceIndexInKuAreaOfTokyo {
+	"The number of the row in the table, from 1."
+	row: Int
+	"年次及び種類"
+	yearAndKindJapanese: String
+	"Year and kind"
+	yearAndKind: String
+	"月次"
+	monthJapanese: Int
+	"Month"
+	month: String
+	"総合 All items 1)"
+	allItems: Float
+	"総合 All items 1)／生鮮食品を除く総合 All items， less fresh food"
+	allItemsAllItemsLessFreshFood: Float
+	"総合 All items 1)／持家の帰属家賃を除く総合 All items， less imputed rent"
+	allItemsAllItemsLessImputedRent: Float
+	"食料 Food"
+	food: Float
+	"食料 Food／生鮮食品 Fresh food 2)"
+	foodFreshFood: Float
+	"食料 Food／穀類 Cereals"
+	foodCereals: Float
+	"食料 Food／魚介類 Fish & seafood"
+	foodFishSeafood: Float
+	"食料 Food／魚介類 Fish & seafood／(うち)生鮮魚介 (of which) Fresh fish & seafood"
+	foodFishSeafoodOfWhichFreshFishSeafood: Float
+	"食料 Food／肉類 Meats"
+	foodMeats: Float
+	"食料 Food／乳卵類 Dairy products & eggs"
+	foodDairyProductsEggs: Float
+	"食料 Food／野菜・海藻 Vegetables & seaweeds"
+	foodVegetablesSeaweeds: Float
+	"食料 Food／野菜・海藻 Vegetables & seaweeds／(うち)生鮮野菜 (of which) Fresh vegetables"
+	foodVegetablesSeaweedsOfWhichFreshVegetables: Float
+	"食料 Food／果物 Fruits"
+	foodFruits: Float
+	"食料 Food／果物 Fruits／(うち)生鮮果物 (of which) Fresh fruits"
+	foodFruitsOfWhichFreshFruits: Float
+	"食料 Food／油脂・調味料 Oils， fats & seasonings"
+	foodOilsFatsSeasonings: Float
+	"食料 Food／菓子類 Cakes & candies"
+	foodCakesCandies: Float
+	"食料 Food／調理食品 Cooked food"
+	foodCookedFood: Float
+	"食料 Food／飲料 Beverages"
+	foodBeverages: Float
+	"食料 Food／酒類 Alcoholic beverages"
+	foodAlcoholicBeverages: Float
+	"食料 Food／外食 Meals outside the home"
+	foodMealsOutsideTheHome: Float
+	"住居 Housing 1)"
+	housing: Float
+	"住居 Housing／持家の帰属家賃を除く住居 Housing， less imputed rent 1)"
+	housingHousingLessImputedRent: Float
+	"住居 Housing／家賃 Rent 1)"
+	housingRent: Float
+	"住居 Housing／家賃 Rent／持家の帰属家賃を除く家賃 Rent， less imputed rent 1)"
+	housingRentRentLessImputedRent: Float
+	"住居 Housing／設備修繕・維持 Repairs & maintenance 1)"
+	housingRepairsMaintenance: Float
+	"光熱・水道 Fuel， light & water charges"
+	fuelLightWaterCharges: Float
+	"光熱・水道 Fuel， light & water charges／電気代 Electricity"
+	fuelLightWaterChargesElectricity: Float
+	"光熱・水道 Fuel， light & water charges／ガス代 Gas"
+	fuelLightWaterChargesGas: Float
+	"光熱・水道 Fuel， light & water charges／他の光熱 Other fuel & light"
+	fuelLightWaterChargesOtherFuelLight: Float
+	"光熱・水道 Fuel， light & water charges／上下水道料 Water & sewerage charges"
+	fuelLightWaterChargesWaterSewerageCharges: Float
+	"家具・家事用品 Furniture & household utensils"
+	furnitureHouseholdUtensils: Float
+	"家具・家事用品 Furniture & household utensils／家庭用耐久財 Household durable goods"
+	furnitureHouseholdUtensilsHouseholdDurableGoods: Float
+	"家具・家事用品 Furniture & household utensils／室内装備品 Interior furnishings"
+	furnitureHouseholdUtensilsInteriorFurnishings: Float
+	"家具・家事用品 Furniture & household utensils／寝具類 Bedding"
+	furnitureHouseholdUtensilsBedding: Float
+	"家具・家事用品 Furniture & household utensils／家事雑貨 Domestic utensils"
+	furnitureHouseholdUtensilsDomesticUtensils: Float
+	"家具・家事用品 Furniture & household utensils／家事用消耗品 Domestic non-durable goods"
+	furnitureHouseholdUtensilsDomesticNonDurableGoods: Float
+	"家具・家事用品 Furniture & household utensils／家事サービス Domestic services"
+	furnitureHouseholdUtensilsDomesticServices: Float
+	"被服及び履物 Clothes & footwear"
+	clothesFootwear: Float
+	"被服及び履物 Clothes & footwear／衣料 Clothes"
+	clothesFootwearClothes: Float
+	"被服及び履物 Clothes & footwear／衣料 Clothes／和服 Japanese clothing"
+	clothesFootwearClothesJapaneseClothing: Float
+	"被服及び履物 Clothes & footwear／衣料 Clothes／洋服 Clothing"
+	clothesFootwearClothesClothing: Float
+	"被服及び履物 Clothes & footwear／シャツ・セーター・下着類 Shirts， sweaters & underwear"
+	clothesFootwearShirtsSweatersUnderwear: Float
+	"被服及び履物 Clothes & footwear／シャツ・セーター・下着類 Shirts， sweaters & underwear／シャツ・セーター類 Shirts & sweaters"
+	clothesFootwearShirtsSweatersUnderwearShirtsSweaters: Float
+	"被服及び履物 Clothes & footwear／シャツ・セーター・下着類 Shirts， sweaters & underwear／下着類 Underwear"
+	clothesFootwearShirtsSweatersUnderwearUnderwear: Float
+	"被服及び履物 Clothes & footwear／履物類 Footwear"
+	clothesFootwearFootwear: Float
+	"被服及び履物 Clothes & footwear／他の被服類 Other clothing"
+	clothesFootwearOtherClothing: Float
+	"被服及び履物 Clothes & footwear／被服関連サｰビス Services related to clothing"
+	clothesFootwearServicesRelatedToClothing: Float
+	"保健医療 Medical care"
+	medicalCare: Float
+	"保健医療 Medical care／医薬品・健康保持用摂取品 Medicines & health fortification"
+	medicalCareMedicinesHealthFortification: Float
+	"保健医療 Medical care／保健医療用品・器具 Medical supplies & appliances"
+	medicalCareMedicalSuppliesAppliances: Float
+	"保健医療 Medical care／保健医療サービス Medical services"
+	medicalCareMedicalServices: Float
+	"交通・通信 Transportation & communication"
+	transportationCommunication: Float
+	"交通・通信 Transportation & communication／交通 Public transportation"
+	transportationCommunicationPublicTransportation: Float
+	"交通・通信 Transportation & communication／自動車等関係費 Private transportation"
+	transportationCommunicationPrivateTransportation: Float
+	"交通・通信 Transportation & communication／通信 Communication"
+	transportationCommunicationCommunication: Float
+	"教育 Education"
+	education: Float
+	"教育 Education／授業料等 School fees"
+	educationSchoolFees: Float
+	"教育 Education／教科書・学習参考教材 School textbooks & reference books for study"
+	educationSchoolTextbooksReferenceBooksForStudy: Float
+	"教育 Education／補習教育 Tutorial fees"
+	educationTutorialFees: Float
+	"教養娯楽 Culture & recreation"
+	cultureRecreation: Float
+	"教養娯楽 Culture & recreation／教養娯楽用耐久財 Recreational durable goods"
+	cultureRecreationRecreationalDurableGoods: Float
+	"教養娯楽 Culture & recreation／教養娯楽用品 Recreational goods"
+	cultureRecreationRecreationalGoods: Float
+	"教養娯楽 Culture & recreation／書籍・他の印刷物 Books & other reading materials"
+	cultureRecreationBooksOtherReadingMaterials: Float
+	"教養娯楽 Culture & recreation／教養娯楽サービス Recreational services"
+	cultureRecreationRecreationalServices: Float
+	"諸雑費 Miscellaneous"
+	miscellaneous: Float
+	"諸雑費 Miscellaneous／理美容サービス Personal care services"
+	miscellaneousPersonalCareServices: Float
+	"諸雑費 Miscellaneous／理美容用品 Toilet articles"
+	miscellaneousToiletArticles: Float
+	"諸雑費 Miscellaneous／身の回り用品 Personal effects"
+	miscellaneousPersonalEffects: Float
+	"諸雑費 Miscellaneous／たばこ Tobacco"
+	miscellaneousTobacco: Float
+	"諸雑費 Miscellaneous／他の諸雑費 Other miscellaneous"
+	miscellaneousOtherMiscellaneous: Float
+}
+
+"One row of table 13-2 (1) of the Tokyo Statistical Yearbook of 2024: Corporate Goods Price Index (Japan), (1) Producer Price Index."
+type TokyoCorporateGoodsPriceIndexProducerPriceIndex {
+	"The number of the row in the table, from 1."
+	row: Int
+	"年次及び種類"
+	yearAvAndKindJapanese: String
+	"Year(Av.) and kind"
+	yearAvAndKind: String
+	"総平均 All commodities"
+	allCommodities: Float
+	"工業製品 Manufacturing industry products"
+	manufacturingIndustryProducts: Float
+	"農林水産物 Agriculture， forestry and fishery products"
+	agricultureForestryAndFisheryProducts: Float
+	"鉱産物 Minerals"
+	minerals: Float
+	"電力・都市ガス・水道 Electric power， gas and water"
+	electricPowerGasAndWater: Float
+	"スクラップ類 Scrap and waste"
+	scrapAndWaste: Float
+}
+
+"One row of table 13-2 (2) of the Tokyo Statistical Yearbook of 2024: Corporate Goods Price Index (Japan), (2) Export Price Index."
+type TokyoCorporateGoodsPriceIndexExportPriceIndex {
+	"The number of the row in the table, from 1."
+	row: Int
+	"年次及び種類"
+	yearAvAndKindJapanese: String
+	"Year(Av.) and kind"
+	yearAvAndKind: String
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"総平均 All commodities"
+	allCommodities: Float
+	"繊維品 Textiles"
+	textiles: Float
+	"化学製品 Chemicals and related products"
+	chemicalsAndRelatedProducts: Float
+	"金属・同製品 Metals and related products"
+	metalsAndRelatedProducts: Float
+	"はん用・生産用・業務用機器 General purpose， production and business oriented machinery"
+	generalPurposeProductionAndBusinessOrientedMachinery: Float
+	"電気・電子機器 Electric and electronic products"
+	electricAndElectronicProducts: Float
+	"輸送用機器 Transportation equipment"
+	transportationEquipment: Float
+	"その他産品・製品 Other primary products and manufactured goods"
+	otherPrimaryProductsAndManufacturedGoods: Float
+}
+
+"One row of table 13-2 (3) of the Tokyo Statistical Yearbook of 2024: Corporate Goods Price Index (Japan), (3) Import Price Index."
+type TokyoCorporateGoodsPriceIndexImportPriceIndex {
+	"The number of the row in the table, from 1."
+	row: Int
+	"年次及び種類"
+	yearAvAndKindJapanese: String
+	"Year(Av.) and kind"
+	yearAvAndKind: String
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"総平均 All commodities"
+	allCommodities: Float
+	"繊維品 Textiles"
+	textiles: Float
+	"化学製品 Chemicals and related products"
+	chemicalsAndRelatedProducts: Float
+	"金属・同製品 Metals and related products"
+	metalsAndRelatedProducts: Float
+	"はん用・生産用・業務用機器 General purpose， production and business oriented machinery"
+	generalPurposeProductionAndBusinessOrientedMachinery: Float
+	"電気・電子機器 Electric and electronic products"
+	electricAndElectronicProducts: Float
+	"輸送用機器 Transportation equipment"
+	transportationEquipment: Float
+	"飲食料品・食料用農水産物 Beverages and foods and agriculture products for food"
+	beveragesAndFoodsAndAgricultureProductsForFood: Float
+	"木材・木製品・林産物 Lumber and wood products and forest products"
+	lumberAndWoodProductsAndForestProducts: Float
+	"石油・石炭・天然ガス Petroleum， coal and natural gas"
+	petroleumCoalAndNaturalGas: Float
+	"その他産品・製品 Other primary products and manufactured goods"
+	otherPrimaryProductsAndManufacturedGoods: Float
+}
+
+"One row of table 13-2 (4) of the Tokyo Statistical Yearbook of 2024: Corporate Goods Price Index (Japan), (4) Prewar Base Price Index （Indexes by Groups)."
+type TokyoCorporateGoodsPriceIndexPrewarBasePriceIndex {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"総平均 All commodities"
+	allCommodities: Float
+	"食料品 Foodstuffs"
+	foodstuffs: Float
+	"繊維品 Textiles"
+	textiles: Float
+	"木材・同製品 Wood， lumber and related products"
+	woodLumberAndRelatedProducts: Float
+	"パルプ・紙・同製品 Pulp， paper and related products"
+	pulpPaperAndRelatedProducts: Float
+	"化学製品 Chemicals and related products"
+	chemicalsAndRelatedProducts: Float
+	"石油・石炭・同製品 Petroleum， coal and related products"
+	petroleumCoalAndRelatedProducts: Float
+	"窯業・土石製品 Ceramic， stone and clay products"
+	ceramicStoneAndClayProducts: Float
+	"鉄鋼 Iron and steel"
+	ironAndSteel: Float
+	"非鉄金属 Nonferrous metals"
+	nonferrousMetals: Float
+	"金属製品 Metal products"
+	metalProducts: Float
+	"機械器具 Machinery and equipment"
+	machineryAndEquipment: Float
+	"雑品 Miscellaneous goods 1)"
+	miscellaneousGoods: Float
+}
+
+"One row of table 13-3 of the Tokyo Statistical Yearbook of 2024: Retail Prices of Principal Items in Ku-area of Tokyo."
+type TokyoRetailPricesOfPrincipalItemsInKuAreaOfTokyo {
+	"The number of the row in the table, from 1."
+	row: Int
+	"品目"
+	itemJapanese: String
+	"Item"
+	item: String
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"区分1"
+	classification1Japanese: String
+	"Classification1"
+	classification1: String
+	"銘柄"
+	specificationJapanese: String
+	"Specification"
+	specification: String
+	"単位"
+	unitJapanese: String
+	"Unit"
+	unit: String
+	"マーク Mark"
+	mark: String
+	"令和6年平均 2024 Av."
+	n2024Av: Int
+	"1月 Jan."
+	jan: String
+	"2月 Feb."
+	feb: String
+	"3月 Mar."
+	mar: String
+	"4月 Apr."
+	apr: String
+	"5月 May"
+	may: String
+	"6月 June"
+	june: String
+	"7月 July"
+	july: String
+	"8月 Aug."
+	aug: String
+	"9月 Sept."
+	sept: String
+	"10月 Oct."
+	oct: String
+	"11月 Nov."
+	nov: String
+	"12月 Dec."
+	dec: String
+}
+
+"One row of table 13-4 of the Tokyo Statistical Yearbook of 2024: Changes in Average Posted Land Prices (Residential Land)."
+type TokyoResidentialLandPricesByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"平成29年 2017"
+	year2017: Int
+	"平成30年 2018"
+	year2018: Int
+	"平成31年 2019"
+	year2019: Int
+	"令和2年 2020"
+	year2020: Int
+	"令和3年 2021"
+	year2021: Int
+	"令和4年 2022"
+	year2022: Int
+	"令和5年 2023"
+	year2023: Int
+	"令和6年 2024"
+	year2024: Int
+}
+
+"One row of table 13-5 of the Tokyo Statistical Yearbook of 2024: Changes in Average Posted Land Prices (Commercial Land)."
+type TokyoCommercialLandPricesByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"平成29年 2017"
+	year2017: Int
+	"平成30年 2018"
+	year2018: Int
+	"平成31年 2019"
+	year2019: Int
+	"令和2年 2020"
+	year2020: Int
+	"令和3年 2021"
+	year2021: Int
+	"令和4年 2022"
+	year2022: Int
+	"令和5年 2023"
+	year2023: Int
+	"令和6年 2024"
+	year2024: Int
+}

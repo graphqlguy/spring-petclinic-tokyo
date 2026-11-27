@@ -1,0 +1,506 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 9. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Number of Farm Households and Size of Cultivated Area of Farm Management Entities by District. Table 9-1 of the Tokyo Statistical Yearbook of 2024, 9-1 地域別農家数及び農業経営体の経営耕地面積, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as farmHouseholdsTotal, farmHouseholdsNonCommercialFarmHouseholds, farmHouseholdsCommercialFarmHouseholds, farmManagementEntityManagedCultivatedLandAreaPaddyFieldsNumberOfManagementEntities, farmManagementEntityManagedCultivatedLandAreaPaddyFieldsPlantedArea, farmManagementEntityManagedCultivatedLandAreaFieldsExcludingOrchardsNumberOfManagementEntities and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "farmHouseholdsTotal", order: DESC, limit: 3 returns the three wards with the highest
+	farmHouseholdsTotal. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoFarmsByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoFarmsByDistrict!]
+
+	"""
+	Management Entities by District and Produce Selling Price. Table 9-2 of the Tokyo Statistical Yearbook of 2024, 9-2 地域、 農産物販売金額規模別経営体数, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as farmManagementEntitySellingPriceOfProduceTotal, farmManagementEntitySellingPriceOfProduceNotForSale, farmManagementEntitySellingPriceOfProduceUnder0_5MilYen, farmManagementEntitySellingPriceOfProduce0_5MilYenUnder1MilYen, farmManagementEntitySellingPriceOfProduce1MilYenUnder3MilYen, farmManagementEntitySellingPriceOfProduce3MilYenUnder5MilYen and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "farmManagementEntitySellingPriceOfProduceTotal", order: DESC, limit: 3 returns the three wards with the highest
+	farmManagementEntitySellingPriceOfProduceTotal. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoFarmsBySalesAndDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoFarmsBySalesAndDistrict!]
+
+	"""
+	Core Farmers ( Privately Managed Farms ) by District, Age, and Gender. Table 9-3 of the Tokyo Statistical Yearbook of 2024, 9-3 地域、 年齢及び男女別基幹的農業従事者数 （個人経営体）, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as totalTotal, totalMale, totalFemale, n15_19yearsOldTotal, n15_19yearsOldMale, n15_19yearsOldFemale and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "totalTotal", order: DESC, limit: 3 returns the three wards with the highest
+	totalTotal. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoFarmWorkersByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoFarmWorkersByDistrict!]
+
+	"""
+	Current Forest Area by Type of Ownership and District. Table 9-4 of the Tokyo Statistical Yearbook of 2024, 9-4 地域、所有形態別現況森林面積, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as year, total, nationalForestTotal, nationalForestForestryAgency, nationalForestOtherGovernmentAgencies, nonNationalForestsTotal and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "year", order: DESC, limit: 3 returns the three wards with the highest
+	year. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoCurrentForestAreaByTypeOfOwnershipAndDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCurrentForestAreaByTypeOfOwnershipAndDistrict!]
+
+	"""
+	Fishery Management Entities. Table 9-5 of the Tokyo Statistical Yearbook of 2024, 9-5 漁業経営体数, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as year, total, individualManagement, companies, fisheryCooperatives, others.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "year", order: DESC, limit: 3 returns the three wards with the highest
+	year. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoFisheryManagementEntities(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoFisheryManagementEntities!]
+
+	"""
+	Fishery Workers. Table 9-6 of the Tokyo Statistical Yearbook of 2024, 9-6 漁業就業者数, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as year, total, maleTotal, male15_24yearsOld, male25_39yearsOld, male40_59yearsOld and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "year", order: DESC, limit: 3 returns the three wards with the highest
+	year. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoFisheryWorkers(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoFisheryWorkers!]
+
+	"""
+	Catches(Quantity) by Sea Region. Table 9-7 of the Tokyo Statistical Yearbook of 2024, 9-7 海区別生産量, which has
+	75 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, seaRegionJapanese, seaRegion, classificationJapanese, classification, classification1Japanese and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCatchesQuantityBySeaRegion(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCatchesQuantityBySeaRegion!]
+
+	"""
+	Catches(Value) by Sea Region. Table 9-8 of the Tokyo Statistical Yearbook of 2024, 9-8 海区別生産金額, which has
+	75 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, seaRegionJapanese, seaRegion, classificationJapanese, classification, classification1Japanese and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCatchesBySeaRegion(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCatchesBySeaRegion!]
+
+}
+
+"One row of table 9-1 of the Tokyo Statistical Yearbook of 2024: Number of Farm Households and Size of Cultivated Area of Farm Management Entities by District."
+type TokyoFarmsByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"農家数 Farm households／総数 Total"
+	farmHouseholdsTotal: Int
+	"農家数 Farm households／自給的農家数 Non-commercial farm households"
+	farmHouseholdsNonCommercialFarmHouseholds: Int
+	"農家数 Farm households／販売農家数 Commercial farm households"
+	farmHouseholdsCommercialFarmHouseholds: Int
+	"農業経営体 Farm management entity／経営耕地面積 Managed cultivated land area／田 Paddy-fields／経営体数 Number of management entities"
+	farmManagementEntityManagedCultivatedLandAreaPaddyFieldsNumberOfManagementEntities: Int
+	"農業経営体 Farm management entity／経営耕地面積 Managed cultivated land area／田 Paddy-fields／面積 Planted area"
+	farmManagementEntityManagedCultivatedLandAreaPaddyFieldsPlantedArea: Int
+	"農業経営体 Farm management entity／経営耕地面積 Managed cultivated land area／畑(樹園地を除く) Fields (Excluding orchards)／経営体数 Number of management entities"
+	farmManagementEntityManagedCultivatedLandAreaFieldsExcludingOrchardsNumberOfManagementEntities: Int
+	"農業経営体 Farm management entity／経営耕地面積 Managed cultivated land area／畑(樹園地を除く) Fields (Excluding orchards)／面積 Planted area"
+	farmManagementEntityManagedCultivatedLandAreaFieldsExcludingOrchardsPlantedArea: Int
+	"農業経営体 Farm management entity／経営耕地面積 Managed cultivated land area／樹園地 Orchards／経営体数 Number of management entities"
+	farmManagementEntityManagedCultivatedLandAreaOrchardsNumberOfManagementEntities: Int
+	"農業経営体 Farm management entity／経営耕地面積 Managed cultivated land area／樹園地 Orchards／面積 Planted area"
+	farmManagementEntityManagedCultivatedLandAreaOrchardsPlantedArea: Int
+}
+
+"One row of table 9-2 of the Tokyo Statistical Yearbook of 2024: Management Entities by District and Produce Selling Price."
+type TokyoFarmsBySalesAndDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／総数 Total"
+	farmManagementEntitySellingPriceOfProduceTotal: Int
+	"農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／販売なし Not for sale"
+	farmManagementEntitySellingPriceOfProduceNotForSale: Int
+	"農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／50万円未満 Under 0.5 mil. yen"
+	farmManagementEntitySellingPriceOfProduceUnder0_5MilYen: Int
+	"農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／50万円～100万円未満 0.5 mil. yen - Under 1 mil. yen"
+	farmManagementEntitySellingPriceOfProduce0_5MilYenUnder1MilYen: Int
+	"農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／100万円～300万円未満 1 mil. yen - Under 3 mil. yen"
+	farmManagementEntitySellingPriceOfProduce1MilYenUnder3MilYen: Int
+	"農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／300万円～500万円未満 3 mil. yen - Under 5 mil. yen"
+	farmManagementEntitySellingPriceOfProduce3MilYenUnder5MilYen: Int
+	"農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／500万円～1000万円未満 5 mil. yen - Under 10 mil. yen"
+	farmManagementEntitySellingPriceOfProduce5MilYenUnder10MilYen: Int
+	"農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／1000万円～3000万円未満 10 mil. yen - Under 30 mil. yen"
+	farmManagementEntitySellingPriceOfProduce10MilYenUnder30MilYen: Int
+	"農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／3000万円～5000万円未満 30 mil. yen - Under 50 mil. yen"
+	farmManagementEntitySellingPriceOfProduce30MilYenUnder50MilYen: Int
+	"農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／5000万円～1億円未満 50 mil. yen - Under 100 mil. yen"
+	farmManagementEntitySellingPriceOfProduce50MilYenUnder100MilYen: Int
+	"農業経営体 Farm management entity／農産物販売金額規模別 Selling price of produce／1億以上 100 mil. yen and over"
+	farmManagementEntitySellingPriceOfProduce100MilYenAndOver: Int
+}
+
+"One row of table 9-3 of the Tokyo Statistical Yearbook of 2024: Core Farmers ( Privately Managed Farms ) by District, Age, and Gender."
+type TokyoFarmWorkersByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"総数 Total／計 Total"
+	totalTotal: Int
+	"総数 Total／男 Male"
+	totalMale: Int
+	"総数 Total／女 Female"
+	totalFemale: Int
+	"15歳～19歳 15-19years old／計 Total"
+	n15_19yearsOldTotal: Int
+	"15歳～19歳 15-19years old／男 Male"
+	n15_19yearsOldMale: Int
+	"15歳～19歳 15-19years old／女 Female"
+	n15_19yearsOldFemale: Int
+	"20歳～24歳 20-24years old／計 Total"
+	n20_24yearsOldTotal: Int
+	"20歳～24歳 20-24years old／男 Male"
+	n20_24yearsOldMale: Int
+	"20歳～24歳 20-24years old／女 Female"
+	n20_24yearsOldFemale: Int
+	"25歳～29歳 25-29years old／計 Total"
+	n25_29yearsOldTotal: Int
+	"25歳～29歳 25-29years old／男 Male"
+	n25_29yearsOldMale: Int
+	"25歳～29歳 25-29years old／女 Female"
+	n25_29yearsOldFemale: Int
+	"30歳～34歳 30-34years old／計 Total"
+	n30_34yearsOldTotal: Int
+	"30歳～34歳 30-34years old／男 Male"
+	n30_34yearsOldMale: Int
+	"30歳～34歳 30-34years old／女 Female"
+	n30_34yearsOldFemale: Int
+	"35歳～39歳 35-39years old／計 Total"
+	n35_39yearsOldTotal: Int
+	"35歳～39歳 35-39years old／男 Male"
+	n35_39yearsOldMale: Int
+	"35歳～39歳 35-39years old／女 Female"
+	n35_39yearsOldFemale: Int
+	"40歳～44歳 40-44years old／計 Total"
+	n40_44yearsOldTotal: Int
+	"40歳～44歳 40-44years old／男 Male"
+	n40_44yearsOldMale: Int
+	"40歳～44歳 40-44years old／女 Female"
+	n40_44yearsOldFemale: Int
+	"45歳～49歳 45-49years old／計 Total"
+	n45_49yearsOldTotal: Int
+	"45歳～49歳 45-49years old／男 Male"
+	n45_49yearsOldMale: Int
+	"45歳～49歳 45-49years old／女 Female"
+	n45_49yearsOldFemale: Int
+	"50歳～54歳 50-54years old／計 Total"
+	n50_54yearsOldTotal: Int
+	"50歳～54歳 50-54years old／男 Male"
+	n50_54yearsOldMale: Int
+	"50歳～54歳 50-54years old／女 Female"
+	n50_54yearsOldFemale: Int
+	"55歳～59歳 55-59years old／計 Total"
+	n55_59yearsOldTotal: Int
+	"55歳～59歳 55-59years old／男 Male"
+	n55_59yearsOldMale: Int
+	"55歳～59歳 55-59years old／女 Female"
+	n55_59yearsOldFemale: Int
+	"60歳～64歳 60-64years old／計 Total"
+	n60_64yearsOldTotal: Int
+	"60歳～64歳 60-64years old／男 Male"
+	n60_64yearsOldMale: Int
+	"60歳～64歳 60-64years old／女 Female"
+	n60_64yearsOldFemale: Int
+	"65歳～69歳 65-69years old／計 Total"
+	n65_69yearsOldTotal: Int
+	"65歳～69歳 65-69years old／男 Male"
+	n65_69yearsOldMale: Int
+	"65歳～69歳 65-69years old／女 Female"
+	n65_69yearsOldFemale: Int
+	"70歳～74歳 70-74years old／計 Total"
+	n70_74yearsOldTotal: Int
+	"70歳～74歳 70-74years old／男 Male"
+	n70_74yearsOldMale: Int
+	"70歳～74歳 70-74years old／女 Female"
+	n70_74yearsOldFemale: Int
+	"75歳～79歳 75-79years old／計 Total"
+	n75_79yearsOldTotal: Int
+	"75歳～79歳 75-79years old／男 Male"
+	n75_79yearsOldMale: Int
+	"75歳～79歳 75-79years old／女 Female"
+	n75_79yearsOldFemale: Int
+	"80歳～84歳 80-84years old／計 Total"
+	n80_84yearsOldTotal: Int
+	"80歳～84歳 80-84years old／男 Male"
+	n80_84yearsOldMale: Int
+	"80歳～84歳 80-84years old／女 Female"
+	n80_84yearsOldFemale: Int
+	"85歳以上 85years old and over／計 Total"
+	n85yearsOldAndOverTotal: Int
+	"85歳以上 85years old and over／男 Male"
+	n85yearsOldAndOverMale: Int
+	"85歳以上 85years old and over／女 Female"
+	n85yearsOldAndOverFemale: Int
+}
+
+"One row of table 9-4 of the Tokyo Statistical Yearbook of 2024: Current Forest Area by Type of Ownership and District."
+type TokyoCurrentForestAreaByTypeOfOwnershipAndDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"A mark the yearbook puts on a row to point to a note."
+	mark: String
+	"Year"
+	year: Int
+	"総数 Total"
+	total: Int
+	"国有 National forest／計 Total"
+	nationalForestTotal: Int
+	"国有 National forest／林野庁 Forestry Agency"
+	nationalForestForestryAgency: Int
+	"国有 National forest／その他官庁 Other government agencies"
+	nationalForestOtherGovernmentAgencies: Int
+	"民有 Non-national forests／計 Total"
+	nonNationalForestsTotal: Int
+	"民有 Non-national forests／独立行政法人等 Incorporated administrative agency 1)"
+	nonNationalForestsIncorporatedAdministrativeAgency: Int
+	"民有 Non-national forests／公有 Publicly owned／都道府県 Prefecture"
+	nonNationalForestsPubliclyOwnedPrefecture: Int
+	"民有 Non-national forests／公有 Publicly owned／森林整備法人 Forest improvement corporation"
+	nonNationalForestsPubliclyOwnedForestImprovementCorporation: Int
+	"民有 Non-national forests／公有 Publicly owned／市区町村 Cities， wards， towns and villages"
+	nonNationalForestsPubliclyOwnedCitiesWardsTownsAndVillages: Int
+	"民有 Non-national forests／公有 Publicly owned／財産区 Property wards"
+	nonNationalForestsPubliclyOwnedPropertyWards: Int
+	"民有 Non-national forests／私有 Privately owned"
+	nonNationalForestsPrivatelyOwned: Int
+}
+
+"One row of table 9-5 of the Tokyo Statistical Yearbook of 2024: Fishery Management Entities."
+type TokyoFisheryManagementEntities {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Year"
+	year: Int
+	"総数 Total"
+	total: Int
+	"個人 Individual management"
+	individualManagement: Int
+	"会社 Companies"
+	companies: Int
+	"漁業協同組合 Fishery cooperatives"
+	fisheryCooperatives: Int
+	"その他 Others"
+	others: Int
+}
+
+"One row of table 9-6 of the Tokyo Statistical Yearbook of 2024: Fishery Workers."
+type TokyoFisheryWorkers {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Year"
+	year: Int
+	"総数 Total"
+	total: Int
+	"男 Male／計 Total"
+	maleTotal: Int
+	"男 Male／15～24歳 15-24years old"
+	male15_24yearsOld: Int
+	"男 Male／25～39歳 25-39years old"
+	male25_39yearsOld: Int
+	"男 Male／40～59歳 40-59years old"
+	male40_59yearsOld: Int
+	"男 Male／60～64歳 60-64years old"
+	male60_64yearsOld: Int
+	"男 Male／65歳以上 65 years old and over"
+	male65YearsOldAndOver: Int
+	"女 Female"
+	female: Int
+}
+
+"One row of table 9-7 of the Tokyo Statistical Yearbook of 2024: Catches(Quantity) by Sea Region."
+type TokyoCatchesQuantityBySeaRegion {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"海区"
+	seaRegionJapanese: String
+	"Sea region"
+	seaRegion: String
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"区分1"
+	classification1Japanese: String
+	"Classification1"
+	classification1: String
+	"生産量 Quantity"
+	quantity: Int
+}
+
+"One row of table 9-8 of the Tokyo Statistical Yearbook of 2024: Catches(Value) by Sea Region."
+type TokyoCatchesBySeaRegion {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"海区"
+	seaRegionJapanese: String
+	"Sea region"
+	seaRegion: String
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"区分1"
+	classification1Japanese: String
+	"Classification1"
+	classification1: String
+	"生産金額 Value"
+	value: Int
+}

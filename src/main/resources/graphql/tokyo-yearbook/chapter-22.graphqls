@@ -1,0 +1,564 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 22. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Number of Registered Voters. Table 22-1 of the Tokyo Statistical Yearbook of 2024, 22-1 選挙人名簿登録者数, which has
+	75 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, level, districtCode, districtJapanese, district, total and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNumberOfRegisteredVoters(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNumberOfRegisteredVoters!]
+
+	"""
+	Acceptance and Disposal of Petitions by Tokyo Metropolitan Assembly Committee. Table 22-3 of the Tokyo Statistical Yearbook of 2024, 22-3 都議会委員会別請願及び陳情件数, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, receivedTotal, receivedGeneralAffairs, receivedFinance, receivedEducation, receivedUrbanDevelopment and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoMetropolitanAssemblyPetitionsByCommittee(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoMetropolitanAssemblyPetitionsByCommittee!]
+
+	"""
+	Members of the Tokyo Metropolitan Assembly by Electoral District and Affiliated Party. Table 22-4 of the Tokyo Statistical Yearbook of 2024, 22-4 選挙区、会派別都議会議員数, which has
+	45 rows. Each row has row, its number in the table, and the columns of the table, such as
+	level, districtCode, votingDistrictJapanese, votingDistrict, mark, fixedNumber and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "level", order: DESC, limit: 3 returns the three rows with the highest level.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoMembersOfTheTokyoMetropolitanAssemblyByElectoralDistrictAndAffiliatedParty(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoMembersOfTheTokyoMetropolitanAssemblyByElectoralDistrictAndAffiliatedParty!]
+
+	"""
+	Government Employees, (1) Tokyo Metropolitan Government. Table 22-5 (1) of the Tokyo Statistical Yearbook of 2024, 22-5 職員数 (1) 都, which has
+	33 rows. Each row has row, its number in the table, and the columns of the table, such as
+	level, sectionJapanese, section, total, administrativeEmployees, technicallySkilledEmployees and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "level", order: DESC, limit: 3 returns the three rows with the highest level.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoGovernmentEmployeesTokyoMetropolitanGovernment(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoGovernmentEmployeesTokyoMetropolitanGovernment!]
+
+	"""
+	Government Employees, (2) Ku. Table 22-5 (2) of the Tokyo Statistical Yearbook of 2024, 22-5 職員数 (2) 区, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as total, generalAdministrativeServices, taxServices, physiciansAndDentists, pharmacistsAndMedicalTechniciansIncludesNutritionists, nursingAndPublicHealthServices and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "total", order: DESC, limit: 3 returns the three wards with the highest
+	total. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoWardStaffByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoWardStaffByDistrict!]
+
+	"""
+	Government Employees, (3) Shi. Table 22-5 (3) of the Tokyo Statistical Yearbook of 2024, 22-5 職員数 (3) 市, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as total, generalAdministrativeServices, taxServices, maritimeServices, physiciansAndDentists, pharmacistsAndMedicalTechniciansIncludesNutritionists and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "total", order: DESC, limit: 3 returns the three wards with the highest
+	total. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoGovernmentEmployeesShi(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoGovernmentEmployeesShi!]
+
+	"""
+	Government Employees, (4) Machi and Mura. Table 22-5 (4) of the Tokyo Statistical Yearbook of 2024, 22-5 職員数 (4) 町村, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as total, generalAdministrativeServices, taxServices, maritimeServices, physiciansAndDentists, pharmacistsAndMedicalTechniciansIncludesNutritionists and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "total", order: DESC, limit: 3 returns the three wards with the highest
+	total. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoGovernmentEmployeesMachiAndMura(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoGovernmentEmployeesMachiAndMura!]
+
+	"""
+	Government Employees, (5) Educational Personnel. Table 22-5 (5) of the Tokyo Statistical Yearbook of 2024, 22-5 職員数 (5) 教職員, which has
+	13 rows. Each row has row, its number in the table, and the columns of the table, such as
+	schoolJapanese, school, total, teachersFullTimeTotal, teachersFullTimeMale, teachersFullTimeFemale and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "schoolJapanese", order: DESC, limit: 3 returns the three rows with the highest schoolJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoGovernmentEmployeesEducationalPersonnel(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoGovernmentEmployeesEducationalPersonnel!]
+
+	"""
+	Government Employees, (6) Police Department. Table 22-5 (6) of the Tokyo Statistical Yearbook of 2024, 22-5 職員数 (6) 警察, which has
+	1 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, total, policeOfficersTotal, policeOfficersChiefInspectorOrHigherRank, policeOfficersInspector, policeOfficersSergeant and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoGovernmentEmployeesPoliceDepartment(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoGovernmentEmployeesPoliceDepartment!]
+
+	"""
+	Government Employees, (7) Fire Department. Table 22-5 (7) of the Tokyo Statistical Yearbook of 2024, 22-5 職員数 (7) 消防, which has
+	1 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, total, uniformedPersonnelTotal, uniformedPersonnelFirstAssistantChiefOrHigherRank, uniformedPersonnelAssistantChiefsBattalionChiefs, uniformedPersonnelFireCaptain and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoGovernmentEmployeesFireDepartment(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoGovernmentEmployeesFireDepartment!]
+
+}
+
+"One row of table 22-1 of the Tokyo Statistical Yearbook of 2024: Number of Registered Voters."
+type TokyoNumberOfRegisteredVoters {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"地域階層"
+	level: Int
+	"地区コード"
+	districtCode: Int
+	"地域"
+	districtJapanese: String
+	"District"
+	district: String
+	"総数 Total"
+	total: Int
+	"男 Male"
+	male: Int
+	"女 Female"
+	female: Int
+}
+
+"One row of table 22-3 of the Tokyo Statistical Yearbook of 2024: Acceptance and Disposal of Petitions by Tokyo Metropolitan Assembly Committee."
+type TokyoMetropolitanAssemblyPetitionsByCommittee {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"受理 Received／総数 Total"
+	receivedTotal: Int
+	"受理 Received／総務 General Affairs"
+	receivedGeneralAffairs: Int
+	"受理 Received／財政 Finance"
+	receivedFinance: Int
+	"受理 Received／文教 Education"
+	receivedEducation: Int
+	"受理 Received／都市整備 Urban Development"
+	receivedUrbanDevelopment: Int
+	"受理 Received／厚生 Welfare"
+	receivedWelfare: Int
+	"受理 Received／経済・港湾 Economic Affairs， Port & Harbor"
+	receivedEconomicAffairsPortHarbor: Int
+	"受理 Received／環境・建設 Environment and Construction"
+	receivedEnvironmentAndConstruction: Int
+	"受理 Received／公営企業 Public Enterprises"
+	receivedPublicEnterprises: Int
+	"受理 Received／警察・消防 Police and Fire Fighting"
+	receivedPoliceAndFireFighting: Int
+	"受理 Received／議会運営 Rules and Administration of the Assembly"
+	receivedRulesAndAdministrationOfTheAssembly: Int
+	"処理 Disposed／総数 Total"
+	disposedTotal: Int
+	"処理 Disposed／総務 General Affairs"
+	disposedGeneralAffairs: Int
+	"処理 Disposed／財政 Finance"
+	disposedFinance: Int
+	"処理 Disposed／文教 Education"
+	disposedEducation: Int
+	"処理 Disposed／都市整備 Urban Development"
+	disposedUrbanDevelopment: Int
+	"処理 Disposed／厚生 Welfare"
+	disposedWelfare: Int
+	"処理 Disposed／経済・港湾 Economic Affairs， Port & Harbor"
+	disposedEconomicAffairsPortHarbor: Int
+	"処理 Disposed／環境・建設 Environment and Construction"
+	disposedEnvironmentAndConstruction: Int
+	"処理 Disposed／公営企業 Public Enterprises"
+	disposedPublicEnterprises: Int
+	"処理 Disposed／警察・消防 Police and Fire Fighting"
+	disposedPoliceAndFireFighting: Int
+	"処理 Disposed／議会運営 Rules and Administration of the Assembly"
+	disposedRulesAndAdministrationOfTheAssembly: Int
+	"取下げ Withdrawal"
+	withdrawal: Int
+	"審議未了 Shelved"
+	shelved: Int
+	"継続審査 Continuing"
+	continuing: Int
+}
+
+"One row of table 22-4 of the Tokyo Statistical Yearbook of 2024: Members of the Tokyo Metropolitan Assembly by Electoral District and Affiliated Party."
+type TokyoMembersOfTheTokyoMetropolitanAssemblyByElectoralDistrictAndAffiliatedParty {
+	"The number of the row in the table, from 1."
+	row: Int
+	"選挙区階層"
+	level: Int
+	"地域コード"
+	districtCode: Int
+	"選挙区"
+	votingDistrictJapanese: String
+	"Voting district"
+	votingDistrict: String
+	"マーク Mark"
+	mark: String
+	"定数 Fixed number"
+	fixedNumber: Int
+	"総数 Total"
+	total: Int
+	"会派別 By Party／東京都議会自由民主党 Liberal Democratic Party"
+	byPartyLiberalDemocraticParty: Int
+	"会派別 By Party／都民ファーストの会東京都議団 TOMIN First"
+	byPartyTominFirst: Int
+	"会派別 By Party／都議会公明党 Tokyo Komei"
+	byPartyTokyoKomei: Int
+	"会派別 By Party／日本共産党東京都議会議員団 Japanese Communist Party"
+	byPartyJapaneseCommunistParty: Int
+	"会派別 By Party／東京都議会立憲民主党 The Constitutional Democratic Party of Tokyo"
+	byPartyTheConstitutionalDemocraticPartyOfTokyo: Int
+	"会派別 By Party／ミライ会議 Meeting toward Future"
+	byPartyMeetingTowardFuture: Int
+	"会派別 By Party／地域政党自由を守る会 Freedom Empowerment Association"
+	byPartyFreedomEmpowermentAssociation: Int
+	"会派別 By Party／無所属 (東京維新の会) Tokyo Ishin"
+	byPartyTokyoIshin: Int
+	"会派別 By Party／無所属 (グリーンな東京) Green Tokyo"
+	byPartyGreenTokyo: Int
+	"会派別 By Party／無所属 (都議会生活者ネットワーク) Seikatsusha Network"
+	byPartySeikatsushaNetwork: Int
+	"会派別 By Party／無所属 (東京・品川からやさしい未来を) Tokyo Shinagawa"
+	byPartyTokyoShinagawa: Int
+	"会派別 By Party／無所属 (新時代の八王子) Renew Hachioji and Tokyo"
+	byPartyRenewHachiojiAndTokyo: Int
+}
+
+"One row of table 22-5 (1) of the Tokyo Statistical Yearbook of 2024: Government Employees, (1) Tokyo Metropolitan Government."
+type TokyoGovernmentEmployeesTokyoMetropolitanGovernment {
+	"The number of the row in the table, from 1."
+	row: Int
+	"区分階層"
+	level: Int
+	"区分"
+	sectionJapanese: String
+	"Section"
+	section: String
+	"総数 Total"
+	total: Int
+	"事務 Administrative employees"
+	administrativeEmployees: Int
+	"技術 Technically skilled employees"
+	technicallySkilledEmployees: Int
+	"医療福祉 Health and welfare employees"
+	healthAndWelfareEmployees: Int
+	"技能労務 Public field worker"
+	publicFieldWorker: Int
+}
+
+"One row of table 22-5 (2) of the Tokyo Statistical Yearbook of 2024: Government Employees, (2) Ku."
+type TokyoWardStaffByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"総数 Total"
+	total: Int
+	"一般行政職 General administrative services"
+	generalAdministrativeServices: Int
+	"税務職 Tax services"
+	taxServices: Int
+	"医師・歯科医師職 Physicians and dentists"
+	physiciansAndDentists: Int
+	"薬剤師医療技術職(栄養士含む） Pharmacists and medical technicians (includes nutritionists)"
+	pharmacistsAndMedicalTechniciansIncludesNutritionists: Int
+	"看護保健職 Nursing and public health services"
+	nursingAndPublicHealthServices: Int
+	"福祉職 Social welfare services"
+	socialWelfareServices: Int
+	"企業職 Public enterprise employees"
+	publicEnterpriseEmployees: Int
+	"技能労務職 Vocational labor"
+	vocationalLabor: Int
+	"教育職 Educational services"
+	educationalServices: Int
+	"その他教育職 Other Educational services"
+	otherEducationalServices: Int
+	"臨時職員 Temporary employees"
+	temporaryEmployees: Int
+}
+
+"One row of table 22-5 (3) of the Tokyo Statistical Yearbook of 2024: Government Employees, (3) Shi."
+type TokyoGovernmentEmployeesShi {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"総数 Total"
+	total: Int
+	"一般行政職 General administrative services"
+	generalAdministrativeServices: Int
+	"税務職 Tax services"
+	taxServices: Int
+	"海事職 Maritime services"
+	maritimeServices: Int
+	"医師・歯科医師職 Physicians and dentists"
+	physiciansAndDentists: Int
+	"薬剤師医療技術職(栄養士含む） Pharmacists and medical technicians (includes nutritionists)"
+	pharmacistsAndMedicalTechniciansIncludesNutritionists: Int
+	"看護保健職 Nursing and public health services"
+	nursingAndPublicHealthServices: Int
+	"福祉職 Social welfare services"
+	socialWelfareServices: Int
+	"消防職 Firefighting services"
+	firefightingServices: Int
+	"企業職 Public enterprise employees"
+	publicEnterpriseEmployees: Int
+	"技能労務職 Vocational labor"
+	vocationalLabor: Int
+	"教育職 Educational services"
+	educationalServices: Int
+	"臨時職員 Temporary employees"
+	temporaryEmployees: Int
+}
+
+"One row of table 22-5 (4) of the Tokyo Statistical Yearbook of 2024: Government Employees, (4) Machi and Mura."
+type TokyoGovernmentEmployeesMachiAndMura {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"総数 Total"
+	total: Int
+	"一般行政職 General administrative services"
+	generalAdministrativeServices: Int
+	"税務職 Tax services"
+	taxServices: Int
+	"海事職 Maritime services"
+	maritimeServices: Int
+	"医師・歯科医師職 Physicians and dentists"
+	physiciansAndDentists: Int
+	"薬剤師医療技術職(栄養士含む） Pharmacists and medical technicians (includes nutritionists)"
+	pharmacistsAndMedicalTechniciansIncludesNutritionists: Int
+	"看護保健職 Nursing and public health services"
+	nursingAndPublicHealthServices: Int
+	"福祉職 Social welfare services"
+	socialWelfareServices: Int
+	"消防職 Firefighting services"
+	firefightingServices: Int
+	"企業職 Public enterprise employees"
+	publicEnterpriseEmployees: Int
+	"技能労務職 Vocational labor"
+	vocationalLabor: Int
+	"教育職 Educational services"
+	educationalServices: Int
+	"臨時職員 Temporary employees"
+	temporaryEmployees: Int
+}
+
+"One row of table 22-5 (5) of the Tokyo Statistical Yearbook of 2024: Government Employees, (5) Educational Personnel."
+type TokyoGovernmentEmployeesEducationalPersonnel {
+	"The number of the row in the table, from 1."
+	row: Int
+	"学校"
+	schoolJapanese: String
+	"School"
+	school: String
+	"総数 Total"
+	total: Int
+	"教員数 Teachers／本務者 Full-time／計 Total 1)"
+	teachersFullTimeTotal: Int
+	"教員数 Teachers／本務者 Full-time／男 Male 1)"
+	teachersFullTimeMale: Int
+	"教員数 Teachers／本務者 Full-time／女 Female 1)"
+	teachersFullTimeFemale: Int
+	"教員数 Teachers／兼務者 Part-time／計 Total 1)"
+	teachersPartTimeTotal: Int
+	"教員数 Teachers／兼務者 Part-time／男 Male 1)"
+	teachersPartTimeMale: Int
+	"教員数 Teachers／兼務者 Part-time／女 Female 1)"
+	teachersPartTimeFemale: Int
+	"職員 General Personnel／計 Total"
+	generalPersonnelTotal: Int
+	"職員 General Personnel／男 Male"
+	generalPersonnelMale: Int
+	"職員 General Personnel／女 Female"
+	generalPersonnelFemale: Int
+}
+
+"One row of table 22-5 (6) of the Tokyo Statistical Yearbook of 2024: Government Employees, (6) Police Department."
+type TokyoGovernmentEmployeesPoliceDepartment {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"総数 Total"
+	total: Int
+	"警察官 Police officers／計 Total"
+	policeOfficersTotal: Int
+	"警察官 Police officers／警部以上 Chief inspector or higher rank"
+	policeOfficersChiefInspectorOrHigherRank: Int
+	"警察官 Police officers／警部補 Inspector"
+	policeOfficersInspector: Int
+	"警察官 Police officers／巡査部長 Sergeant"
+	policeOfficersSergeant: Int
+	"警察官 Police officers／巡査 Police officer"
+	policeOfficersPoliceOfficer: Int
+	"警察官以外の職員 Staff other than police officer"
+	staffOtherThanPoliceOfficer: Int
+}
+
+"One row of table 22-5 (7) of the Tokyo Statistical Yearbook of 2024: Government Employees, (7) Fire Department."
+type TokyoGovernmentEmployeesFireDepartment {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"総数 Total"
+	total: Int
+	"消防吏員 Uniformed Personnel／計 Total"
+	uniformedPersonnelTotal: Int
+	"消防吏員 Uniformed Personnel／消防正監以上 First Assistant Chief or higher rank"
+	uniformedPersonnelFirstAssistantChiefOrHigherRank: Int
+	"消防吏員 Uniformed Personnel／消防監・消防司令長 Assistant Chiefs & Battalion Chiefs"
+	uniformedPersonnelAssistantChiefsBattalionChiefs: Int
+	"消防吏員 Uniformed Personnel／消防司令 Fire Captain"
+	uniformedPersonnelFireCaptain: Int
+	"消防吏員 Uniformed Personnel／消防司令補 Fire Lieutenant"
+	uniformedPersonnelFireLieutenant: Int
+	"消防吏員 Uniformed Personnel／消防士長 Fire Sergeant"
+	uniformedPersonnelFireSergeant: Int
+	"消防吏員 Uniformed Personnel／消防副士長・消防士 Assistant Fire Sergeant， Firefighter"
+	uniformedPersonnelAssistantFireSergeantFirefighter: Int
+	"一般職員 Non-uniformed"
+	nonUniformed: Int
+}

@@ -1,0 +1,45 @@
+# The Tokyo Statistical Yearbook of Reiwa 6 (2024). The Bureau of General Affairs of the Tokyo
+# Metropolitan Government publishes each table of the yearbook as an API of its own in the Tokyo open
+# data catalogue, under CC BY. They come from the same API as the dog registrations, and the header of
+# tokyo-open-data.graphqls describes how that API is queried.
+#
+# The files in this folder are generated, one for each chapter of the yearbook.
+# tools/tokyo-yearbook/generate.py wrote them from the answers of the tables, together with
+# src/main/resources/tokyo-yearbook/tables.json, which holds the id of each table and the column behind
+# each field. TokyoYearbookFetcher serves every field from that file.
+#
+# How a table becomes a field:
+#
+# - The title of a table is the one the yearbook prints, in English and in Japanese, from its pages at
+#   https://www.toukei.metro.tokyo.lg.jp/tnenkan/tn-eindex.htm. The catalogue has the Japanese title alone.
+# - A header is Japanese and English in one, and a header with several levels joins them with ／,
+#   such as 公衆浴場 Public baths／総数 Total. The field takes its name from the English words,
+#   publicBathsTotal, and the header is its description.
+# - Some tables have a column twice, in Japanese and then in English, such as 区分 and Classification.
+#   The English one is the field classification and the Japanese one classificationJapanese. A period
+#   in the Japanese calendar, such as 年度 next to Fiscal year, is left out.
+# - A column is Int when every cell is a whole number and Float when a cell has decimals. A cell
+#   without a number, such as - or …, is null.
+# - A table with a row for each district has the columns 地域コード, the code of the district, 地域, its
+#   name, and District, its name in English, such as Chiyoda-ku. They are the fields code,
+#   japaneseName and district of every row. kind says whether a row is a ward, a city, a town or a
+#   village, or AREA for a sum such as Tokyo-to or All ku.
+# - The API returns the numbers without their units. Many headers name theirs, and for the others the
+#   yearbook prints the unit above the table.
+
+"The kind of a row in a table of the Tokyo Statistical Yearbook that has a row for each district."
+enum TokyoDistrictKind {
+	"One of the 23 special wards, such as Shibuya-ku."
+	WARD
+	"One of the 26 cities, such as Hachioji-shi."
+	CITY
+	"One of the 5 towns, such as Okutama-machi."
+	TOWN
+	"One of the 8 villages, such as Hinohara-mura."
+	VILLAGE
+	"""
+	A row that is not one municipality. Most are sums, such as Tokyo-to for all of Tokyo, All ku for the 23
+	wards and All shi for the cities. A table can have rows of its own too, such as Outside Tokyo-to or Others.
+	"""
+	AREA
+}

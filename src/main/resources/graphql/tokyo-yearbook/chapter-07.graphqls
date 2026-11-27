@@ -1,0 +1,946 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 7. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Population 15 Years of Age and Over by Labor Force and Activity Status. Table 7-1 of the Tokyo Statistical Yearbook of 2024, 7-1 就業状態、活動状態別15歳以上人口, which has
+	30 rows. Each row has row, its number in the table, and the columns of the table, such as
+	yearlyAverageJapanese, yearlyAverage, genderJapanese, gender, population15YearsOfAgeAndOver, population15YearsOfAgeAndOverLaborForce and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "yearlyAverageJapanese", order: DESC, limit: 3 returns the three rows with the highest yearlyAverageJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoPopulation15YearsOfAgeAndOverByLaborForceAndActivityStatus(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoPopulation15YearsOfAgeAndOverByLaborForceAndActivityStatus!]
+
+	"""
+	Population of 15 Years Old and Over by Gender, Labour Force Status, Wish for Work, Whether Wishing to Work, Whether Seeking a Job and Age. Table 7-2 of the Tokyo Statistical Yearbook of 2024, 7-2 男女、就業状態、就業希望意識・就業希望の有無、求職活動の有無、年齢別15歳以上人口, which has
+	57 rows. Each row has row, its number in the table, and the columns of the table, such as
+	genderJapanese, gender, labourForceStatusWishForWorkWhetherWishingToWorkWhetherSeekingAJob1Japanese, labourForceStatusWishForWorkWhetherWishingToWorkWhetherSeekingAJob1, labourForceStatusWishForWorkWhetherWishingToWorkWhetherSeekingAJob2Japanese, labourForceStatusWishForWorkWhetherWishingToWorkWhetherSeekingAJob2 and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "genderJapanese", order: DESC, limit: 3 returns the three rows with the highest genderJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoPopulation15AndOverByLabourForceStatusAndWishForWork(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoPopulation15AndOverByLabourForceStatusAndWishForWork!]
+
+	"""
+	Average Monthly Cash Earnings per Regular Worker by Industry (Total Cash Earnings) (Businesses with Five or More Employees). Table 7-4 of the Tokyo Statistical Yearbook of 2024, 7-4 産業別常用労働者１人平均月間現金給与額（現金給与総額）（事業所規模5人以上）, which has
+	17 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, industriesCovered, miningAndQuarryingOfStoneAndGravel, construction and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoAverageMonthlyCashEarningsPerRegularWorkerByIndustry(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoAverageMonthlyCashEarningsPerRegularWorkerByIndustry!]
+
+	"""
+	Average Monthly Hours Worked per Regular Worker by Industry (Total Hours Worked) (Businesses with Five or More Employees). Table 7-5 of the Tokyo Statistical Yearbook of 2024, 7-5 産業別常用労働者１人平均月間実労働時間数（総実労働時間）（事業所規模5人以上）, which has
+	17 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, industriesCovered, miningAndQuarryingOfStoneAndGravel, construction and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoAverageMonthlyHoursWorkedPerRegularWorkerByIndustry(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoAverageMonthlyHoursWorkedPerRegularWorkerByIndustry!]
+
+	"""
+	Nominal Wage Indices of Regular Workers by Industry (Total Cash Earnings) (Businesses with Five or More Employees). Table 7-6 of the Tokyo Statistical Yearbook of 2024, 7-6 産業別常用労働者名目賃金指数（現金給与総額）（事業所規模5人以上）, which has
+	17 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, industriesCovered, miningAndQuarryingOfStoneAndGravel, construction and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNominalWageIndicesOfRegularWorkersByIndustry(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNominalWageIndicesOfRegularWorkersByIndustry!]
+
+	"""
+	Real Wage Indices of Regular Workers by Industry (Total Cash Earnings) (Businesses with Five or More Employees). Table 7-7 of the Tokyo Statistical Yearbook of 2024, 7-7 産業別常用労働者実質賃金指数（現金給与総額）（事業所規模5人以上）, which has
+	17 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, industriesCovered, miningAndQuarryingOfStoneAndGravel, construction and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoRealWageIndicesOfRegularWorkersByIndustry(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoRealWageIndicesOfRegularWorkersByIndustry!]
+
+	"""
+	Hours Worked Indices of Regular Workers by Industry (Total Hours Worked) (Businesses with Five or More Employees). Table 7-8 of the Tokyo Statistical Yearbook of 2024, 7-8 産業別常用労働者労働時間指数（総実労働時間）（事業所規模5人以上）, which has
+	17 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, industriesCovered, miningAndQuarryingOfStoneAndGravel, construction and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoHoursWorkedIndicesOfRegularWorkersByIndustry(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoHoursWorkedIndicesOfRegularWorkersByIndustry!]
+
+	"""
+	Employment Indices of Regular Workers by Industry (Businesses with Five or More Employees). Table 7-9 of the Tokyo Statistical Yearbook of 2024, 7-9 産業別常用労働者雇用指数（事業所規模5人以上）, which has
+	17 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, industriesCovered, miningAndQuarryingOfStoneAndGravel, construction and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoEmploymentIndicesOfRegularWorkersByIndustry(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoEmploymentIndicesOfRegularWorkersByIndustry!]
+
+	"""
+	Employment Referrals for General Workers. Table 7-10 of the Tokyo Statistical Yearbook of 2024, 7-10 一般職業紹介状況, which has
+	10 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, classificationJapanese, classification, monthlyActiveApplicationsTotalA, monthlyActiveApplicationsMaleA, monthlyActiveApplicationsFemaleA and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoEmploymentReferralsForGeneralWorkers(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoEmploymentReferralsForGeneralWorkers!]
+
+	"""
+	Placement of Trainees of TMG Vocational Skills Development Centers (Vocational Training Facilities). Table 7-11 of the Tokyo Statistical Yearbook of 2024, 7-11 都立職業能力開発センター（職業訓練校）修了者就職状況, which has
+	75 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, coursesJapanese, courses, enrolled, completed, placementEmployed and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoPlacementOfTraineesOfTmgVocationalSkillsDevelopmentCenters(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoPlacementOfTraineesOfTmgVocationalSkillsDevelopmentCenters!]
+
+	"""
+	Collection of Labor Insurance. Table 7-12 of the Tokyo Statistical Yearbook of 2024, 7-12 労働保険料徴収状況, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, premiumDecided, premiumReceived, deficitFromUncollectableAccounts, premiumUnreceived.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoCollectionOfLaborInsurance(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoCollectionOfLaborInsurance!]
+
+	"""
+	Employment Insurance (General). Table 7-13 of the Tokyo Statistical Yearbook of 2024, 7-13 雇用保険 （一般） の状況, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, establishmentsCovered, workersInsured, beneficiariesTotal, beneficiariesMale, beneficiariesFemale and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoEmploymentInsuranceGeneral(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoEmploymentInsuranceGeneral!]
+
+	"""
+	Employment Insurance (Day Workers). Table 7-14 of the Tokyo Statistical Yearbook of 2024, 7-14 雇用保険 （日雇） の状況, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, insuranceRecordBooksIssued, premiumDecided, premiumReceived, salesOfRevenueStamps, beneficiariesFiscalYearTotalTotal and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoEmploymentInsurance(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoEmploymentInsurance!]
+
+	"""
+	Industrial Accident Compensation Insurance. Table 7-15 of the Tokyo Statistical Yearbook of 2024, 7-15 労災保険の状況, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, establishmentsCovered, employeesCoveredByTheSystem, newBeneficiaries, benefitPaymentsCases, benefitPaymentsAmount and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoIndustrialAccidentCompensationInsurance(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoIndustrialAccidentCompensationInsurance!]
+
+	"""
+	Labor Unions by Industry. Table 7-16 of the Tokyo Statistical Yearbook of 2024, 7-16 産業別労働組合組織状況, which has
+	21 rows. Each row has row, its number in the table, and the columns of the table, such as
+	industryJapanese, industry, unionsYear2023, unionsYear2024, noOfMembersYear2023, noOfMembersYear2024.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "industryJapanese", order: DESC, limit: 3 returns the three rows with the highest industryJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoLaborUnionsByIndustry(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLaborUnionsByIndustry!]
+
+	"""
+	Labor Disputes by Industry. Table 7-17 of the Tokyo Statistical Yearbook of 2024, 7-17 産業別労働争議件数, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, total, construction, manufacturing, informationAndCommunications, transportAndPostalActivities and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoLaborDisputesByIndustry(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLaborDisputesByIndustry!]
+
+}
+
+"One row of table 7-1 of the Tokyo Statistical Yearbook of 2024: Population 15 Years of Age and Over by Labor Force and Activity Status."
+type TokyoPopulation15YearsOfAgeAndOverByLaborForceAndActivityStatus {
+	"The number of the row in the table, from 1."
+	row: Int
+	"年平均"
+	yearlyAverageJapanese: String
+	"Yearly average"
+	yearlyAverage: Int
+	"男女"
+	genderJapanese: String
+	"Gender"
+	gender: String
+	"15歳以上人口 Population 15 years of age and over 1)"
+	population15YearsOfAgeAndOver: Int
+	"15歳以上人口 Population 15 years of age and over／労働力人口 Labor force 1)"
+	population15YearsOfAgeAndOverLaborForce: Int
+	"15歳以上人口 Population 15 years of age and over／労働力人口 Labor force／就業者数 Employed persons 1)"
+	population15YearsOfAgeAndOverLaborForceEmployedPersons: Int
+	"15歳以上人口 Population 15 years of age and over／労働力人口 Labor force／就業者数 Employed persons／従業者数 Number of employees 1)"
+	population15YearsOfAgeAndOverLaborForceEmployedPersonsNumberOfEmployees: Int
+	"15歳以上人口 Population 15 years of age and over／労働力人口 Labor force／就業者数 Employed persons／従業者数 Number of employees／主に仕事 Mainly engaged in work 1)"
+	population15YearsOfAgeAndOverLaborForceEmployedPersonsNumberOfEmployeesMainlyEngagedInWork: Int
+	"15歳以上人口 Population 15 years of age and over／労働力人口 Labor force／就業者数 Employed persons／従業者数 Number of employees／通学のかたわらに仕事 Working while attending school 1)"
+	population15YearsOfAgeAndOverLaborForceEmployedPersonsNumberOfEmployeesWorkingWhileAttendingSchool: Int
+	"15歳以上人口 Population 15 years of age and over／労働力人口 Labor force／就業者数 Employed persons／従業者数 Number of employees／家事などのかたわらに仕事 Working while engaging in non-remunerated domestic support， etc. 1)"
+	population15YearsOfAgeAndOverLaborForceEmployedPersonsNumberOfEmployeesWorkingWhileEngagingInNonRemuneratedDomesticSupportEtc: Int
+	"15歳以上人口 Population 15 years of age and over／労働力人口 Labor force／就業者数 Employed persons／休業者数 Employed persons， not at work 1)"
+	population15YearsOfAgeAndOverLaborForceEmployedPersonsEmployedPersonsNotAtWork: Int
+	"15歳以上人口 Population 15 years of age and over／労働力人口 Labor force／就業者数 Employed persons／自営業主数 Self-employed workers 1)"
+	population15YearsOfAgeAndOverLaborForceEmployedPersonsSelfEmployedWorkers: Int
+	"15歳以上人口 Population 15 years of age and over／労働力人口 Labor force／就業者数 Employed persons／家族従業者数 Family workers 1)"
+	population15YearsOfAgeAndOverLaborForceEmployedPersonsFamilyWorkers: Int
+	"15歳以上人口 Population 15 years of age and over／労働力人口 Labor force／就業者数 Employed persons／雇用者数 Employees 1)"
+	population15YearsOfAgeAndOverLaborForceEmployedPersonsEmployees: Int
+	"15歳以上人口 Population 15 years of age and over／労働力人口 Labor force／就業者数 Employed persons／雇用者数 Employees／うち正規の職員・従業員 of which Regular employee 1)"
+	population15YearsOfAgeAndOverLaborForceEmployedPersonsEmployeesOfWhichRegularEmployee: Int
+	"15歳以上人口 Population 15 years of age and over／労働力人口 Labor force／就業者数 Employed persons／雇用者数 Employees／うち非正規の職員・従業員 of which Non-regular employee 1)"
+	population15YearsOfAgeAndOverLaborForceEmployedPersonsEmployeesOfWhichNonRegularEmployee: Int
+	"15歳以上人口 Population 15 years of age and over／労働力人口 Labor force／就業者数 Employed persons／雇用者数 Employees／うち非正規の職員・従業員 of which Non-regular employee／うちパート・アルバイト of which Part-timers， temporary 1)"
+	population15YearsOfAgeAndOverLaborForceEmployedPersonsEmployeesOfWhichNonRegularEmployeeOfWhichPartTimersTemporary: Int
+	"15歳以上人口 Population 15 years of age and over／労働力人口 Labor force／完全失業者数 Unemployed 1)"
+	population15YearsOfAgeAndOverLaborForceUnemployed: Int
+	"15歳以上人口 Population 15 years of age and over／非労働力人口 Not in labor force 1)"
+	population15YearsOfAgeAndOverNotInLaborForce: Int
+	"15歳以上人口 Population 15 years of age and over／非労働力人口 Not in labor force／通学 Attending school 1)"
+	population15YearsOfAgeAndOverNotInLaborForceAttendingSchool: Int
+	"15歳以上人口 Population 15 years of age and over／非労働力人口 Not in labor force／家事 Non-remunerated domestic support 1)"
+	population15YearsOfAgeAndOverNotInLaborForceNonRemuneratedDomesticSupport: Int
+	"15歳以上人口 Population 15 years of age and over／非労働力人口 Not in labor force／その他 Other 1)"
+	population15YearsOfAgeAndOverNotInLaborForceOther: Int
+	"労働力人口比率 Labor force participation rate (%)"
+	laborForceParticipationRate: Float
+	"就業率 Employment rate (%)"
+	employmentRate: Float
+	"完全失業率 Unemployment rate (%)"
+	unemploymentRate: Float
+}
+
+"One row of table 7-2 of the Tokyo Statistical Yearbook of 2024: Population of 15 Years Old and Over by Gender, Labour Force Status, Wish for Work, Whether Wishing to Work, Whether Seeking a Job and Age."
+type TokyoPopulation15AndOverByLabourForceStatusAndWishForWork {
+	"The number of the row in the table, from 1."
+	row: Int
+	"男女"
+	genderJapanese: String
+	"Gender"
+	gender: String
+	"就業状態、就業希望意識・就業希望の有無、求職活動の有無 1"
+	labourForceStatusWishForWorkWhetherWishingToWorkWhetherSeekingAJob1Japanese: String
+	"Labour force status， wish for work， whether wishing to work， whether seeking a job 1"
+	labourForceStatusWishForWorkWhetherWishingToWorkWhetherSeekingAJob1: String
+	"就業状態、就業希望意識・就業希望の有無、求職活動の有無 2"
+	labourForceStatusWishForWorkWhetherWishingToWorkWhetherSeekingAJob2Japanese: String
+	"Labour force status， wish for work， whether wishing to work， whether seeking a job 2"
+	labourForceStatusWishForWorkWhetherWishingToWorkWhetherSeekingAJob2: String
+	"就業状態、就業希望意識・就業希望の有無、求職活動の有無 3"
+	labourForceStatusWishForWorkWhetherWishingToWorkWhetherSeekingAJob3Japanese: String
+	"Labour force status， wish for work， whether wishing to work， whether seeking a job 3"
+	labourForceStatusWishForWorkWhetherWishingToWorkWhetherSeekingAJob3: String
+	"総数 Total"
+	total: Int
+	"総数 Total／平均年齢 Average age"
+	totalAverageAge: Float
+	"15～19歳 15-19 years old"
+	n15_19YearsOld: Int
+	"20～24歳 20-24 years old"
+	n20_24YearsOld: Int
+	"25～29歳 25-29 years old"
+	n25_29YearsOld: Int
+	"30～34歳 30-34 years old"
+	n30_34YearsOld: Int
+	"35～39歳 35-39 years old"
+	n35_39YearsOld: Int
+	"40～44歳 40-44 years old"
+	n40_44YearsOld: Int
+	"45～49歳 45-49 years old"
+	n45_49YearsOld: Int
+	"50～54歳 50-54 years old"
+	n50_54YearsOld: Int
+	"55～59歳 55-59 years old"
+	n55_59YearsOld: Int
+	"60～64歳 60-64 years old"
+	n60_64YearsOld: Int
+	"65～69歳 65-69 years old"
+	n65_69YearsOld: Int
+	"70～74歳 70-74 years old"
+	n70_74YearsOld: Int
+	"75～79歳 75-79 years old"
+	n75_79YearsOld: Int
+	"80～84歳 80-84 years old"
+	n80_84YearsOld: Int
+	"85歳以上 85 years old and over"
+	n85YearsOldAndOver: Int
+}
+
+"One row of table 7-4 of the Tokyo Statistical Yearbook of 2024: Average Monthly Cash Earnings per Regular Worker by Industry (Total Cash Earnings) (Businesses with Five or More Employees)."
+type TokyoAverageMonthlyCashEarningsPerRegularWorkerByIndustry {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"TL 調査産業計 Industries covered"
+	industriesCovered: Int
+	"C 鉱業、採石業、砂利採取業 Mining and quarrying of stone and gravel"
+	miningAndQuarryingOfStoneAndGravel: Int
+	"D 建設業 Construction"
+	construction: Int
+	"E 製造業 Manufacturing"
+	manufacturing: Int
+	"F 電気・ガス・熱供給・水道業 Electricity， gas， heat supply and water"
+	electricityGasHeatSupplyAndWater: Int
+	"G 情報通信業 Information and communications"
+	informationAndCommunications: Int
+	"H 運輸業、郵便業 Transport and postal activities"
+	transportAndPostalActivities: Int
+	"I 卸売業、小売業 Wholesale and retail trade"
+	wholesaleAndRetailTrade: Int
+	"J 金融業、保険業 Finance and insurance"
+	financeAndInsurance: Int
+	"K 不動産業、物品賃貸業 Real estate and goods rental and leasing"
+	realEstateAndGoodsRentalAndLeasing: Int
+	"L 学術研究、専門・技術サービス業 Scientific research， professional and technical services"
+	scientificResearchProfessionalAndTechnicalServices: Int
+	"M 宿泊業、飲食サービス業 Accommodations， eating and drinking services"
+	accommodationsEatingAndDrinkingServices: Int
+	"N 生活関連サービス業、娯楽業 Living-related and personal services and amusement services"
+	livingRelatedAndPersonalServicesAndAmusementServices: Int
+	"O 教育、学習支援業 Education， learning support"
+	educationLearningSupport: Int
+	"P 医療、福祉 Medical， health care and welfare"
+	medicalHealthCareAndWelfare: Int
+	"Q 複合サービス事業 Compound services"
+	compoundServices: Int
+	"R サービス業 (他に分類されないもの) Services， n.e.c."
+	servicesNEC: Int
+}
+
+"One row of table 7-5 of the Tokyo Statistical Yearbook of 2024: Average Monthly Hours Worked per Regular Worker by Industry (Total Hours Worked) (Businesses with Five or More Employees)."
+type TokyoAverageMonthlyHoursWorkedPerRegularWorkerByIndustry {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"TL 調査産業計 Industries covered"
+	industriesCovered: Float
+	"C 鉱業、採石業、砂利採取業 Mining and quarrying of stone and gravel"
+	miningAndQuarryingOfStoneAndGravel: Float
+	"D 建設業 Construction"
+	construction: Float
+	"E 製造業 Manufacturing"
+	manufacturing: Float
+	"F 電気・ガス・熱供給・水道業 Electricity， gas， heat supply and water"
+	electricityGasHeatSupplyAndWater: Float
+	"G 情報通信業 Information and communications"
+	informationAndCommunications: Float
+	"H 運輸業、郵便業 Transport and postal activities"
+	transportAndPostalActivities: Float
+	"I 卸売業、小売業 Wholesale and retail trade"
+	wholesaleAndRetailTrade: Float
+	"J 金融業、保険業 Finance and insurance"
+	financeAndInsurance: Float
+	"K 不動産業、物品賃貸業 Real estate and goods rental and leasing"
+	realEstateAndGoodsRentalAndLeasing: Float
+	"L 学術研究、専門・技術サービス業 Scientific research， professional and technical services"
+	scientificResearchProfessionalAndTechnicalServices: Float
+	"M 宿泊業、飲食サービス業 Accommodations， eating and drinking services"
+	accommodationsEatingAndDrinkingServices: Float
+	"N 生活関連サービス業、娯楽業 Living-related and personal services and amusement services"
+	livingRelatedAndPersonalServicesAndAmusementServices: Float
+	"O 教育、学習支援業 Education， learning support"
+	educationLearningSupport: Float
+	"P 医療、福祉 Medical， health care and welfare"
+	medicalHealthCareAndWelfare: Float
+	"Q 複合サービス事業 Compound services"
+	compoundServices: Float
+	"R サービス業 (他に分類されないもの) Services， n.e.c."
+	servicesNEC: Float
+}
+
+"One row of table 7-6 of the Tokyo Statistical Yearbook of 2024: Nominal Wage Indices of Regular Workers by Industry (Total Cash Earnings) (Businesses with Five or More Employees)."
+type TokyoNominalWageIndicesOfRegularWorkersByIndustry {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"調査産業計 Industries covered"
+	industriesCovered: Float
+	"鉱業、採石業、砂利採取業 Mining and quarrying of stone and gravel"
+	miningAndQuarryingOfStoneAndGravel: Float
+	"建設業 Construction"
+	construction: Float
+	"製造業 Manufacturing"
+	manufacturing: Float
+	"電気・ガス・熱供給・水道業 Electricity， gas， heat supply and water"
+	electricityGasHeatSupplyAndWater: Float
+	"情報通信業 Information and communications"
+	informationAndCommunications: Float
+	"運輸業、郵便業 Transport and postal activities"
+	transportAndPostalActivities: Float
+	"卸売業、小売業 Wholesale and retail trade"
+	wholesaleAndRetailTrade: Float
+	"金融業、保険業 Finance and insurance"
+	financeAndInsurance: Float
+	"不動産業、物品賃貸業 Real estate and goods rental and leasing"
+	realEstateAndGoodsRentalAndLeasing: Float
+	"学術研究、専門・技術サービス業 Scientific research， professional and technical services"
+	scientificResearchProfessionalAndTechnicalServices: Float
+	"宿泊業、飲食サービス業 Accommodations， eating and drinking services"
+	accommodationsEatingAndDrinkingServices: Float
+	"生活関連サービス業、娯楽業 Living-related and personal services and amusement services"
+	livingRelatedAndPersonalServicesAndAmusementServices: Float
+	"教育、学習支援業 Education， learning support"
+	educationLearningSupport: Float
+	"医療、福祉 Medical， health care and welfare"
+	medicalHealthCareAndWelfare: Float
+	"複合サービス事業 Compound services"
+	compoundServices: Float
+	"サービス業(他に分類されないもの） Services， n.e.c."
+	servicesNEC: Float
+}
+
+"One row of table 7-7 of the Tokyo Statistical Yearbook of 2024: Real Wage Indices of Regular Workers by Industry (Total Cash Earnings) (Businesses with Five or More Employees)."
+type TokyoRealWageIndicesOfRegularWorkersByIndustry {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"調査産業計 Industries covered"
+	industriesCovered: Float
+	"鉱業、採石業、砂利採取業 Mining and quarrying of stone and gravel"
+	miningAndQuarryingOfStoneAndGravel: Float
+	"建設業 Construction"
+	construction: Float
+	"製造業 Manufacturing"
+	manufacturing: Float
+	"電気・ガス・熱供給・水道業 Electricity， gas， heat supply and water"
+	electricityGasHeatSupplyAndWater: Float
+	"情報通信業 Information and communications"
+	informationAndCommunications: Float
+	"運輸業、郵便業 Transport and postal activities"
+	transportAndPostalActivities: Float
+	"卸売業、小売業 Wholesale and retail trade"
+	wholesaleAndRetailTrade: Float
+	"金融業、保険業 Finance and insurance"
+	financeAndInsurance: Float
+	"不動産業、物品賃貸業 Real estate and goods rental and leasing"
+	realEstateAndGoodsRentalAndLeasing: Float
+	"学術研究、専門・技術サービス業 Scientific research， professional and technical services"
+	scientificResearchProfessionalAndTechnicalServices: Float
+	"宿泊業、飲食サービス業 Accommodations， eating and drinking services"
+	accommodationsEatingAndDrinkingServices: Float
+	"生活関連サービス業、娯楽業 Living-related and personal services and amusement services"
+	livingRelatedAndPersonalServicesAndAmusementServices: Float
+	"教育、学習支援業 Education， learning support"
+	educationLearningSupport: Float
+	"医療、福祉 Medical， health care and welfare"
+	medicalHealthCareAndWelfare: Float
+	"複合サービス事業 Compound services"
+	compoundServices: Float
+	"サービス業(他に分類されないもの） Services， n.e.c."
+	servicesNEC: Float
+}
+
+"One row of table 7-8 of the Tokyo Statistical Yearbook of 2024: Hours Worked Indices of Regular Workers by Industry (Total Hours Worked) (Businesses with Five or More Employees)."
+type TokyoHoursWorkedIndicesOfRegularWorkersByIndustry {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"調査産業計 Industries covered"
+	industriesCovered: Float
+	"鉱業、採石業、砂利採取業 Mining and quarrying of stone and gravel"
+	miningAndQuarryingOfStoneAndGravel: Float
+	"建設業 Construction"
+	construction: Float
+	"製造業 Manufacturing"
+	manufacturing: Float
+	"電気・ガス・熱供給・水道業 Electricity， gas， heat supply and water"
+	electricityGasHeatSupplyAndWater: Float
+	"情報通信業 Information and communications"
+	informationAndCommunications: Float
+	"運輸業、郵便業 Transport and postal activities"
+	transportAndPostalActivities: Float
+	"卸売業、小売業 Wholesale and retail trade"
+	wholesaleAndRetailTrade: Float
+	"金融業、保険業 Finance and insurance"
+	financeAndInsurance: Float
+	"不動産業、物品賃貸業 Real estate and goods rental and leasing"
+	realEstateAndGoodsRentalAndLeasing: Float
+	"学術研究、専門・技術サービス業 Scientific research， professional and technical services"
+	scientificResearchProfessionalAndTechnicalServices: Float
+	"宿泊業、飲食サービス業 Accommodations， eating and drinking services"
+	accommodationsEatingAndDrinkingServices: Float
+	"生活関連サービス業、娯楽業 Living-related and personal services and amusement services"
+	livingRelatedAndPersonalServicesAndAmusementServices: Float
+	"教育、学習支援業 Education， learning support"
+	educationLearningSupport: Float
+	"医療、福祉 Medical， health care and welfare"
+	medicalHealthCareAndWelfare: Float
+	"複合サービス事業 Compound services"
+	compoundServices: Float
+	"サービス業(他に分類されないもの） Services， n.e.c."
+	servicesNEC: Float
+}
+
+"One row of table 7-9 of the Tokyo Statistical Yearbook of 2024: Employment Indices of Regular Workers by Industry (Businesses with Five or More Employees)."
+type TokyoEmploymentIndicesOfRegularWorkersByIndustry {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: String
+	"Month"
+	month: String
+	"調査産業計 Industries covered"
+	industriesCovered: Float
+	"鉱業、採石業、砂利採取業 Mining and quarrying of stone and gravel"
+	miningAndQuarryingOfStoneAndGravel: Float
+	"建設業 Construction"
+	construction: Float
+	"製造業 Manufacturing"
+	manufacturing: Float
+	"電気・ガス・熱供給・水道業 Electricity， gas， heat supply and water"
+	electricityGasHeatSupplyAndWater: Float
+	"情報通信業 Information and communications"
+	informationAndCommunications: Float
+	"運輸業、郵便業 Transport and postal activities"
+	transportAndPostalActivities: Float
+	"卸売業、小売業 Wholesale and retail trade"
+	wholesaleAndRetailTrade: Float
+	"金融業、保険業 Finance and insurance"
+	financeAndInsurance: Float
+	"不動産業、物品賃貸業 Real estate and goods rental and leasing"
+	realEstateAndGoodsRentalAndLeasing: Float
+	"学術研究、専門・技術サービス業 Scientific research， professional and technical services"
+	scientificResearchProfessionalAndTechnicalServices: Float
+	"宿泊業、飲食サービス業 Accommodations， eating and drinking services"
+	accommodationsEatingAndDrinkingServices: Float
+	"生活関連サービス業、娯楽業 Living-related and personal services and amusement services"
+	livingRelatedAndPersonalServicesAndAmusementServices: Float
+	"教育、学習支援業 Education， learning support"
+	educationLearningSupport: Float
+	"医療、福祉 Medical， health care and welfare"
+	medicalHealthCareAndWelfare: Float
+	"複合サービス事業 Compound services"
+	compoundServices: Float
+	"サービス業(他に分類されないもの） Services， n.e.c."
+	servicesNEC: Float
+}
+
+"One row of table 7-10 of the Tokyo Statistical Yearbook of 2024: Employment Referrals for General Workers."
+type TokyoEmploymentReferralsForGeneralWorkers {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"月間有効求職者数 Monthly active applications／総数 Total (A)"
+	monthlyActiveApplicationsTotalA: Int
+	"月間有効求職者数 Monthly active applications／男 Male (A)"
+	monthlyActiveApplicationsMaleA: Int
+	"月間有効求職者数 Monthly active applications／女 Female (A)"
+	monthlyActiveApplicationsFemaleA: Int
+	"新規求職申込件数 New applications／総数 Total (B)"
+	newApplicationsTotalB: Int
+	"新規求職申込件数 New applications／男 Male (B)"
+	newApplicationsMaleB: Int
+	"新規求職申込件数 New applications／女 Female (B)"
+	newApplicationsFemaleB: Int
+	"月間有効求人数 Monthly active job openings (C)"
+	monthlyActiveJobOpeningsC: Int
+	"新規求人数 New job openings (D)"
+	newJobOpeningsD: Int
+	"就職件数 Persons who found employment／総数 Total (E)"
+	personsWhoFoundEmploymentTotalE: Int
+	"就職件数 Persons who found employment／男 Male (E)"
+	personsWhoFoundEmploymentMaleE: Int
+	"就職件数 Persons who found employment／女 Female (E)"
+	personsWhoFoundEmploymentFemaleE: Int
+	"充足数 Sufficiency (F)"
+	sufficiencyF: Int
+	"充足数 Sufficiency／うち他県から of which from other prefectures (F)"
+	sufficiencyOfWhichFromOtherPrefecturesF: Int
+	"有効求人倍率 Active job openings-to-applicants ratio (C／A)"
+	activeJobOpeningsToApplicantsRatioCA: Float
+	"就職率 Ratio of persons who found employment (%) (E／B)"
+	ratioOfPersonsWhoFoundEmploymentEB: Float
+	"充足率 Sufficiency ratio (%) (F／D)"
+	sufficiencyRatioFD: Float
+}
+
+"One row of table 7-11 of the Tokyo Statistical Yearbook of 2024: Placement of Trainees of TMG Vocational Skills Development Centers (Vocational Training Facilities)."
+type TokyoPlacementOfTraineesOfTmgVocationalSkillsDevelopmentCenters {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"科名"
+	coursesJapanese: String
+	"Courses"
+	courses: String
+	"入校者 Enrolled"
+	enrolled: Int
+	"修了者 Completed"
+	completed: Int
+	"就職状況 Placement／就職 Employed"
+	placementEmployed: Int
+	"就職状況 Placement／自営 Self-employed"
+	placementSelfEmployed: Int
+	"就職状況 Placement／就職率 Employment rate (%)"
+	placementEmploymentRate: Float
+}
+
+"One row of table 7-12 of the Tokyo Statistical Yearbook of 2024: Collection of Labor Insurance."
+type TokyoCollectionOfLaborInsurance {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"徴収決定額 Premium decided"
+	premiumDecided: Int
+	"収納済額 Premium received"
+	premiumReceived: Int
+	"不納欠損額 Deficit from uncollectable accounts"
+	deficitFromUncollectableAccounts: Int
+	"収納未済額 Premium unreceived"
+	premiumUnreceived: Int
+}
+
+"One row of table 7-13 of the Tokyo Statistical Yearbook of 2024: Employment Insurance (General)."
+type TokyoEmploymentInsuranceGeneral {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"適用事業所数 Establishments covered 1)"
+	establishmentsCovered: Int
+	"被保険者数 Workers insured 1)"
+	workersInsured: Int
+	"受給者実人員 Beneficiaries／総数 Total 2)"
+	beneficiariesTotal: Int
+	"受給者実人員 Beneficiaries／男 Male 2)"
+	beneficiariesMale: Int
+	"受給者実人員 Beneficiaries／女 Female 2)"
+	beneficiariesFemale: Int
+	"基本手当支給金額 Basic allowances benefits paid／総額 Total"
+	basicAllowancesBenefitsPaidTotal: Int
+	"基本手当支給金額 Basic allowances benefits paid／男 Male"
+	basicAllowancesBenefitsPaidMale: Int
+	"基本手当支給金額 Basic allowances benefits paid／女 Female"
+	basicAllowancesBenefitsPaidFemale: Int
+	"1人1か月当たり平均支給金額 (円) Average monthly benefits per person (yen)"
+	averageMonthlyBenefitsPerPersonYen: Int
+}
+
+"One row of table 7-14 of the Tokyo Statistical Yearbook of 2024: Employment Insurance (Day Workers)."
+type TokyoEmploymentInsurance {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"被保険者手帳交付数 Insurance record books issued 1)"
+	insuranceRecordBooksIssued: Int
+	"徴収決定額 Premium decided"
+	premiumDecided: Int
+	"収納済額 Premium received"
+	premiumReceived: Int
+	"印紙売上金 Sales of revenue stamps"
+	salesOfRevenueStamps: Int
+	"受給者実人員（年度累計） Beneficiaries (fiscal year total)／総数 Total"
+	beneficiariesFiscalYearTotalTotal: Int
+	"受給者実人員（年度累計） Beneficiaries (fiscal year total)／男 Male"
+	beneficiariesFiscalYearTotalMale: Int
+	"受給者実人員（年度累計） Beneficiaries (fiscal year total)／女 Female"
+	beneficiariesFiscalYearTotalFemale: Int
+	"支給金額 Benefits paid"
+	benefitsPaid: Int
+}
+
+"One row of table 7-15 of the Tokyo Statistical Yearbook of 2024: Industrial Accident Compensation Insurance."
+type TokyoIndustrialAccidentCompensationInsurance {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"適用事業場数 Establishments covered 1)"
+	establishmentsCovered: Int
+	"適用労働者数 Employees covered by the system 1)"
+	employeesCoveredByTheSystem: Int
+	"新規受給者数 New beneficiaries"
+	newBeneficiaries: Int
+	"給付件数 Benefit payments (cases)"
+	benefitPaymentsCases: Int
+	"給付総額 Benefit payments (amount)"
+	benefitPaymentsAmount: Float
+	"1件当たり給付額 Average benefits per case／療養補償給付 Medical compensation benefits 2)"
+	averageBenefitsPerCaseMedicalCompensationBenefits: Int
+	"1件当たり給付額 Average benefits per case／休業補償給付 Temporary absence from work compensation benefits 2)"
+	averageBenefitsPerCaseTemporaryAbsenceFromWorkCompensationBenefits: Int
+	"1件当たり給付額 Average benefits per case／障害補償一時金 Lump-sum disability compensation payment 2)"
+	averageBenefitsPerCaseLumpSumDisabilityCompensationPayment: Int
+}
+
+"One row of table 7-16 of the Tokyo Statistical Yearbook of 2024: Labor Unions by Industry."
+type TokyoLaborUnionsByIndustry {
+	"The number of the row in the table, from 1."
+	row: Int
+	"産業"
+	industryJapanese: String
+	"Industry"
+	industry: String
+	"組合数 Unions／令和5年 2023"
+	unionsYear2023: Int
+	"組合数 Unions／令和6年 2024"
+	unionsYear2024: Int
+	"組合員数 No. of Members／令和5年 2023"
+	noOfMembersYear2023: Int
+	"組合員数 No. of Members／令和6年 2024"
+	noOfMembersYear2024: Int
+}
+
+"One row of table 7-17 of the Tokyo Statistical Yearbook of 2024: Labor Disputes by Industry."
+type TokyoLaborDisputesByIndustry {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"総数 Total"
+	total: Int
+	"建設業 Construction"
+	construction: Int
+	"製造業 Manufacturing"
+	manufacturing: Int
+	"情報通信業 Information and communications"
+	informationAndCommunications: Int
+	"運輸業、郵便業 Transport and postal activities"
+	transportAndPostalActivities: Int
+	"卸売業、小売業 Wholesale and retail trade"
+	wholesaleAndRetailTrade: Int
+	"金融業、保険業 Finance and insurance"
+	financeAndInsurance: Int
+	"不動産業、物品賃貸業 Real estate and goods rental and leasing"
+	realEstateAndGoodsRentalAndLeasing: Int
+	"学術研究、専門・技術サービス業 Scientific research， professional and technical services"
+	scientificResearchProfessionalAndTechnicalServices: Int
+	"宿泊業、飲食サービス業 Accommodations， eating and drinking services"
+	accommodationsEatingAndDrinkingServices: Int
+	"生活関連サービス業、娯楽業 Living-related and personal services and amusement services"
+	livingRelatedAndPersonalServicesAndAmusementServices: Int
+	"教育、学習支援業 Education， learning support"
+	educationLearningSupport: Int
+	"医療、福祉 Medical， health care and welfare"
+	medicalHealthCareAndWelfare: Int
+	"複合サービス事業 Compound services"
+	compoundServices: Int
+	"サービス業 (他に分類されないもの) Services， n.e.c."
+	servicesNEC: Int
+	"その他 Others"
+	others: Int
+}

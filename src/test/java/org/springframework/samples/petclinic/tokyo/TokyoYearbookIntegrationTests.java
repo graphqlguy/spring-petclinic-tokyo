@@ -190,26 +190,123 @@ class TokyoYearbookIntegrationTests extends MockUpstreamTests {
 	}
 
 	@Test
-	void everyTableReturnsItsRowOfEachWard() {
+	void aTableWithoutDistrictsKeepsItsRowsAndTheirOrder() {
+		this.mockUpstreams.resetRequests();
+
+		this.graphQl.document("""
+				{
+				  tokyoClimate(limit: 3) {
+				    row year month monthJapanese temperatureAverageC averageAtmosphericPressureSeaLevelHpa
+				  }
+				}""")
+			.execute()
+			.path("tokyoClimate[*].row")
+			.entityList(Integer.class)
+			.containsExactly(1, 2, 3)
+			// the table starts with a row for each year from 1950, whose month is Total.
+			// It has
+			// the month twice, as 月次 and as Month, and the year as 年次 and as Year, of
+			// which
+			// the schema keeps Year
+			.path("tokyoClimate[0].year")
+			.entity(Integer.class)
+			.isEqualTo(1950)
+			.path("tokyoClimate[0].month")
+			.entity(String.class)
+			.isEqualTo("Total")
+			.path("tokyoClimate[0].monthJapanese")
+			.entity(String.class)
+			.isEqualTo("総数")
+			.path("tokyoClimate[0].averageAtmosphericPressureSeaLevelHpa")
+			.entity(Double.class)
+			.isEqualTo(1013.6);
+
+		this.mockUpstreams.verify(1,
+				postRequestedFor(urlPathMatching("/tokyo-open-data/api/t000003d2000001147-.*"))
+					.withQueryParam("limit", equalTo("1000"))
+					.withRequestBody(equalToJson("{}")));
+	}
+
+	@Test
+	void rowsOfAnyTableSortedByAColumn() {
+		this.graphQl
+			.document(
+					"""
+							{
+							  hottest: tokyoClimate(sortBy: "temperatureAverageC", order: DESC, limit: 2) { year month temperatureAverageC }
+							  museum: tokyoNationalMuseumTokyoNationalMuseumVisitors(sortBy: "visitorsTotal", order: DESC, limit: 1) {
+							    fiscalYear visitorsTotal
+							  }
+							}""")
+			.execute()
+			.path("hottest[*].month")
+			.entityList(String.class)
+			.containsExactly("Aug.", "July")
+			.path("hottest[*].temperatureAverageC")
+			.entityList(Double.class)
+			.containsExactly(29.0, 28.7)
+			.path("museum[0].fiscalYear")
+			.entity(Integer.class)
+			.isEqualTo(2024)
+			.path("museum[0].visitorsTotal")
+			.entity(Integer.class)
+			.isEqualTo(2563820);
+	}
+
+	@Test
+	void rowsWhoseTextContainsWhatAQuerySearchesFor() {
+		this.graphQl
+			.document(
+					"""
+							{
+							  tokyoNumberOfPassengersOnSubwayTrainsByStation(search: "shibuya", sortBy: "boardingPassengersTotal", order: DESC) {
+							    line station stationJapanese boardingPassengersTotal
+							  }
+							}""")
+			.execute()
+			.path("tokyoNumberOfPassengersOnSubwayTrainsByStation[*].station")
+			.entityList(String.class)
+			.containsExactly("Shibuya", "Shibuya", "Shibuya")
+			.path("tokyoNumberOfPassengersOnSubwayTrainsByStation[*].line")
+			.entityList(String.class)
+			.containsExactly("Hanzomon Line", "Fukutoshin Line", "Ginza Line")
+			.path("tokyoNumberOfPassengersOnSubwayTrainsByStation[*].boardingPassengersTotal")
+			.entityList(Integer.class)
+			.containsExactly(84647, 50234, 35312)
+			.path("tokyoNumberOfPassengersOnSubwayTrainsByStation[0].stationJapanese")
+			.entity(String.class)
+			.isEqualTo("渋谷");
+	}
+
+	@Test
+	void everyTableAnswersFromItsRecording() {
 		List<Table> tables = TokyoYearbookTables.read(this.mapper);
-		assertThat(tables).hasSize(53);
+		assertThat(tables).hasSize(274);
+		assertThat(tables).filteredOn(Table::byDistrict).hasSize(67);
 
 		for (Table table : tables) {
 			String firstColumn = table.columns().get(0).name();
-			this.graphQl
-				.document("{ %s(kind: WARD) { code district japaneseName kind %s } }".formatted(table.field(),
-						firstColumn))
-				.execute()
-				.path(table.field() + "[*].code")
-				.entityList(Integer.class)
-				.satisfies((codes) -> assertThat(codes).as(table.field())
-					.hasSize(23)
-					.allSatisfy((code) -> assertThat(code).isBetween(13101, 13123))
-					.doesNotHaveDuplicates())
-				.path(table.field() + "[*].district")
-				.entityList(String.class)
-				.satisfies((names) -> assertThat(names).as(table.field())
-					.allSatisfy((name) -> assertThat(name).endsWith("-ku")));
+			if (table.byDistrict()) {
+				// the rows of the municipalities and the rows of the sums make up the
+				// table
+				this.graphQl
+					.document("{ districts: %s { kind %s } areas: %s(kind: AREA) { kind } }".formatted(table.field(),
+							firstColumn, table.field()))
+					.execute()
+					.path("districts[*].kind")
+					.entityList(String.class)
+					.satisfies((kinds) -> assertThat(kinds).as(table.field()).isNotEmpty().doesNotContain("AREA"))
+					.path("areas[*].kind")
+					.entityList(String.class)
+					.satisfies((kinds) -> assertThat(kinds).as(table.field()).containsOnly("AREA"));
+			}
+			else {
+				this.graphQl.document("{ %s { row %s } }".formatted(table.field(), firstColumn))
+					.execute()
+					.path(table.field() + "[*].row")
+					.entityList(Integer.class)
+					.satisfies((rows) -> assertThat(rows).as(table.field()).isNotEmpty().startsWith(1).isSorted());
+			}
 		}
 	}
 

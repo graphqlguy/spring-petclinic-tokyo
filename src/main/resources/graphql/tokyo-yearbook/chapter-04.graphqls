@@ -1,0 +1,1949 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 4. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Length and Area of Roads by District and Category. Table 4-1 of the Tokyo Statistical Yearbook of 2024, 4-1 地域、種類別道路の延長及び面積, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as totalLength, totalArea, tmgManagedRoadsLength, tmgManagedRoadsArea, tmgManagedRoadsGeneralNationalHighwaysOutsideDesignatedSectionsLength, tmgManagedRoadsGeneralNationalHighwaysOutsideDesignatedSectionsArea and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "totalLength", order: DESC, limit: 3 returns the three wards with the highest
+	totalLength. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoRoadsByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoRoadsByDistrict!]
+
+	"""
+	Pavement types by District. Table 4-2 of the Tokyo Statistical Yearbook of 2024, 4-2 地域別道路の舗装状況, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as year, totalLength, totalArea, concreteLength, concreteArea, topGradeAsphaltLength and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "year", order: DESC, limit: 3 returns the three wards with the highest
+	year. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoRoadPavementByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoRoadPavementByDistrict!]
+
+	"""
+	Length and Area of Roads by District and Width. Table 4-3 of the Tokyo Statistical Yearbook of 2024, 4-3 地域、幅員別道路の延長及び面積, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as year, totalLength, totalArea, standardImprovedTotalLength, standardImprovedTotalArea, standardImproved19_5mAndOverLength and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "year", order: DESC, limit: 3 returns the three wards with the highest
+	year. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoRoadsByWidthAndDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoRoadsByWidthAndDistrict!]
+
+	"""
+	Number, Length, and Area of Bridges by Structure, District, and Type of Roads. Table 4-4 of the Tokyo Statistical Yearbook of 2024, 4-4 構造、地域、道路の種類別橋梁数、橋長及び橋面積, which has
+	60 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, level, districtCode, classificationJapanese, classification, structureAndDistrictJapanese and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNumberLengthAndAreaOfBridgesByStructureDistrictAndTypeOfRoads(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNumberLengthAndAreaOfBridgesByStructureDistrictAndTypeOfRoads!]
+
+	"""
+	Number of Motor Vehicles and Pay Parking Lots by District. Table 4-5 of the Tokyo Statistical Yearbook of 2024, 4-5 地域別自動車保有台数及び有料駐車場数, with a row
+	for each district of Tokyo. Each row has code, district, japaneseName and kind, and the columns of the table,
+	such as motorVehiclesRegisteredTotal, motorVehiclesRegisteredTrucksTotal, motorVehiclesRegisteredTrucksOrdinary, motorVehiclesRegisteredTrucksSmall, motorVehiclesRegisteredTrucksTrailers, motorVehiclesRegisteredPassengerCarsTotal and more.
+	kind keeps the rows of one kind: WARD for the 23 wards, CITY, TOWN or VILLAGE, or AREA for the sums such
+	as Tokyo-to and All ku. Without kind the list holds the wards, cities, towns and villages and leaves the
+	sums out. district keeps one district by its name, such as Shibuya-ku, 渋谷区 or Tokyo-to.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: kind: WARD, sortBy: "motorVehiclesRegisteredTotal", order: DESC, limit: 3 returns the three wards with the highest
+	motorVehiclesRegisteredTotal. Without sortBy the rows keep the order of the table. limit is the number of rows to return,
+	and without it the list holds all rows.
+	"""
+	tokyoMotorVehiclesByDistrict(
+		"Keeps the rows of one kind. Leave it out for the wards, cities, towns and villages."
+		kind: TokyoDistrictKind
+		"One district, such as Shibuya-ku, 渋谷区 or Tokyo-to."
+		district: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoMotorVehiclesByDistrict!]
+
+	"""
+	Number of Passengers on East Japan Railway Company Trains by Station. Table 4-7 of the Tokyo Statistical Yearbook of 2024, 4-7 ＪＲの駅別乗車人員, which has
+	162 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, lineJapanese, line, stationJapanese, station, mark and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNumberOfPassengersOnEastJapanRailwayCompanyTrainsByStation(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNumberOfPassengersOnEastJapanRailwayCompanyTrainsByStation!]
+
+	"""
+	Operations of Toei Transportation, (1) Operation Facilities. Table 4-8 (1) of the Tokyo Statistical Yearbook of 2024, 4-8 都営交通の営業設備及び運輸成績 (1) 営業設備, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	endOfFiscalYear, toeiStreetcarLengthOfLineKm, toeiStreetcarOperationRoutesNumberOfRoutes, toeiStreetcarOperationRoutesTotalLengthKm, toeiStreetcarNumberOfStops, toeiStreetcarVehiclesOwnedVehicles and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "endOfFiscalYear", order: DESC, limit: 3 returns the three rows with the highest endOfFiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoOperationsOfToeiTransportationOperationFacilities(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoOperationsOfToeiTransportationOperationFacilities!]
+
+	"""
+	Operations of Toei Transportation, (2) Operations of Toei Streetcar. Table 4-8 (2) of the Tokyo Statistical Yearbook of 2024, 4-8 都営交通の営業設備及び運輸成績 (2) 都電の運輸成績, which has
+	10 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, classificationJapanese, classification, toeiStreetcarVehiclesUsedVehicles, toeiStreetcarDistanceTraveled1000km, toeiStreetcarBoardingPassengersTotalInThousands and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoOperationsOfToeiTransportationOperationsOfToeiStreetcar(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoOperationsOfToeiTransportationOperationsOfToeiStreetcar!]
+
+	"""
+	Operations of Toei Transportation, (3) Operations of Toei Buses. Table 4-8 (3) of the Tokyo Statistical Yearbook of 2024, 4-8 都営交通の営業設備及び運輸成績 (3) 都バスの運輸成績, which has
+	10 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, classificationJapanese, classification, toeiBusVehiclesUsedVehicles, toeiBusDistanceTraveled1000km, toeiBusBoardingPassengersTotalInThousands and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoOperationsOfToeiTransportationOperationsOfToeiBuses(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoOperationsOfToeiTransportationOperationsOfToeiBuses!]
+
+	"""
+	Operations of Toei Nippori-Toneri Liner. Table 4-9 of the Tokyo Statistical Yearbook of 2024, 4-9 都営日暮里・舎人ライナーの運輸成績, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, lengthOfLineKm, stations, totalPassengerKilometersInThousandsTotal, totalPassengerKilometersInThousandsCommuterPass, totalPassengerKilometersInThousandsTickets and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoOperationsOfToeiNipporiToneriLiner(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoOperationsOfToeiNipporiToneriLiner!]
+
+	"""
+	Number of Passengers on Toei Nippori-Toneri Liner Trains by Station. Table 4-10 of the Tokyo Statistical Yearbook of 2024, 4-10 都営日暮里・舎人ライナーの駅別乗降車人員, which has
+	18 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, lineJapanese, line, stationJapanese, station, mark and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNumberOfPassengersOnToeiNipporiToneriLinerTrainsByStation(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNumberOfPassengersOnToeiNipporiToneriLinerTrainsByStation!]
+
+	"""
+	Transportation by Private Railways. Table 4-11 of the Tokyo Statistical Yearbook of 2024, 4-11 私鉄の運輸成績, which has
+	55 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, companyNameJapanese, companyName, lineJapanese, line, passengerRailLengthKm and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTransportationByPrivateRailways(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTransportationByPrivateRailways!]
+
+	"""
+	Number of Passengers on Private Railway Trains by Station. Table 4-12 of the Tokyo Statistical Yearbook of 2024, 4-12 私鉄の駅別乗降車人員, which has
+	421 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, companyNameJapanese, companyName, lineJapanese, line, stationJapanese and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNumberOfPassengersOnPrivateRailwayTrainsByStation(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNumberOfPassengersOnPrivateRailwayTrainsByStation!]
+
+	"""
+	Operations of Subways, (1) Tokyo Metro Co.,Ltd.. Table 4-13 (1) of the Tokyo Statistical Yearbook of 2024, 4-13 地下鉄の運輸成績 (1) 東京地下鉄株式会社, which has
+	14 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, lineJapanese, line, passengerRailLengthKm, stations, totalPassengerKilometersInThousandsTotal and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoOperationsOfSubwaysTokyoMetroCoLtd(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoOperationsOfSubwaysTokyoMetroCoLtd!]
+
+	"""
+	Operations of Subways, (2) Toei Subway. Table 4-13 (2) of the Tokyo Statistical Yearbook of 2024, 4-13 地下鉄の運輸成績 (2) 都営, which has
+	9 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, lineJapanese, line, lengthOfLineKm, stations, vehiclesOwned and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoOperationsOfSubwaysToeiSubway(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoOperationsOfSubwaysToeiSubway!]
+
+	"""
+	Number of Passengers on Subway Trains by Station. Table 4-14 of the Tokyo Statistical Yearbook of 2024, 4-14 地下鉄の駅別乗降車人員, which has
+	298 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, companyNameJapanese, companyName, lineJapanese, line, stationJapanese and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNumberOfPassengersOnSubwayTrainsByStation(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNumberOfPassengersOnSubwayTrainsByStation!]
+
+	"""
+	Volume of Freight Transported by Japan Freight Railway Company by Station. Table 4-15 of the Tokyo Statistical Yearbook of 2024, 4-15 ＪＲ貨物の駅別貨物発着量, which has
+	24 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, lineJapanese, line, stationJapanese, station, mark and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoVolumeOfFreightTransportedByJapanFreightRailwayCompanyByStation(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoVolumeOfFreightTransportedByJapanFreightRailwayCompanyByStation!]
+
+	"""
+	Volume of Freight Transported by Trucks. Table 4-16 of the Tokyo Statistical Yearbook of 2024, 4-16 貨物自動車輸送量, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, total, forBusinessOrdinary, forBusinessSmall, forBusinessSpecialPurpose, forBusinessLightMotorVehicles and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoVolumeOfFreightTransportedByTrucks(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoVolumeOfFreightTransportedByTrucks!]
+
+	"""
+	Transportation by Passenger Cars. Table 4-17 of the Tokyo Statistical Yearbook of 2024, 4-17 旅客自動車の輸送状況, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	fiscalYear, passengersTotal, passengersForBusinessBuses, passengersForBusinessCars, passengerKilometersInThousandsTotal, passengerKilometersInThousandsForBusinessBuses and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "fiscalYear", order: DESC, limit: 3 returns the three rows with the highest fiscalYear.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTransportationByPassengerCars(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTransportationByPassengerCars!]
+
+	"""
+	Number and Gross Tonnage of Arriving Vessels(Port of Tokyo). Table 4-18 of the Tokyo Statistical Yearbook of 2024, 4-18 入港船舶隻数及び総トン数（東京港）, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, totalNumber, totalGt, seagoingShipsTotalNumber, seagoingShipsTotalGt, seagoingShipsForeignShipsNumber and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNumberAndGrossTonnageOfArrivingVesselsPortOfTokyo(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNumberAndGrossTonnageOfArrivingVesselsPortOfTokyo!]
+
+	"""
+	Number of Passengers by Vessel Route (Port of Tokyo). Table 4-19 of the Tokyo Statistical Yearbook of 2024, 4-19 航路別乗降船人員(東京港）, which has
+	51 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, classificationJapanese, classification, total and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNumberOfPassengersByVesselRoute(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNumberOfPassengersByVesselRoute!]
+
+	"""
+	Number and Gross Tonnage of Arriving Vessels (Harbors of Islands). Table 4-20 of the Tokyo Statistical Yearbook of 2024, 4-20 入港船舶隻数及び総トン数（島しょ港湾）, which has
+	20 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, harborJapanese, harbor, totalNumber, totalGt, coastersNumber and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNumberAndGrossTonnageOfArrivingVessels(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNumberAndGrossTonnageOfArrivingVessels!]
+
+	"""
+	Number of Passengers by Harbor (Harbors of Islands). Table 4-21 of the Tokyo Statistical Yearbook of 2024, 4-21 港別乗降船人員（島しょ港湾）, which has
+	20 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, districtJapanese, district, harborJapanese, harbor, total and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNumberOfPassengersByHarbor(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNumberOfPassengersByHarbor!]
+
+	"""
+	Transportation by Air, (1) Tokyo International Airport (Haneda). Table 4-22 (1) of the Tokyo Statistical Yearbook of 2024, 4-22 航空輸送量 (1) 東京国際空港（羽田）, which has
+	17 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, passengersPersonDomesticBoarding, passengersPersonDomesticDeboarding, passengersPersonInternationalBoarding and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTransportationByAirTokyoInternationalAirport(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTransportationByAirTokyoInternationalAirport!]
+
+	"""
+	Transportation by Air, (2) Narita International Airport. Table 4-22 (2) of the Tokyo Statistical Yearbook of 2024, 4-22 航空輸送量 (2) 成田国際空港, which has
+	17 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, passengersPersonDomesticBoarding, passengersPersonDomesticDeboarding, passengersPersonInternationalBoarding and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTransportationByAirNaritaInternationalAirport(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTransportationByAirNaritaInternationalAirport!]
+
+	"""
+	Transportation by Air, (3) Other Airports (Domestic). Table 4-22 (3) of the Tokyo Statistical Yearbook of 2024, 4-22 航空輸送量 (3) その他の空港（国内線）, which has
+	17 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, chofuAirportPassengersPersonBoarding, chofuAirportPassengersPersonDeboarding, oshimaAirportPassengersPersonBoarding and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTransportationByAirOtherAirports(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTransportationByAirOtherAirports!]
+
+	"""
+	Regular Commercial Warehouses. Table 4-23 of the Tokyo Statistical Yearbook of 2024, 4-23 普通営業倉庫の使用状況, which has
+	30 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, classificationJapanese, classification, total and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoRegularCommercialWarehouses(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoRegularCommercialWarehouses!]
+
+	"""
+	Number of Persons Entering or Departing Japan by Seaport or Airport. Table 4-24 of the Tokyo Statistical Yearbook of 2024, 4-24 港別出入国者数, which has
+	8 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, seaportOrAirportJapanese, seaportOrAirport, total, departureTotal, departureJapanese and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoNumberOfPersonsEnteringOrDepartingJapanBySeaportOrAirport(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoNumberOfPersonsEnteringOrDepartingJapanBySeaportOrAirport!]
+
+	"""
+	Number of Foreign Nationals Entering or Departing Japan by Seaport and Airport, and by Nationality, (1) Deperture. Table 4-25 (1) of the Tokyo Statistical Yearbook of 2024, 4-25 港、国籍別外国人出入国者数 (1) 出国, which has
+	35 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, classificationJapanese, classification, countryJapanese, country, tokyoSeaport and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoForeignNationalsDepartingJapanBySeaportAirportAndNationality(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoForeignNationalsDepartingJapanBySeaportAirportAndNationality!]
+
+	"""
+	Number of Foreign Nationals Entering or Departing Japan by Seaport and Airport, and by Nationality, (2) Entry. Table 4-25 (2) of the Tokyo Statistical Yearbook of 2024, 4-25 港、国籍別外国人出入国者数 (2) 入国, which has
+	35 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, classificationJapanese, classification, countryJapanese, country, tokyoSeaport and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoForeignNationalsEnteringJapanBySeaportAirportAndNationality(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoForeignNationalsEnteringJapanBySeaportAirportAndNationality!]
+
+	"""
+	Estimated Number of Tourists ( Unique Visitors ). Table 4-26 of the Tokyo Statistical Yearbook of 2024, 4-26 観光入込客数（実人数）の推計, which has
+	6 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, numberOfTouristsTotal, numberOfTouristsYearOverYearChange, numberOfTouristsDomesticTourists, numberOfTouristsYearOverYearChange1, numberOfTouristsInternationalTourists and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoEstimatedNumberOfTourists(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoEstimatedNumberOfTourists!]
+
+	"""
+	Estimated Tourism Consumption. Table 4-27 of the Tokyo Statistical Yearbook of 2024, 4-27 観光消費額の推計, which has
+	6 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, touristsTotal, touristsYearOverYearChange, touristsDomesticTourists, touristsYearOverYearChange1, touristsInternationalTourists and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoEstimatedTourismConsumption(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoEstimatedTourismConsumption!]
+
+	"""
+	Lodging Facilities and Room Occupancy Rates. Table 4-28 of the Tokyo Statistical Yearbook of 2024, 4-28 宿泊施設数及び客室稼働率, which has
+	6 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, numberOfLodgingFacilities, roomOccupancyRates, roomOccupancyRatesAccommodationTypeJapaneseStyleHotelRyokan, roomOccupancyRatesAccommodationTypeResortHotel, roomOccupancyRatesAccommodationTypeBusinessHotel and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoLodgingFacilitiesAndRoomOccupancyRates(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoLodgingFacilitiesAndRoomOccupancyRates!]
+
+	"""
+	Use of Lodging Facilities. Table 4-29 of the Tokyo Statistical Yearbook of 2024, 4-29 宿泊施設利用状況, which has
+	18 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, monthJapanese, month, totalNumberOfOvernightGuests, totalNumberOfOvernightGuestsAtLeast50OfGuestsWereSightseeingOrientedGuests, totalNumberOfOvernightGuestsLessThan50OfGuestsWereSightseeingOrientedGuests and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoUseOfLodgingFacilities(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoUseOfLodgingFacilities!]
+
+	"""
+	Overnight International Guests by Nationality/Place of Origin ( at Facilities with 10 or More Employees ). Table 4-30 of the Tokyo Statistical Yearbook of 2024, 4-30 国籍（出身地）別外国人延べ宿泊者数（従業員数10人以上の施設）, which has
+	6 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, numberOfOvernightInternationalGuests, numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesRepublicOfKorea, numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesChina, numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesHongKong, numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesTaiwan and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoOvernightInternationalGuestsByNationalityPlaceOfOrigin(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoOvernightInternationalGuestsByNationalityPlaceOfOrigin!]
+
+}
+
+"One row of table 4-1 of the Tokyo Statistical Yearbook of 2024: Length and Area of Roads by District and Category."
+type TokyoRoadsByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"総数 Total／延長 Length"
+	totalLength: Int
+	"総数 Total／面積 Area"
+	totalArea: Int
+	"東京都管理道路 TMG managed roads／延長 Length"
+	tmgManagedRoadsLength: Int
+	"東京都管理道路 TMG managed roads／面積 Area"
+	tmgManagedRoadsArea: Int
+	"東京都管理道路 TMG managed roads／一般国道(指定区間外) General national highways (outside designated sections)／延長 Length"
+	tmgManagedRoadsGeneralNationalHighwaysOutsideDesignatedSectionsLength: Int
+	"東京都管理道路 TMG managed roads／一般国道(指定区間外) General national highways (outside designated sections)／面積 Area"
+	tmgManagedRoadsGeneralNationalHighwaysOutsideDesignatedSectionsArea: Int
+	"東京都管理道路 TMG managed roads／主要地方道 Major metropolitan roads／延長 Length"
+	tmgManagedRoadsMajorMetropolitanRoadsLength: Int
+	"東京都管理道路 TMG managed roads／主要地方道 Major metropolitan roads／面積 Area"
+	tmgManagedRoadsMajorMetropolitanRoadsArea: Int
+	"東京都管理道路 TMG managed roads／一般都道 General metropolitan roads／延長 Length"
+	tmgManagedRoadsGeneralMetropolitanRoadsLength: Int
+	"東京都管理道路 TMG managed roads／一般都道 General metropolitan roads／面積 Area"
+	tmgManagedRoadsGeneralMetropolitanRoadsArea: Int
+	"東京都管理道路 TMG managed roads／特例都道 Metropolitan roads subject to special provisions／延長 Length"
+	tmgManagedRoadsMetropolitanRoadsSubjectToSpecialProvisionsLength: Int
+	"東京都管理道路 TMG managed roads／特例都道 Metropolitan roads subject to special provisions／面積 Area"
+	tmgManagedRoadsMetropolitanRoadsSubjectToSpecialProvisionsArea: Int
+	"一般国道(指定区間) General national highways( Designated section )／延長 Length"
+	generalNationalHighwaysDesignatedSectionLength: Int
+	"一般国道(指定区間) General national highways( Designated section )／面積 Area"
+	generalNationalHighwaysDesignatedSectionArea: Int
+	"東・中日本高速道路(株) East Nippon Expressway Company Limited・Central Nippon Expressway Company Limited／延長 Length"
+	eastNipponExpresswayCompanyLimitedCentralNipponExpresswayCompanyLimitedLength: Int
+	"東・中日本高速道路(株) East Nippon Expressway Company Limited・Central Nippon Expressway Company Limited／面積 Area"
+	eastNipponExpresswayCompanyLimitedCentralNipponExpresswayCompanyLimitedArea: Int
+	"首都高速道路(株) Metropolitan Expressway Company Limited／延長 Length"
+	metropolitanExpresswayCompanyLimitedLength: Int
+	"首都高速道路(株) Metropolitan Expressway Company Limited／面積 Area"
+	metropolitanExpresswayCompanyLimitedArea: Int
+	"区市町村道 Municipal roads／延長 Length"
+	municipalRoadsLength: Int
+	"区市町村道 Municipal roads／面積 Area"
+	municipalRoadsArea: Int
+}
+
+"One row of table 4-2 of the Tokyo Statistical Yearbook of 2024: Pavement types by District."
+type TokyoRoadPavementByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Year"
+	year: Int
+	"総数 Total／延長 Length"
+	totalLength: Int
+	"総数 Total／面積 Area"
+	totalArea: Int
+	"コンクリート Concrete／延長 Length"
+	concreteLength: Int
+	"コンクリート Concrete／面積 Area"
+	concreteArea: Int
+	"高級アスファルト Top-grade asphalt／延長 Length"
+	topGradeAsphaltLength: Int
+	"高級アスファルト Top-grade asphalt／面積 Area"
+	topGradeAsphaltArea: Int
+	"ブロック Blocks／延長 Length"
+	blocksLength: Int
+	"ブロック Blocks／面積 Area"
+	blocksArea: Int
+	"コンクリート平板 Concrete slabs／延長 Length"
+	concreteSlabsLength: Int
+	"コンクリート平板 Concrete slabs／面積 Area"
+	concreteSlabsArea: Int
+	"簡易 Base-grade asphalt／延長 Length"
+	baseGradeAsphaltLength: Int
+	"簡易 Base-grade asphalt／面積 Area"
+	baseGradeAsphaltArea: Int
+	"砂利 Gravel roads／延長 Length"
+	gravelRoadsLength: Int
+	"砂利 Gravel roads／面積 Area"
+	gravelRoadsArea: Int
+	"その他 Others／延長 Length 2)"
+	othersLength: Int
+	"その他 Others／面積 Area 2)"
+	othersArea: Int
+}
+
+"One row of table 4-3 of the Tokyo Statistical Yearbook of 2024: Length and Area of Roads by District and Width."
+type TokyoRoadsByWidthAndDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"Year"
+	year: Int
+	"総数 Total／延長 Length"
+	totalLength: Int
+	"総数 Total／面積 Area"
+	totalArea: Int
+	"規格改良済 Standard-improved／計 Total／延長 Length"
+	standardImprovedTotalLength: Int
+	"規格改良済 Standard-improved／計 Total／面積 Area"
+	standardImprovedTotalArea: Int
+	"規格改良済 Standard-improved／19.5ｍ以上 19.5ｍ and over／延長 Length"
+	standardImproved19_5mAndOverLength: Int
+	"規格改良済 Standard-improved／19.5ｍ以上 19.5ｍ and over／面積 Area"
+	standardImproved19_5mAndOverArea: Int
+	"規格改良済 Standard-improved／13.0ｍ以上 13.0ｍ and over／延長 Length"
+	standardImproved13_0mAndOverLength: Int
+	"規格改良済 Standard-improved／13.0ｍ以上 13.0ｍ and over／面積 Area"
+	standardImproved13_0mAndOverArea: Int
+	"規格改良済 Standard-improved／5.5ｍ以上 5.5ｍ and over／延長 Length"
+	standardImproved5_5mAndOverLength: Int
+	"規格改良済 Standard-improved／5.5ｍ以上 5.5ｍ and over／面積 Area"
+	standardImproved5_5mAndOverArea: Int
+	"規格改良済 Standard-improved／5.5ｍ未満 less than 5.5ｍ／延長 Length"
+	standardImprovedLessThan5_5mLength: Int
+	"規格改良済 Standard-improved／5.5ｍ未満 less than 5.5ｍ／面積 Area"
+	standardImprovedLessThan5_5mArea: Int
+	"未改良 Unimproved／計 Total／延長 Length"
+	unimprovedTotalLength: Int
+	"未改良 Unimproved／計 Total／面積 Area"
+	unimprovedTotalArea: Int
+	"未改良 Unimproved／5.5ｍ以上 5.5ｍ and over／延長 Length"
+	unimproved5_5mAndOverLength: Int
+	"未改良 Unimproved／5.5ｍ以上 5.5ｍ and over／面積 Area"
+	unimproved5_5mAndOverArea: Int
+	"未改良 Unimproved／3.5ｍ以上 3.5ｍ and over／延長 Length"
+	unimproved3_5mAndOverLength: Int
+	"未改良 Unimproved／3.5ｍ以上 3.5ｍ and over／面積 Area"
+	unimproved3_5mAndOverArea: Int
+	"未改良 Unimproved／3.5ｍ未満 less than 3.5ｍ／延長 Length"
+	unimprovedLessThan3_5mLength: Int
+	"未改良 Unimproved／3.5ｍ未満 less than 3.5ｍ／面積 Area"
+	unimprovedLessThan3_5mArea: Int
+}
+
+"One row of table 4-4 of the Tokyo Statistical Yearbook of 2024: Number, Length, and Area of Bridges by Structure, District, and Type of Roads."
+type TokyoNumberLengthAndAreaOfBridgesByStructureDistrictAndTypeOfRoads {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"地域階層"
+	level: Int
+	"地域コード"
+	districtCode: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"構造及び地域"
+	structureAndDistrictJapanese: String
+	"Structure and district"
+	structureAndDistrict: String
+	"区分1"
+	classification1Japanese: String
+	"Classification1"
+	classification1: String
+	"総数 Total／橋数 Number"
+	totalNumber: Int
+	"総数 Total／橋長 Length"
+	totalLength: Int
+	"総数 Total／橋面積 Area"
+	totalArea: Int
+	"一般国道 （指定区間外） General national highways (outside designated sections)／橋数 Number"
+	generalNationalHighwaysOutsideDesignatedSectionsNumber: Int
+	"一般国道 （指定区間外） General national highways (outside designated sections)／橋長 Length"
+	generalNationalHighwaysOutsideDesignatedSectionsLength: Int
+	"一般国道 （指定区間外） General national highways (outside designated sections)／橋面積 Area"
+	generalNationalHighwaysOutsideDesignatedSectionsArea: Int
+	"主要地方道 Main regional roads／橋数 Number"
+	mainRegionalRoadsNumber: Int
+	"主要地方道 Main regional roads／橋長 Length"
+	mainRegionalRoadsLength: Int
+	"主要地方道 Main regional roads／橋面積 Area"
+	mainRegionalRoadsArea: Int
+	"一般都道 General metropolitan roads／橋数 Number"
+	generalMetropolitanRoadsNumber: Int
+	"一般都道 General metropolitan roads／橋長 Length"
+	generalMetropolitanRoadsLength: Int
+	"一般都道 General metropolitan roads／橋面積 Area"
+	generalMetropolitanRoadsArea: Int
+}
+
+"One row of table 4-5 of the Tokyo Statistical Yearbook of 2024: Number of Motor Vehicles and Pay Parking Lots by District."
+type TokyoMotorVehiclesByDistrict {
+	"The code of the district, such as 13113 for Shibuya-ku. The wards are 13101 to 13123."
+	code: Int
+	"The name of the district in English, as the yearbook prints it, such as Shibuya-ku."
+	district: String
+	"The name of the district in Japanese, such as 渋谷区."
+	japaneseName: String
+	"Whether the row is a ward, a city, a town, a village or a sum of several districts."
+	kind: TokyoDistrictKind!
+	"登録自動車 Motor vehicles registered／総数 Total"
+	motorVehiclesRegisteredTotal: Int
+	"登録自動車 Motor vehicles registered／貨物自動車 Trucks／計 Total"
+	motorVehiclesRegisteredTrucksTotal: Int
+	"登録自動車 Motor vehicles registered／貨物自動車 Trucks／普通車 Ordinary"
+	motorVehiclesRegisteredTrucksOrdinary: Int
+	"登録自動車 Motor vehicles registered／貨物自動車 Trucks／小型車 Small"
+	motorVehiclesRegisteredTrucksSmall: Int
+	"登録自動車 Motor vehicles registered／貨物自動車 Trucks／被けん引車 Trailers"
+	motorVehiclesRegisteredTrucksTrailers: Int
+	"登録自動車 Motor vehicles registered／乗用車 Passenger cars／計 Total"
+	motorVehiclesRegisteredPassengerCarsTotal: Int
+	"登録自動車 Motor vehicles registered／乗用車 Passenger cars／普通車 Ordinary"
+	motorVehiclesRegisteredPassengerCarsOrdinary: Int
+	"登録自動車 Motor vehicles registered／乗用車 Passenger cars／小型車 Small"
+	motorVehiclesRegisteredPassengerCarsSmall: Int
+	"登録自動車 Motor vehicles registered／乗合自動車 Buses"
+	motorVehiclesRegisteredBuses: Int
+	"登録自動車 Motor vehicles registered／特種用途車 Special use motor vehicles"
+	motorVehiclesRegisteredSpecialUseMotorVehicles: Int
+	"登録自動車 Motor vehicles registered／大型特殊車 Heavy special type motor vehicles"
+	motorVehiclesRegisteredHeavySpecialTypeMotorVehicles: Int
+	"小型二輪車（検査） Light two-wheeled motor vehicles ( Inspected ) 1)"
+	lightTwoWheeledMotorVehiclesInspected: Int
+	"課税登録台数軽自動車(四輪車) Light four-wheeled motor vehicles registered 2)"
+	lightFourWheeledMotorVehiclesRegistered: Int
+	"有料駐車場 Pay parking lots／駐車場数 Quantity"
+	payParkingLotsQuantity: Int
+	"有料駐車場 Pay parking lots／収容台数 Capacity"
+	payParkingLotsCapacity: Int
+}
+
+"One row of table 4-7 of the Tokyo Statistical Yearbook of 2024: Number of Passengers on East Japan Railway Company Trains by Station."
+type TokyoNumberOfPassengersOnEastJapanRailwayCompanyTrainsByStation {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"系統"
+	lineJapanese: String
+	"Line"
+	line: String
+	"駅"
+	stationJapanese: String
+	"Station"
+	station: String
+	"マーク Mark"
+	mark: String
+	"乗車人員 Boarding passengers／総数 Total"
+	boardingPassengersTotal: Int
+	"乗車人員 Boarding passengers／定期 Commuter Pass"
+	boardingPassengersCommuterPass: Int
+	"乗車人員 Boarding passengers／普通 Tickets"
+	boardingPassengersTickets: Int
+}
+
+"One row of table 4-8 (1) of the Tokyo Statistical Yearbook of 2024: Operations of Toei Transportation, (1) Operation Facilities."
+type TokyoOperationsOfToeiTransportationOperationFacilities {
+	"The number of the row in the table, from 1."
+	row: Int
+	"End of fiscal year"
+	endOfFiscalYear: Int
+	"都電 Toei Streetcar／営業キロ Length of line(km)"
+	toeiStreetcarLengthOfLineKm: Float
+	"都電 Toei Streetcar／運転系統 Operation routes／系統数 Number of routes"
+	toeiStreetcarOperationRoutesNumberOfRoutes: Int
+	"都電 Toei Streetcar／運転系統 Operation routes／総延長 Total length(km)"
+	toeiStreetcarOperationRoutesTotalLengthKm: Float
+	"都電 Toei Streetcar／停留場数 Number of stops"
+	toeiStreetcarNumberOfStops: Int
+	"都電 Toei Streetcar／在籍車両数 Vehicles owned(両 vehicles)"
+	toeiStreetcarVehiclesOwnedVehicles: Int
+	"都電 Toei Streetcar／平均定員 Average passenger capacity(人 passengers)"
+	toeiStreetcarAveragePassengerCapacityPassengers: Float
+	"都バス Toei Bus／営業キロ Length of line(km)"
+	toeiBusLengthOfLineKm: Float
+	"都バス Toei Bus／運転系統 Operation routes／系統数 Number of routes"
+	toeiBusOperationRoutesNumberOfRoutes: Int
+	"都バス Toei Bus／運転系統 Operation routes／総延長 Total length(km)"
+	toeiBusOperationRoutesTotalLengthKm: Float
+	"都バス Toei Bus／停留所数 Number of stops"
+	toeiBusNumberOfStops: Int
+	"都バス Toei Bus／在籍車両数 Vehicles owned(両 vehicles)"
+	toeiBusVehiclesOwnedVehicles: Int
+	"都バス Toei Bus／平均定員 Average passenger capacity(人 passengers)"
+	toeiBusAveragePassengerCapacityPassengers: Float
+}
+
+"One row of table 4-8 (2) of the Tokyo Statistical Yearbook of 2024: Operations of Toei Transportation, (2) Operations of Toei Streetcar."
+type TokyoOperationsOfToeiTransportationOperationsOfToeiStreetcar {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"都電 Toei Streetcar／使用車両数 Vehicles used(両 vehicles)"
+	toeiStreetcarVehiclesUsedVehicles: Int
+	"都電 Toei Streetcar／走行キロ数 Distance traveled(1000km)"
+	toeiStreetcarDistanceTraveled1000km: Int
+	"都電 Toei Streetcar／乗車人員 Boarding passengers／総数 Total(千人 in thousands)"
+	toeiStreetcarBoardingPassengersTotalInThousands: Int
+	"都電 Toei Streetcar／乗車人員 Boarding passengers／定期 Commuter Pass(千人 in thousands)"
+	toeiStreetcarBoardingPassengersCommuterPassInThousands: Int
+	"都電 Toei Streetcar／乗車人員 Boarding passengers／普通 Tickets(千人 in thousands)"
+	toeiStreetcarBoardingPassengersTicketsInThousands: Int
+	"都電 Toei Streetcar／乗車料収入 Passenger fare／総数 Total(千円 in thousands of yen)"
+	toeiStreetcarPassengerFareTotalInThousandsOfYen: Int
+	"都電 Toei Streetcar／乗車料収入 Passenger fare／定期 Commuter Pass(千円 in thousands of yen)"
+	toeiStreetcarPassengerFareCommuterPassInThousandsOfYen: Int
+	"都電 Toei Streetcar／乗車料収入 Passenger fare／普通 Tickets(千円 in thousands of yen)"
+	toeiStreetcarPassengerFareTicketsInThousandsOfYen: Int
+	"都電 Toei Streetcar／使用電力量 Electric power used(1000kWh)"
+	toeiStreetcarElectricPowerUsed1000kwh: Int
+	"都電 Toei Streetcar／1日1車平均 Average per vehicle per day／走行キロ数 Distance traveled(km)"
+	toeiStreetcarAveragePerVehiclePerDayDistanceTraveledKm: Int
+	"都電 Toei Streetcar／1日1車平均 Average per vehicle per day／乗車人員 Boarding passengers(人 passengers)"
+	toeiStreetcarAveragePerVehiclePerDayBoardingPassengersPassengers: Int
+	"都電 Toei Streetcar／1日1車平均 Average per vehicle per day／乗車料収入 Passenger fare revenue(円 yen)"
+	toeiStreetcarAveragePerVehiclePerDayPassengerFareRevenueYen: Int
+}
+
+"One row of table 4-8 (3) of the Tokyo Statistical Yearbook of 2024: Operations of Toei Transportation, (3) Operations of Toei Buses."
+type TokyoOperationsOfToeiTransportationOperationsOfToeiBuses {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"都バス Toei Bus／使用車両数 Vehicles used(両 vehicles)"
+	toeiBusVehiclesUsedVehicles: Int
+	"都バス Toei Bus／走行キロ数 Distance traveled(1000km)"
+	toeiBusDistanceTraveled1000km: Int
+	"都バス Toei Bus／乗車人員 Boarding passengers／総数 Total(千人 in thousands)"
+	toeiBusBoardingPassengersTotalInThousands: Int
+	"都バス Toei Bus／乗車人員 Boarding passengers／定期 Commuter Pass(千人 in thousands)"
+	toeiBusBoardingPassengersCommuterPassInThousands: Int
+	"都バス Toei Bus／乗車人員 Boarding passengers／普通 Tickets(千人 in thousands)"
+	toeiBusBoardingPassengersTicketsInThousands: Int
+	"都バス Toei Bus／乗車料収入 Passenger fare／総数 Total(千円 in thousands of yen)"
+	toeiBusPassengerFareTotalInThousandsOfYen: Int
+	"都バス Toei Bus／乗車料収入 Passenger fare／定期 Commuter Pass(千円 in thousands of yen)"
+	toeiBusPassengerFareCommuterPassInThousandsOfYen: Int
+	"都バス Toei Bus／乗車料収入 Passenger fare／普通 Tickets(千円 in thousands of yen)"
+	toeiBusPassengerFareTicketsInThousandsOfYen: Int
+	"都バス Toei Bus／燃料消費量 Fuel consumption(kl)"
+	toeiBusFuelConsumptionKl: Int
+	"都バス Toei Bus／1日1車平均 Average per vehicle per day／走行キロ数 Distance traveled(km)"
+	toeiBusAveragePerVehiclePerDayDistanceTraveledKm: Int
+	"都バス Toei Bus／1日1車平均 Average per vehicle per day／乗車人員 Boarding passengers(人 passengers)"
+	toeiBusAveragePerVehiclePerDayBoardingPassengersPassengers: Int
+	"都バス Toei Bus／1日1車平均 Average per vehicle per day／乗車料収入 Passenger fare revenue(円 yen)"
+	toeiBusAveragePerVehiclePerDayPassengerFareRevenueYen: Int
+}
+
+"One row of table 4-9 of the Tokyo Statistical Yearbook of 2024: Operations of Toei Nippori-Toneri Liner."
+type TokyoOperationsOfToeiNipporiToneriLiner {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"営業キロ Length of line(km)"
+	lengthOfLineKm: Float
+	"駅数 Stations"
+	stations: Int
+	"旅客延千人キロ Total passenger-kilometers in thousands／総数 Total"
+	totalPassengerKilometersInThousandsTotal: Int
+	"旅客延千人キロ Total passenger-kilometers in thousands／定期 Commuter Pass"
+	totalPassengerKilometersInThousandsCommuterPass: Int
+	"旅客延千人キロ Total passenger-kilometers in thousands／普通 Tickets"
+	totalPassengerKilometersInThousandsTickets: Int
+	"使用車両数 Vehicles used"
+	vehiclesUsed: Int
+	"走行キロ数 Distance traveled(km)"
+	distanceTraveledKm: Int
+	"輸送人員 Passengers"
+	passengers: Int
+	"旅客運賃収入 Passenger fare revenue(千円 1000yen)"
+	passengerFareRevenue1000yen: Int
+	"使用電力量 Electric power used (kWh)"
+	electricPowerUsedKwh: Int
+}
+
+"One row of table 4-10 of the Tokyo Statistical Yearbook of 2024: Number of Passengers on Toei Nippori-Toneri Liner Trains by Station."
+type TokyoNumberOfPassengersOnToeiNipporiToneriLinerTrainsByStation {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"系統"
+	lineJapanese: String
+	"Line"
+	line: String
+	"駅"
+	stationJapanese: String
+	"Station"
+	station: String
+	"マーク Mark"
+	mark: String
+	"乗車人員 Boarding passengers／総数 Total"
+	boardingPassengersTotal: Int
+	"乗車人員 Boarding passengers／定期 Commuter Pass"
+	boardingPassengersCommuterPass: Int
+	"乗車人員 Boarding passengers／普通 Tickets"
+	boardingPassengersTickets: Int
+	"降車人員 Deboarding passengers／総数 Total"
+	deboardingPassengersTotal: Int
+	"降車人員 Deboarding passengers／定期 Commuter Pass"
+	deboardingPassengersCommuterPass: Int
+	"降車人員 Deboarding passengers／普通 Tickets"
+	deboardingPassengersTickets: Int
+}
+
+"One row of table 4-11 of the Tokyo Statistical Yearbook of 2024: Transportation by Private Railways."
+type TokyoTransportationByPrivateRailways {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"会社名"
+	companyNameJapanese: String
+	"Company name"
+	companyName: String
+	"系統"
+	lineJapanese: String
+	"Line"
+	line: String
+	"旅客営業キロ Passenger rail length(km)"
+	passengerRailLengthKm: Float
+	"駅数 Stations 1)"
+	stations: Int
+	"旅客延千人キロ Total passenger-kilometers in thousands／総数 Total"
+	totalPassengerKilometersInThousandsTotal: Int
+	"旅客延千人キロ Total passenger-kilometers in thousands／定期 Commuter Pass"
+	totalPassengerKilometersInThousandsCommuterPass: Int
+	"旅客延千人キロ Total passenger-kilometers in thousands／普通 Tickets"
+	totalPassengerKilometersInThousandsTickets: Int
+}
+
+"One row of table 4-12 of the Tokyo Statistical Yearbook of 2024: Number of Passengers on Private Railway Trains by Station."
+type TokyoNumberOfPassengersOnPrivateRailwayTrainsByStation {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"会社名"
+	companyNameJapanese: String
+	"Company name"
+	companyName: String
+	"系統"
+	lineJapanese: String
+	"Line"
+	line: String
+	"駅"
+	stationJapanese: String
+	"Station"
+	station: String
+	"マーク Mark"
+	mark: String
+	"乗車人員 Boarding passengers／総数 Total"
+	boardingPassengersTotal: Int
+	"乗車人員 Boarding passengers／定期 Commuter Pass"
+	boardingPassengersCommuterPass: Int
+	"乗車人員 Boarding passengers／普通 Tickets"
+	boardingPassengersTickets: Int
+	"降車人員 Deboarding passengers／総数 Total"
+	deboardingPassengersTotal: Int
+	"降車人員 Deboarding passengers／定期 Commuter Pass"
+	deboardingPassengersCommuterPass: Int
+	"降車人員 Deboarding passengers／普通 Tickets"
+	deboardingPassengersTickets: Int
+}
+
+"One row of table 4-13 (1) of the Tokyo Statistical Yearbook of 2024: Operations of Subways, (1) Tokyo Metro Co.,Ltd.."
+type TokyoOperationsOfSubwaysTokyoMetroCoLtd {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"系統"
+	lineJapanese: String
+	"Line"
+	line: String
+	"旅客営業キロ Passenger rail length(km)"
+	passengerRailLengthKm: Float
+	"駅数 Stations"
+	stations: Int
+	"旅客延千人キロ Total passenger-kilometers in thousands／総数 Total"
+	totalPassengerKilometersInThousandsTotal: Int
+	"旅客延千人キロ Total passenger-kilometers in thousands／定期 Commuter Pass"
+	totalPassengerKilometersInThousandsCommuterPass: Int
+	"旅客延千人キロ Total passenger-kilometers in thousands／普通 Tickets"
+	totalPassengerKilometersInThousandsTickets: Int
+}
+
+"One row of table 4-13 (2) of the Tokyo Statistical Yearbook of 2024: Operations of Subways, (2) Toei Subway."
+type TokyoOperationsOfSubwaysToeiSubway {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"系統"
+	lineJapanese: String
+	"Line"
+	line: String
+	"営業キロ Length of line(km)"
+	lengthOfLineKm: Float
+	"駅数 Stations"
+	stations: Int
+	"在籍車両数 Vehicles owned"
+	vehiclesOwned: Int
+	"旅客延千人キロ Total passenger-kilometers in thousands／総数 Total"
+	totalPassengerKilometersInThousandsTotal: Int
+	"旅客延千人キロ Total passenger-kilometers in thousands／定期 Commuter Pass"
+	totalPassengerKilometersInThousandsCommuterPass: Int
+	"旅客延千人キロ Total passenger-kilometers in thousands／普通 Tickets"
+	totalPassengerKilometersInThousandsTickets: Int
+	"使用車両数 Vehicles used"
+	vehiclesUsed: Int
+	"走行キロ Distance traveled／列車 Trains(km)"
+	distanceTraveledTrainsKm: Int
+	"走行キロ Distance traveled／客車 Vehicles(km)"
+	distanceTraveledVehiclesKm: Int
+	"輸送人員 Passengers 1)"
+	passengers: Int
+	"旅客運賃収入 Passenger fare revenue(千円 1000yen)"
+	passengerFareRevenue1000yen: Int
+	"使用電力量 Electric power used(Kwh)"
+	electricPowerUsedKwh: Int
+}
+
+"One row of table 4-14 of the Tokyo Statistical Yearbook of 2024: Number of Passengers on Subway Trains by Station."
+type TokyoNumberOfPassengersOnSubwayTrainsByStation {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"会社名"
+	companyNameJapanese: String
+	"Company name"
+	companyName: String
+	"系統"
+	lineJapanese: String
+	"Line"
+	line: String
+	"駅"
+	stationJapanese: String
+	"Station"
+	station: String
+	"マーク Mark"
+	mark: String
+	"乗車人員 Boarding passengers／総数 Total"
+	boardingPassengersTotal: Int
+	"乗車人員 Boarding passengers／定期 Commuter Pass"
+	boardingPassengersCommuterPass: Int
+	"乗車人員 Boarding passengers／普通 Tickets"
+	boardingPassengersTickets: Int
+	"降車人員 Deboarding passengers／総数 Total"
+	deboardingPassengersTotal: Int
+	"降車人員 Deboarding passengers／定期 Commuter Pass"
+	deboardingPassengersCommuterPass: Int
+	"降車人員 Deboarding passengers／普通 Tickets"
+	deboardingPassengersTickets: Int
+}
+
+"One row of table 4-15 of the Tokyo Statistical Yearbook of 2024: Volume of Freight Transported by Japan Freight Railway Company by Station."
+type TokyoVolumeOfFreightTransportedByJapanFreightRailwayCompanyByStation {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"系統"
+	lineJapanese: String
+	"Line"
+	line: String
+	"駅"
+	stationJapanese: String
+	"Station"
+	station: String
+	"マーク Mark"
+	mark: String
+	"総数 Total／発 Departure"
+	totalDeparture: Int
+	"総数 Total／着 Arrival"
+	totalArrival: Int
+	"車扱貨物 Carload freight／発 Departure"
+	carloadFreightDeparture: Int
+	"車扱貨物 Carload freight／着 Arrival"
+	carloadFreightArrival: Int
+	"コンテナ貨物 Container freight／発 Departure"
+	containerFreightDeparture: Int
+	"コンテナ貨物 Container freight／着 Arrival"
+	containerFreightArrival: Int
+}
+
+"One row of table 4-16 of the Tokyo Statistical Yearbook of 2024: Volume of Freight Transported by Trucks."
+type TokyoVolumeOfFreightTransportedByTrucks {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"総数 Total"
+	total: Int
+	"営業用 For business／普通車 Ordinary"
+	forBusinessOrdinary: Int
+	"営業用 For business／小型車 Small"
+	forBusinessSmall: Int
+	"営業用 For business／特殊用途車 Special purpose"
+	forBusinessSpecialPurpose: Int
+	"営業用 For business／軽自動車 Light motor vehicles"
+	forBusinessLightMotorVehicles: Int
+	"自家用 For private use／普通車 Medium 1)"
+	forPrivateUseMedium: Int
+	"自家用 For private use／小型車 Small 1)"
+	forPrivateUseSmall: Int
+}
+
+"One row of table 4-17 of the Tokyo Statistical Yearbook of 2024: Transportation by Passenger Cars."
+type TokyoTransportationByPassengerCars {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Fiscal year"
+	fiscalYear: Int
+	"人員 Passengers／総数 Total"
+	passengersTotal: Int
+	"人員 Passengers／営業用 For business／バス Buses"
+	passengersForBusinessBuses: Int
+	"人員 Passengers／営業用 For business／乗用 Cars"
+	passengersForBusinessCars: Int
+	"千人キロ Passenger-kilometers in thousands／総数 Total"
+	passengerKilometersInThousandsTotal: Int
+	"千人キロ Passenger-kilometers in thousands／営業用 For business／バス Buses"
+	passengerKilometersInThousandsForBusinessBuses: Int
+	"千人キロ Passenger-kilometers in thousands／営業用 For business／乗用 Cars"
+	passengerKilometersInThousandsForBusinessCars: Int
+}
+
+"One row of table 4-18 of the Tokyo Statistical Yearbook of 2024: Number and Gross Tonnage of Arriving Vessels(Port of Tokyo)."
+type TokyoNumberAndGrossTonnageOfArrivingVesselsPortOfTokyo {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"総数 Total／隻数 Number"
+	totalNumber: Int
+	"総数 Total／総トン数 GT"
+	totalGt: Int
+	"外航船 Seagoing ships／計 Total／隻数 Number"
+	seagoingShipsTotalNumber: Int
+	"外航船 Seagoing ships／計 Total／総トン数 GT"
+	seagoingShipsTotalGt: Int
+	"外航船 Seagoing ships／外国船 Foreign ships／隻数 Number"
+	seagoingShipsForeignShipsNumber: Int
+	"外航船 Seagoing ships／外国船 Foreign ships／総トン数 GT"
+	seagoingShipsForeignShipsGt: Int
+	"外航船 Seagoing ships／日本船 Japanese ships／隻数 Number"
+	seagoingShipsJapaneseShipsNumber: Int
+	"外航船 Seagoing ships／日本船 Japanese ships／総トン数 GT"
+	seagoingShipsJapaneseShipsGt: Int
+	"内航船 Coastel vessels／隻数 Number 1)"
+	coastelVesselsNumber: Int
+	"内航船 Coastel vessels／総トン数 GT 1)"
+	coastelVesselsGt: Int
+}
+
+"One row of table 4-19 of the Tokyo Statistical Yearbook of 2024: Number of Passengers by Vessel Route (Port of Tokyo)."
+type TokyoNumberOfPassengersByVesselRoute {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: Int
+	"Month"
+	month: String
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"総数 Total"
+	total: Int
+	"北海道 Hokkaido"
+	hokkaido: Int
+	"九州 Kyushu"
+	kyushu: Int
+	"四国 Shikoku"
+	shikoku: Int
+	"沖縄 Okinawa"
+	okinawa: Int
+	"伊豆諸島 Izu islands"
+	izuIslands: Int
+	"伊豆諸島 Izu islands／うち of which／大島 Oshima"
+	izuIslandsOfWhichOshima: Int
+	"伊豆諸島 Izu islands／うち of which／三宅島 Miyakejima"
+	izuIslandsOfWhichMiyakejima: Int
+	"伊豆諸島 Izu islands／うち of which／八丈島 Hachijojima"
+	izuIslandsOfWhichHachijojima: Int
+	"小笠原 Ogasawara"
+	ogasawara: Int
+	"その他 Others"
+	others: Int
+	"外国 Overseas 1)"
+	overseas: Int
+}
+
+"One row of table 4-20 of the Tokyo Statistical Yearbook of 2024: Number and Gross Tonnage of Arriving Vessels (Harbors of Islands)."
+type TokyoNumberAndGrossTonnageOfArrivingVessels {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"港"
+	harborJapanese: String
+	"Harbor"
+	harbor: String
+	"総数 Total／隻数 Number"
+	totalNumber: Int
+	"総数 Total／総トン数 GT"
+	totalGt: Int
+	"内航商船 Coasters／隻数 Number"
+	coastersNumber: Int
+	"内航商船 Coasters／総トン数 GT"
+	coastersGt: Int
+	"漁船、避難船、その他 Fishing boats， ships taking shelter， etc.／隻数 Number"
+	fishingBoatsShipsTakingShelterEtcNumber: Int
+	"漁船、避難船、その他 Fishing boats， ships taking shelter， etc.／総トン数 GT"
+	fishingBoatsShipsTakingShelterEtcGt: Int
+}
+
+"One row of table 4-21 of the Tokyo Statistical Yearbook of 2024: Number of Passengers by Harbor (Harbors of Islands)."
+type TokyoNumberOfPassengersByHarbor {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"地域"
+	districtJapanese: String
+	"District"
+	district: String
+	"港"
+	harborJapanese: String
+	"Harbor"
+	harbor: String
+	"総数 Total"
+	total: Int
+	"乗船人員 Boarding passengers"
+	boardingPassengers: Int
+	"降船人員 Deboarding passengers"
+	deboardingPassengers: Int
+}
+
+"One row of table 4-22 (1) of the Tokyo Statistical Yearbook of 2024: Transportation by Air, (1) Tokyo International Airport (Haneda)."
+type TokyoTransportationByAirTokyoInternationalAirport {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: Int
+	"Month"
+	month: String
+	"旅客数（人） Passengers(Person)／国内線 Domestic／乗客 Boarding"
+	passengersPersonDomesticBoarding: Int
+	"旅客数（人） Passengers(Person)／国内線 Domestic／降客 Deboarding"
+	passengersPersonDomesticDeboarding: Int
+	"旅客数（人） Passengers(Person)／国際線 International／乗客 Boarding"
+	passengersPersonInternationalBoarding: Int
+	"旅客数（人） Passengers(Person)／国際線 International／降客 Deboarding"
+	passengersPersonInternationalDeboarding: Int
+	"旅客数（人） Passengers(Person)／国際線 International／通過 Direct transit"
+	passengersPersonInternationalDirectTransit: Int
+	"貨物（トン） Freight(ton)／国内線 Domestic／積荷 Loaded"
+	freightTonDomesticLoaded: Int
+	"貨物（トン） Freight(ton)／国内線 Domestic／降荷 Unloaded"
+	freightTonDomesticUnloaded: Int
+	"貨物（トン） Freight(ton)／国際線 International／積荷 Loaded"
+	freightTonInternationalLoaded: Int
+	"貨物（トン） Freight(ton)／国際線 International／降荷 Unloaded"
+	freightTonInternationalUnloaded: Int
+	"郵便物（トン） Mail(ton)／国内線 Domestic／積荷 Loaded"
+	mailTonDomesticLoaded: Int
+	"郵便物（トン） Mail(ton)／国内線 Domestic／降荷 Unloaded"
+	mailTonDomesticUnloaded: Int
+	"郵便物（トン） Mail(ton)／国際線 International／積荷 Loaded"
+	mailTonInternationalLoaded: Int
+	"郵便物（トン） Mail(ton)／国際線 International／降荷 Unloaded"
+	mailTonInternationalUnloaded: Int
+}
+
+"One row of table 4-22 (2) of the Tokyo Statistical Yearbook of 2024: Transportation by Air, (2) Narita International Airport."
+type TokyoTransportationByAirNaritaInternationalAirport {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: Int
+	"Month"
+	month: String
+	"旅客数（人） Passengers(Person)／国内線 Domestic／乗客 Boarding"
+	passengersPersonDomesticBoarding: Int
+	"旅客数（人） Passengers(Person)／国内線 Domestic／降客 Deboarding"
+	passengersPersonDomesticDeboarding: Int
+	"旅客数（人） Passengers(Person)／国際線 International／乗客 Boarding"
+	passengersPersonInternationalBoarding: Int
+	"旅客数（人） Passengers(Person)／国際線 International／降客 Deboarding"
+	passengersPersonInternationalDeboarding: Int
+	"旅客数（人） Passengers(Person)／国際線 International／通過 Direct transit"
+	passengersPersonInternationalDirectTransit: Int
+	"貨物（トン） Freight(ton)／国内線 Domestic／積荷 Loaded"
+	freightTonDomesticLoaded: Int
+	"貨物（トン） Freight(ton)／国内線 Domestic／降荷 Unloaded"
+	freightTonDomesticUnloaded: Int
+	"貨物（トン） Freight(ton)／国際線 International／積荷 Loaded"
+	freightTonInternationalLoaded: Int
+	"貨物（トン） Freight(ton)／国際線 International／降荷 Unloaded"
+	freightTonInternationalUnloaded: Int
+	"郵便物（トン） Mail(ton)／国内線 Domestic／積荷 Loaded"
+	mailTonDomesticLoaded: Int
+	"郵便物（トン） Mail(ton)／国内線 Domestic／降荷 Unloaded"
+	mailTonDomesticUnloaded: Int
+	"郵便物（トン） Mail(ton)／国際線 International／積荷 Loaded"
+	mailTonInternationalLoaded: Int
+	"郵便物（トン） Mail(ton)／国際線 International／降荷 Unloaded"
+	mailTonInternationalUnloaded: Int
+}
+
+"One row of table 4-22 (3) of the Tokyo Statistical Yearbook of 2024: Transportation by Air, (3) Other Airports (Domestic)."
+type TokyoTransportationByAirOtherAirports {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: Int
+	"Month"
+	month: String
+	"調布飛行場 Chofu Airport／旅客数（人） Passengers(Person)／乗客 Boarding"
+	chofuAirportPassengersPersonBoarding: Int
+	"調布飛行場 Chofu Airport／旅客数（人） Passengers(Person)／降客 Deboarding"
+	chofuAirportPassengersPersonDeboarding: Int
+	"大島空港 Oshima Airport／旅客数（人） Passengers(Person)／乗客 Boarding"
+	oshimaAirportPassengersPersonBoarding: Int
+	"大島空港 Oshima Airport／旅客数（人） Passengers(Person)／降客 Deboarding"
+	oshimaAirportPassengersPersonDeboarding: Int
+	"大島空港 Oshima Airport／貨物(Kg) Freight(Kg)／積荷 Loaded"
+	oshimaAirportKgFreightKgLoaded: Int
+	"大島空港 Oshima Airport／貨物(Kg) Freight(Kg)／降荷 Unloaded"
+	oshimaAirportKgFreightKgUnloaded: Int
+	"大島空港 Oshima Airport／郵便物(Kg) Mail(Kg)／積荷 Loaded"
+	oshimaAirportKgMailKgLoaded: Int
+	"大島空港 Oshima Airport／郵便物(Kg) Mail(Kg)／降荷 Unloaded"
+	oshimaAirportKgMailKgUnloaded: Int
+	"三宅島空港 Miyakejima Airport／旅客数（人） Passengers(Person)／乗客 Boarding"
+	miyakejimaAirportPassengersPersonBoarding: Int
+	"三宅島空港 Miyakejima Airport／旅客数（人） Passengers(Person)／降客 Deboarding"
+	miyakejimaAirportPassengersPersonDeboarding: Int
+	"三宅島空港 Miyakejima Airport／貨物(Kg) Freight(Kg)／積荷 Loaded"
+	miyakejimaAirportKgFreightKgLoaded: Int
+	"三宅島空港 Miyakejima Airport／貨物(Kg) Freight(Kg)／降荷 Unloaded"
+	miyakejimaAirportKgFreightKgUnloaded: Int
+	"三宅島空港 Miyakejima Airport／郵便物(Kg) Mail(Kg)／積荷 Loaded"
+	miyakejimaAirportKgMailKgLoaded: Int
+	"三宅島空港 Miyakejima Airport／郵便物(Kg) Mail(Kg)／降荷 Unloaded"
+	miyakejimaAirportKgMailKgUnloaded: Int
+	"八丈島空港 Hachijojima Airport／旅客数（人） Passengers(Person)／乗客 Boarding"
+	hachijojimaAirportPassengersPersonBoarding: Int
+	"八丈島空港 Hachijojima Airport／旅客数（人） Passengers(Person)／降客 Deboarding"
+	hachijojimaAirportPassengersPersonDeboarding: Int
+	"八丈島空港 Hachijojima Airport／貨物(Kg) Freight(Kg)／積荷 Loaded"
+	hachijojimaAirportKgFreightKgLoaded: Int
+	"八丈島空港 Hachijojima Airport／貨物(Kg) Freight(Kg)／降荷 Unloaded"
+	hachijojimaAirportKgFreightKgUnloaded: Int
+	"八丈島空港 Hachijojima Airport／郵便物(Kg) Mail(Kg)／積荷 Loaded"
+	hachijojimaAirportKgMailKgLoaded: Int
+	"八丈島空港 Hachijojima Airport／郵便物(Kg) Mail(Kg)／降荷 Unloaded"
+	hachijojimaAirportKgMailKgUnloaded: Int
+	"新島空港 Niijima Airport／旅客数（人） Passengers(Person)／乗客 Boarding"
+	niijimaAirportPassengersPersonBoarding: Int
+	"新島空港 Niijima Airport／旅客数（人） Passengers(Person)／降客 Deboarding"
+	niijimaAirportPassengersPersonDeboarding: Int
+	"新島空港 Niijima Airport／貨物(Kg) Freight(Kg)／積荷 Loaded"
+	niijimaAirportKgFreightKgLoaded: Int
+	"新島空港 Niijima Airport／貨物(Kg) Freight(Kg)／降荷 Unloaded"
+	niijimaAirportKgFreightKgUnloaded: Int
+	"新島空港 Niijima Airport／郵便物(Kg) Mail(Kg)／積荷 Loaded"
+	niijimaAirportKgMailKgLoaded: Int
+	"新島空港 Niijima Airport／郵便物(Kg) Mail(Kg)／降荷 Unloaded"
+	niijimaAirportKgMailKgUnloaded: Int
+	"神津島空港 Kozushima Airport／旅客数（人） Passengers(Person)／乗客 Boarding"
+	kozushimaAirportPassengersPersonBoarding: Int
+	"神津島空港 Kozushima Airport／旅客数（人） Passengers(Person)／降客 Deboarding"
+	kozushimaAirportPassengersPersonDeboarding: Int
+	"神津島空港 Kozushima Airport／貨物(Kg) Freight(Kg)／積荷 Loaded"
+	kozushimaAirportKgFreightKgLoaded: Int
+	"神津島空港 Kozushima Airport／貨物(Kg) Freight(Kg)／降荷 Unloaded"
+	kozushimaAirportKgFreightKgUnloaded: Int
+	"神津島空港 Kozushima Airport／郵便物(Kg) Mail(Kg)／積荷 Loaded"
+	kozushimaAirportKgMailKgLoaded: Int
+	"神津島空港 Kozushima Airport／郵便物(Kg) Mail(Kg)／降荷 Unloaded"
+	kozushimaAirportKgMailKgUnloaded: Int
+}
+
+"One row of table 4-23 of the Tokyo Statistical Yearbook of 2024: Regular Commercial Warehouses."
+type TokyoRegularCommercialWarehouses {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: Int
+	"Month"
+	month: String
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"総数 Total"
+	total: Int
+	"農、水産品 Agricultural and fishery products"
+	agriculturalAndFisheryProducts: Int
+	"金属 Metals"
+	metals: Int
+	"金属製品、機械 Metal products and machinery"
+	metalProductsAndMachinery: Int
+	"窯業品 Ceramics"
+	ceramics: Int
+	"化学工業品 Chemicals"
+	chemicals: Int
+	"紙、パルプ Paper and pulp"
+	paperAndPulp: Int
+	"繊維工業品 Textiles"
+	textiles: Int
+	"食料工業品 Processed food"
+	processedFood: Int
+	"雑工業品 Miscellaneous manufactured articles"
+	miscellaneousManufacturedArticles: Int
+	"雑品 Miscellaneous"
+	miscellaneous: Int
+}
+
+"One row of table 4-24 of the Tokyo Statistical Yearbook of 2024: Number of Persons Entering or Departing Japan by Seaport or Airport."
+type TokyoNumberOfPersonsEnteringOrDepartingJapanBySeaportOrAirport {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"港または空港"
+	seaportOrAirportJapanese: String
+	"Seaport or airport"
+	seaportOrAirport: String
+	"総数 Total"
+	total: Int
+	"出国者 Departure／計 Total"
+	departureTotal: Int
+	"出国者 Departure／日本人 Japanese"
+	departureJapanese: Int
+	"出国者 Departure／外国人 Foreigner"
+	departureForeigner: Int
+	"出国者 Departure／協定該当者 Under the status of forces agreement 1)"
+	departureUnderTheStatusOfForcesAgreement: Int
+	"入国者 Entry／計 Total"
+	entryTotal: Int
+	"入国者 Entry／日本人 Japanese"
+	entryJapanese: Int
+	"入国者 Entry／外国人 Foreigner"
+	entryForeigner: Int
+	"入国者 Entry／協定該当者 Under the status of forces agreement 1)"
+	entryUnderTheStatusOfForcesAgreement: Int
+}
+
+"One row of table 4-25 (1) of the Tokyo Statistical Yearbook of 2024: Number of Foreign Nationals Entering or Departing Japan by Seaport and Airport, and by Nationality, (1) Deperture."
+type TokyoForeignNationalsDepartingJapanBySeaportAirportAndNationality {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"国名"
+	countryJapanese: String
+	"Country"
+	country: String
+	"東京 Tokyo／港 Seaport"
+	tokyoSeaport: Int
+	"羽田 Haneda／空港 Airport"
+	hanedaAirport: Int
+	"成田 Narita／空港 Airport"
+	naritaAirport: Int
+}
+
+"One row of table 4-25 (2) of the Tokyo Statistical Yearbook of 2024: Number of Foreign Nationals Entering or Departing Japan by Seaport and Airport, and by Nationality, (2) Entry."
+type TokyoForeignNationalsEnteringJapanBySeaportAirportAndNationality {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"国名"
+	countryJapanese: String
+	"Country"
+	country: String
+	"東京 Tokyo／港 Seaport"
+	tokyoSeaport: Int
+	"羽田 Haneda／空港 Airport"
+	hanedaAirport: Int
+	"成田 Narita／空港 Airport"
+	naritaAirport: Int
+}
+
+"One row of table 4-26 of the Tokyo Statistical Yearbook of 2024: Estimated Number of Tourists ( Unique Visitors )."
+type TokyoEstimatedNumberOfTourists {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: String
+	"観光入込客数 Number of tourists／総数 Total"
+	numberOfTouristsTotal: Int
+	"観光入込客数 Number of tourists／対前年同期増減率 Year-over-year % change (%)"
+	numberOfTouristsYearOverYearChange: Float
+	"観光入込客数 Number of tourists／日本在住者 Domestic tourists"
+	numberOfTouristsDomesticTourists: Int
+	"観光入込客数 Number of tourists／対前年同期増減率 Year-over-year % change (%)1"
+	numberOfTouristsYearOverYearChange1: Float
+	"観光入込客数 Number of tourists／外国在住者 International tourists"
+	numberOfTouristsInternationalTourists: Int
+	"観光入込客数 Number of tourists／対前年同期増減率 Year-over-year % change (%)2"
+	numberOfTouristsYearOverYearChange2: Float
+	"観光入込客数 Number of tourists／宿泊客 Overnight visitors／総数 Total"
+	numberOfTouristsOvernightVisitorsTotal: Int
+	"観光入込客数 Number of tourists／宿泊客 Overnight visitors／対前年同期増減率 Year-over-year % change (%)"
+	numberOfTouristsOvernightVisitorsYearOverYearChange: Float
+	"観光入込客数 Number of tourists／宿泊客 Overnight visitors／日本在住者 Domestic tourists"
+	numberOfTouristsOvernightVisitorsDomesticTourists: Int
+	"観光入込客数 Number of tourists／宿泊客 Overnight visitors／対前年同期増減率 Year-over-year % change (%)1"
+	numberOfTouristsOvernightVisitorsYearOverYearChange1: Float
+	"観光入込客数 Number of tourists／宿泊客 Overnight visitors／外国在住者 International tourists"
+	numberOfTouristsOvernightVisitorsInternationalTourists: Int
+	"観光入込客数 Number of tourists／宿泊客 Overnight visitors／対前年同期増減率 Year-over-year % change (%)2"
+	numberOfTouristsOvernightVisitorsYearOverYearChange2: Float
+	"観光入込客数 Number of tourists／日帰り客 Same-day visitors／総数 Total"
+	numberOfTouristsSameDayVisitorsTotal: Int
+	"観光入込客数 Number of tourists／日帰り客 Same-day visitors／対前年同期増減率 Year-over-year % change (%)"
+	numberOfTouristsSameDayVisitorsYearOverYearChange: Float
+	"観光入込客数 Number of tourists／日帰り客 Same-day visitors／日本在住者 Domestic tourists"
+	numberOfTouristsSameDayVisitorsDomesticTourists: Int
+	"観光入込客数 Number of tourists／日帰り客 Same-day visitors／対前年同期増減率 Year-over-year % change (%)1"
+	numberOfTouristsSameDayVisitorsYearOverYearChange1: Float
+	"観光入込客数 Number of tourists／日帰り客 Same-day visitors／外国在住者 International tourists"
+	numberOfTouristsSameDayVisitorsInternationalTourists: Int
+	"観光入込客数 Number of tourists／日帰り客 Same-day visitors／対前年同期増減率 Year-over-year % change (%)2"
+	numberOfTouristsSameDayVisitorsYearOverYearChange2: Float
+}
+
+"One row of table 4-27 of the Tokyo Statistical Yearbook of 2024: Estimated Tourism Consumption."
+type TokyoEstimatedTourismConsumption {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: String
+	"観光入込客 Tourists／総数Total"
+	touristsTotal: Int
+	"観光入込客 Tourists／対前年同期増減率 Year-over-year % change (%)"
+	touristsYearOverYearChange: Float
+	"観光入込客 Tourists／日本在住者 Domestic tourists"
+	touristsDomesticTourists: Int
+	"観光入込客 Tourists／対前年同期増減率 Year-over-year % change (%)1"
+	touristsYearOverYearChange1: Float
+	"観光入込客 Tourists／外国在住者 International tourists"
+	touristsInternationalTourists: Int
+	"観光入込客 Tourists／対前年同期増減率 Year-over-year % change (%)2"
+	touristsYearOverYearChange2: Float
+}
+
+"One row of table 4-28 of the Tokyo Statistical Yearbook of 2024: Lodging Facilities and Room Occupancy Rates."
+type TokyoLodgingFacilitiesAndRoomOccupancyRates {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"宿泊施設数 Number of lodging facilities 2)3)"
+	numberOfLodgingFacilities: Int
+	"客室稼働率 Room occupancy rates (%) 2)3)"
+	roomOccupancyRates: Float
+	"客室稼働率 Room occupancy rates／宿泊施設タイプ Accommodation type／旅館 Japanese-style hotel (Ryokan) (%) 2)3)"
+	roomOccupancyRatesAccommodationTypeJapaneseStyleHotelRyokan: Float
+	"客室稼働率 Room occupancy rates／宿泊施設タイプ Accommodation type／リゾートホテル Resort hotel (%) 2)3)"
+	roomOccupancyRatesAccommodationTypeResortHotel: Float
+	"客室稼働率 Room occupancy rates／宿泊施設タイプ Accommodation type／ビジネスホテル Business hotel (%) 2)3)"
+	roomOccupancyRatesAccommodationTypeBusinessHotel: Float
+	"客室稼働率 Room occupancy rates／宿泊施設タイプ Accommodation type／シティホテル City hotel (%) 2)3)"
+	roomOccupancyRatesAccommodationTypeCityHotel: Float
+	"客室稼働率 Room occupancy rates／宿泊施設タイプ Accommodation type／会社・団体の宿泊所 Lodging of a firm or group (%) 2)3)"
+	roomOccupancyRatesAccommodationTypeLodgingOfAFirmOrGroup: Float
+}
+
+"One row of table 4-29 of the Tokyo Statistical Yearbook of 2024: Use of Lodging Facilities."
+type TokyoUseOfLodgingFacilities {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"月次"
+	monthJapanese: Int
+	"Month"
+	month: String
+	"延べ宿泊者数 Total number of overnight guests 1)"
+	totalNumberOfOvernightGuests: Int
+	"延べ宿泊者数 Total number of overnight guests／観光目的の宿泊者が50％以上 At least 50% of guests were \"sightseeing oriented guests\" 1) 2)"
+	totalNumberOfOvernightGuestsAtLeast50OfGuestsWereSightseeingOrientedGuests: Int
+	"延べ宿泊者数 Total number of overnight guests／観光目的の宿泊者が50％未満 Less than 50% of guests were \"sightseeing oriented guests\" 1) 3)"
+	totalNumberOfOvernightGuestsLessThan50OfGuestsWereSightseeingOrientedGuests: Int
+	"延べ宿泊者数 Total number of overnight guests／うち外国人延べ宿泊者数 of which Overnight international guests 1)"
+	totalNumberOfOvernightGuestsOfWhichOvernightInternationalGuests: Int
+	"延べ宿泊者数 Total number of overnight guests／うち外国人延べ宿泊者数 of which Overnight international guests／観光目的の宿泊者が50％以上 At least 50% of guests were \"sightseeing oriented guests\" 1)2)"
+	totalNumberOfOvernightGuestsOfWhichOvernightInternationalGuestsAtLeast50OfGuestsWereSightseeingOrientedGuests: Int
+	"延べ宿泊者数 Total number of overnight guests／うち外国人延べ宿泊者数 of which Overnight international guests／観光目的の宿泊者が50％未満 Less than 50% of guests were \"sightseeing oriented guests\" 1)3)"
+	totalNumberOfOvernightGuestsOfWhichOvernightInternationalGuestsLessThan50OfGuestsWereSightseeingOrientedGuests: Int
+}
+
+"One row of table 4-30 of the Tokyo Statistical Yearbook of 2024: Overnight International Guests by Nationality/Place of Origin ( at Facilities with 10 or More Employees )."
+type TokyoOvernightInternationalGuestsByNationalityPlaceOfOrigin {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"外国人延べ宿泊者数 Number of overnight international guests 1)"
+	numberOfOvernightInternationalGuests: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／韓国 Republic of Korea 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesRepublicOfKorea: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／中国 China 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesChina: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／香港 Hong Kong 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesHongKong: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／台湾 Taiwan 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesTaiwan: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／米国 United States of America 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesUnitedStatesOfAmerica: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／カナダ Canada 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesCanada: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／英国 United Kingdom 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesUnitedKingdom: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／ドイツ Germany 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesGermany: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／フランス France 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesFrance: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／ロシア Russia 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesRussia: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／シンガポール Singapore 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesSingapore: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／タイ Thailand 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesThailand: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／マレーシア Malaysia 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesMalaysia: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／インド India 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesIndia: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／オーストラリア Australia 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesAustralia: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／インドネシア Indonesia 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesIndonesia: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／ベトナム Viet Nam 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesVietNam: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／フィリピン Philippines 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesPhilippines: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／イタリア Italy 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesItaly: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／スペイン Spain 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesSpain: Int
+	"外国人延べ宿泊者数 Number of overnight international guests／国籍（出身地）（21区分） Nationality／place of origin (21 categories)／その他 Others 1)"
+	numberOfOvernightInternationalGuests21NationalityPlaceOfOrigin21CategoriesOthers: Int
+}

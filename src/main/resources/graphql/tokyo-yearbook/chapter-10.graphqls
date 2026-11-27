@@ -1,0 +1,237 @@
+# The Tokyo Statistical Yearbook of 2024, chapter 10. This file is generated: yearbook.graphqls in this
+# folder says how.
+
+extend type Query {
+
+	"""
+	Received Agricultural Products by Item. Table 10-1 of the Tokyo Statistical Yearbook of 2024, 10-1 品目別農産物の入荷数量, which has
+	72 rows. Each row has row, its number in the table, and the columns of the table, such as
+	level, itemJapanese, item, year2022Quantity, year2022Value, year2023Quantity and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "level", order: DESC, limit: 3 returns the three rows with the highest level.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoReceivedAgriculturalProductsByItem(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoReceivedAgriculturalProductsByItem!]
+
+	"""
+	Received Fishery Products by Item. Table 10-2 of the Tokyo Statistical Yearbook of 2024, 10-2 品目別水産物の入荷数量, which has
+	46 rows. Each row has row, its number in the table, and the columns of the table, such as
+	level, itemJapanese, item, year2022Quantity, year2022Value, year2023Quantity and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "level", order: DESC, limit: 3 returns the three rows with the highest level.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoReceivedFisheryProductsByItem(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoReceivedFisheryProductsByItem!]
+
+	"""
+	Total Transactions in Livestock Products by Type of Livestock. Table 10-3 of the Tokyo Statistical Yearbook of 2024, 10-3 畜産物の畜種別取扱高, which has
+	11 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, classificationJapanese, classification, totalNumberNumber, totalWeightKg, totalValueInThousandsOfYen.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTotalTransactionsInLivestockProductsByTypeOfLivestock(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTotalTransactionsInLivestockProductsByTypeOfLivestock!]
+
+	"""
+	Total Transactions in Flowers by Type. Table 10-4 of the Tokyo Statistical Yearbook of 2024, 10-4 花きの部類別取扱高, which has
+	11 rows. Each row has row, its number in the table, and the columns of the table, such as
+	year, classificationJapanese, classification, number, valueInThousandsOfYen.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "year", order: DESC, limit: 3 returns the three rows with the highest year.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoTotalTransactionsInFlowersByType(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoTotalTransactionsInFlowersByType!]
+
+	"""
+	Shipment to Retailers from The Central Wholesale Market. Table 10-5 of the Tokyo Statistical Yearbook of 2024, 10-5 中央卸売市場からの販売先数量, which has
+	5 rows. Each row has row, its number in the table, and the columns of the table, such as
+	itemsAndRetailersJapanese, itemsAndRetailers, total, specialtyStoresFood, semiSpecialtyStoresFood, convenienceStores and more.
+	search keeps the rows in which a text column contains the given text, in upper or lower case.
+	sortBy takes the name of a field of the row, and order is ASC for the lowest first or DESC for the highest
+	first: sortBy: "itemsAndRetailersJapanese", order: DESC, limit: 3 returns the three rows with the highest itemsAndRetailersJapanese.
+	Without sortBy the rows keep the order of the table. limit is the number of rows to return, and without
+	it the list holds all rows.
+	"""
+	tokyoShipmentToRetailersFromTheCentralWholesaleMarket(
+		"Keeps the rows in which a text column contains this text."
+		search: String
+		"The name of the field to sort by. A row without a value in that field comes last."
+		sortBy: String
+		"ASC for the lowest first, which is the default, or DESC for the highest first."
+		order: SortOrder
+		"The number of rows to return."
+		limit: Int
+	): [TokyoShipmentToRetailersFromTheCentralWholesaleMarket!]
+
+}
+
+"One row of table 10-1 of the Tokyo Statistical Yearbook of 2024: Received Agricultural Products by Item."
+type TokyoReceivedAgriculturalProductsByItem {
+	"The number of the row in the table, from 1."
+	row: Int
+	"品目階層"
+	level: Int
+	"品目"
+	itemJapanese: String
+	"Item"
+	item: String
+	"令和4年 2022／数量 Quantity"
+	year2022Quantity: Int
+	"令和4年 2022／金額 Value"
+	year2022Value: Int
+	"令和5年 2023／数量 Quantity"
+	year2023Quantity: Int
+	"令和5年 2023／金額 Value"
+	year2023Value: Int
+	"令和6年 2024／数量 Quantity"
+	year2024Quantity: Int
+	"令和6年 2024／金額 Value"
+	year2024Value: Int
+}
+
+"One row of table 10-2 of the Tokyo Statistical Yearbook of 2024: Received Fishery Products by Item."
+type TokyoReceivedFisheryProductsByItem {
+	"The number of the row in the table, from 1."
+	row: Int
+	"品目階層"
+	level: Int
+	"品目"
+	itemJapanese: String
+	"Item"
+	item: String
+	"令和4年 2022／数量 Quantity"
+	year2022Quantity: Int
+	"令和4年 2022／金額 Value"
+	year2022Value: Int
+	"令和5年 2023／数量 Quantity"
+	year2023Quantity: Int
+	"令和5年 2023／金額 Value"
+	year2023Value: Int
+	"令和6年 2024／数量 Quantity"
+	year2024Quantity: Int
+	"令和6年 2024／金額 Value"
+	year2024Value: Int
+}
+
+"One row of table 10-3 of the Tokyo Statistical Yearbook of 2024: Total Transactions in Livestock Products by Type of Livestock."
+type TokyoTotalTransactionsInLivestockProductsByTypeOfLivestock {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"総数 Total／頭数 Number（頭 Number）"
+	totalNumberNumber: Int
+	"総数 Total／重量 Weight（kg）"
+	totalWeightKg: Int
+	"総数 Total／金額 Value（千円 in thousands of yen）"
+	totalValueInThousandsOfYen: Int
+}
+
+"One row of table 10-4 of the Tokyo Statistical Yearbook of 2024: Total Transactions in Flowers by Type."
+type TokyoTotalTransactionsInFlowersByType {
+	"The number of the row in the table, from 1."
+	row: Int
+	"Year"
+	year: Int
+	"区分"
+	classificationJapanese: String
+	"Classification"
+	classification: String
+	"数量 Number"
+	number: Int
+	"金額 Value（千円 in thousands of yen）"
+	valueInThousandsOfYen: Int
+}
+
+"One row of table 10-5 of the Tokyo Statistical Yearbook of 2024: Shipment to Retailers from The Central Wholesale Market."
+type TokyoShipmentToRetailersFromTheCentralWholesaleMarket {
+	"The number of the row in the table, from 1."
+	row: Int
+	"区分及び販売先"
+	itemsAndRetailersJapanese: String
+	"Items and Retailers"
+	itemsAndRetailers: String
+	"計 Total"
+	total: Int
+	"専門小売店 Specialty stores(Food)"
+	specialtyStoresFood: Int
+	"食料品等中心店 Semi-specialty stores(Food)"
+	semiSpecialtyStoresFood: Int
+	"コンビニエンスストア Convenience stores"
+	convenienceStores: Int
+	"食料品スーパー Food supermarkets"
+	foodSupermarkets: Int
+	"総合スーパー General supermarkets"
+	generalSupermarkets: Int
+	"百貨店 Department stores"
+	departmentStores: Int
+	"業務用 Commercial use(Restaurants)"
+	commercialUseRestaurants: Int
+	"食品製造業 花束加工業者 Food manufacturers／Flower processors 1)"
+	foodManufacturersFlowerProcessors: Int
+	"問屋・納入業者 Wholesalers／suppliers"
+	wholesalersSuppliers: Int
+	"輸出または輸出関連事業者 Export or export related businesses 2)"
+	exportOrExportRelatedBusinesses: Int
+	"都内中央卸売市場 Central wholesale markets in Tokyo"
+	centralWholesaleMarketsInTokyo: Int
+	"都内地方卸売市場 Local wholesale markets in Tokyo"
+	localWholesaleMarketsInTokyo: Int
+	"都外中央卸売市場 Central wholesale markets outside Tokyo"
+	centralWholesaleMarketsOutsideTokyo: Int
+	"都外地方卸売市場 Local wholesale markets outside Tokyo"
+	localWholesaleMarketsOutsideTokyo: Int
+	"その他 Others"
+	others: Int
+	"不明 Unknown"
+	unknown: Int
+}
