@@ -19,8 +19,7 @@ import org.springframework.web.client.support.RestClientHttpServiceGroupConfigur
  * Shared setup of the REST services behind the GraphQL schema. A service written by hand
  * is an HTTP interface, imported with <code>@ImportHttpServices</code> into a group of
  * its own, and Spring Boot reads each group's base URL and timeouts from the properties
- * <code>spring.http.serviceclient.&lt;group&gt;.*</code>. A generated service is served
- * by {@link RestOperationFetcher}, with a client from {@link UpstreamClients}.
+ * <code>spring.http.serviceclient.&lt;group&gt;.*</code>.
  */
 @Configuration(proxyBeanMethods = false)
 public class RestUpstreams {

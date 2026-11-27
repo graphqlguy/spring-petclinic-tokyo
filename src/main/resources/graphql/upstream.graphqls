@@ -1,7 +1,0 @@
-# The scalars that the fields of the public services use, besides the clinic's Date.
-
-"""
-A whole number of 64 bits, from -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807. GBIF uses it for counts
-and keys that pass the 2,147,483,647 of Int, such as the number of occurrences.
-"""
-scalar Long
