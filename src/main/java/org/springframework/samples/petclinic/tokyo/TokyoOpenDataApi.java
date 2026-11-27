@@ -18,7 +18,7 @@ import org.springframework.web.service.registry.ImportHttpServices;
  * table of the catalogue is an API of its own, with an id in the path, and
  * <code>https://spec.api.metro.tokyo.lg.jp/spec/{apiId}</code> documents it.
  * <p>
- * The service differs from the other REST services of this project in these ways:
+ * The service differs from most REST services in these ways:
  * <ul>
  * <li>A read is a <code>POST</code>. A <code>GET</code> answers
  * <code>405 Method Not Allowed</code>.</li>

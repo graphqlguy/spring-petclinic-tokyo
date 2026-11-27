@@ -13,7 +13,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * A public service that cannot be reached: its field answers an error that names the
  * service, and the other fields of the same query still answer.
  */
-@SpringBootTest(properties = "petclinic.upstream.gbif.url=http://localhost:1")
+@SpringBootTest(properties = "spring.http.serviceclient.tokyo-open-data.base-url=http://localhost:1")
 @AutoConfigureGraphQlTester
 class UpstreamErrorsTests {
 
@@ -22,11 +22,11 @@ class UpstreamErrorsTests {
 
 	@Test
 	void unreachableServiceNamesItself() {
-		this.graphQl.document("{ gbifNameUsage(usageKey: 5219173) { key } vets { lastName } }")
+		this.graphQl.document("{ tokyoDogRegistrationTotals { fiscalYear } vets { lastName } }")
 			.execute()
 			.errors()
 			.satisfy((errors) -> assertThat(errors).singleElement()
-				.satisfies((error) -> assertThat(error.getMessage()).contains("GBIF").contains("unavailable")))
+				.satisfies((error) -> assertThat(error.getMessage()).contains("Tokyo Metropolitan Government").contains("unavailable")))
 			.path("vets")
 			.entityList(Object.class)
 			.hasSizeGreaterThan(0);

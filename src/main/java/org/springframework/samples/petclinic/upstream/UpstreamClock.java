@@ -10,9 +10,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * The time the application works with: the system clock, or a fixed moment when
- * <code>petclinic.now</code> is set. The <code>mock</code> profile sets it to the moment
- * the answers were recorded, so a question about tomorrow or right now asks the recorded
- * answers on any later day.
+ * <code>petclinic.now</code> is set, which gives a rehearsal the same day on every run.
  */
 @Component
 public class UpstreamClock {

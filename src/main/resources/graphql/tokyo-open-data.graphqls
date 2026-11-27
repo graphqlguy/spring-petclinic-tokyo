@@ -5,7 +5,7 @@
 # TokyoOpenDataApi calls the service, and TokyoDogRegistrationsGraphQLController maps its answer
 # to the types below.
 #
-# How the service is queried, where it differs from the other REST services of this schema:
+# How the service is queried, where it differs from most REST services:
 #
 # - A read is a POST: POST /api/{apiId}/json?limit=1000 with the body {}. A GET answers 405.
 #   Each table has an API of its own, and https://spec.api.metro.tokyo.lg.jp/spec/{apiId}
@@ -26,6 +26,9 @@
 #
 # The table has 62 rows, so every field reads all of them with one request, and the application
 # filters, sorts and pages in memory.
+#
+# The three fields can be null. When the service cannot be reached, its field answers null with an
+# error that names the service, and the clinic's fields in the same query keep their answers.
 
 extend type Query {
 
@@ -59,7 +62,7 @@ extend type Query {
 		page: Int! = 0
 		"The number of municipalities on a page, from 1 to 50. A value outside that range is moved to the nearest limit."
 		size: Int! = 10
-	): TokyoDogRegistrationPage!
+	): TokyoDogRegistrationPage
 
 	"""
 	The dogs of one municipality of Tokyo in every fiscal year from 2004 to 2022, the oldest year first: the
@@ -70,7 +73,7 @@ extend type Query {
 	tokyoDogRegistrationHistory(
 		"The municipality, such as Nerima-ku or 練馬区."
 		municipality: String!
-	): [TokyoDogRegistration!]!
+	): [TokyoDogRegistration!]
 
 	"""
 	The registered dogs and the dogs vaccinated against rabies of all municipalities of Tokyo together, one item
@@ -81,7 +84,7 @@ extend type Query {
 	tokyoDogRegistrationTotals(
 		"Sums the municipalities of one kind. Leave it out for all of Tokyo."
 		kind: TokyoMunicipalityKind
-	): [TokyoDogRegistrationTotal!]!
+	): [TokyoDogRegistrationTotal!]
 }
 
 """

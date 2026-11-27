@@ -14,8 +14,8 @@ class MockUpstreamFilesTests {
 		Path directory;
 		try (MockUpstreamFiles files = MockUpstreamFiles.copy("mock-upstreams")) {
 			directory = files.directory();
-			assertThat(directory.resolve("mappings/gbif.json")).exists();
-			try (var bodies = Files.list(directory.resolve("__files/gbif"))) {
+			assertThat(directory.resolve("mappings/tokyo-open-data.json")).exists();
+			try (var bodies = Files.list(directory.resolve("__files/tokyo-open-data"))) {
 				assertThat(bodies).isNotEmpty();
 			}
 		}
